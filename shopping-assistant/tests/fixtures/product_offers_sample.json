@@ -1,0 +1,238 @@
+{
+ "search_metadata": {
+  "id": "sample",
+  "status": "Success",
+  "created_at": "2026-11-21 17:26:58 UTC",
+  "total_time_taken": 2.84,
+  "note": "Anonymized sample in the shape of a real SerpApi response. Titles, stores and prices are kept as facts; IDs, tokens, links, images and descriptions are fake."
+ },
+ "search_parameters": {
+  "engine": "google_immersive_product",
+  "page_token": "sample-token-e2be53d8299a",
+  "more_stores": true
+ },
+ "product_results": {
+  "thumbnails": [
+   "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image"
+  ],
+  "title": "HUGO BOSS Men's Boss Slim-fit Biker Leather Jacket",
+  "brand": "HUGO BOSS",
+  "price_range": "$354-$357",
+  "stores": [
+   {
+    "name": "Macy's",
+    "logo": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+    "link": "https://www.macys.com/product/sample-9ef358f5",
+    "title": "Hugo Boss Men's Slim-Fit Biker Leather Jacket - Brown Overflow - Size L",
+    "rating": 4.6,
+    "reviews": 1027,
+    "payment_methods": "PayPal, Klarna accepted",
+    "details_and_offers": [
+     "In stock online",
+     "Free delivery between Nov 24 – 28",
+     "30-day returns"
+    ],
+    "discount": "50% off",
+    "price": "$297.50",
+    "extracted_price": 297.5,
+    "original_price": "$595.00",
+    "extracted_original_price": 595.0,
+    "additional_costs": "+tax",
+    "shipping": "Free",
+    "total": "$297.50",
+    "extracted_total": 297.5
+   },
+   {
+    "name": "Lyst",
+    "logo": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+    "link": "https://www.lyst.com/product/sample-3e5db543",
+    "title": "Boss Men's Slim-fit Biker Leather Jacket - Blue - Leather jackets",
+    "rating": 3.7,
+    "reviews": 383,
+    "payment_methods": "PayPal accepted",
+    "details_and_offers": [
+     "In stock online",
+     "Delivery $15",
+     "30-day returns"
+    ],
+    "discount": "50% off",
+    "price": "$297.50",
+    "extracted_price": 297.5,
+    "original_price": "$595.00",
+    "extracted_original_price": 595.0,
+    "additional_costs": "+tax",
+    "shipping": "+ $15.00",
+    "shipping_extracted": 15.0,
+    "total": "$312.50",
+    "extracted_total": 312.5
+   },
+   {
+    "name": "eBay",
+    "logo": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+    "link": "https://www.ebay.com/product/sample-b3255628",
+    "title": "Hugo Boss Lokis Slim Fit Leather Jacket Size Xxl",
+    "payment_methods": "PayPal, Google Pay, Klarna accepted",
+    "details_and_offers": [
+     "In stock online",
+     "Free delivery by Dec 1",
+     "30-day returns"
+    ],
+    "price": "$290.00",
+    "extracted_price": 290.0,
+    "additional_costs": "+tax",
+    "shipping": "Free",
+    "total": "$290.00",
+    "extracted_total": 290.0
+   }
+  ],
+  "about_the_product": {
+   "description": "Slim-fit biker jacket in goat leather with an asymmetric zip and zipped cuffs. Placeholder text written for this sample."
+  },
+  "more_options": [
+   {
+    "title": "Mango MAN Zip-up faux-leather jacket",
+    "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+    "price": "$97.99",
+    "extracted_price": 97.99,
+    "original_price": "$140",
+    "extracted_original_price": 140,
+    "reviews": 16,
+    "rating": 4.4,
+    "serpapi_link": "https://serpapi.com/search.json?sample=6318b7d8298a"
+   },
+   {
+    "title": "AllSaints Men's Cora Jacket",
+    "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+    "price": "$489.30",
+    "extracted_price": 489.3,
+    "original_price": "$699",
+    "extracted_original_price": 699,
+    "reviews": 88,
+    "rating": 4.3,
+    "serpapi_link": "https://serpapi.com/search.json?sample=8a499e7b2761"
+   },
+   {
+    "title": "VELLAPAIS Men's Smooth Leather Jacket",
+    "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+    "price": "$219.97",
+    "extracted_price": 219.97,
+    "reviews": 2,
+    "rating": 3.0,
+    "serpapi_link": "https://serpapi.com/search.json?sample=fb0fcce918b3"
+   },
+   {
+    "title": "NYC Leather Jackets Men Hung Black Leather Racer Jacket Men Leather Jackets",
+    "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+    "price": "$190.00",
+    "extracted_price": 190.0,
+    "original_price": "$280",
+    "extracted_original_price": 280,
+    "reviews": 30,
+    "rating": 4.6,
+    "serpapi_link": "https://serpapi.com/search.json?sample=a9b844eb857e"
+   },
+   {
+    "title": "Andrew Marc Marc New York Men's Maitlin Long Sleeves Moto Jacket",
+    "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+    "price": "$212.50",
+    "extracted_price": 212.5,
+    "original_price": "$425",
+    "extracted_original_price": 425,
+    "reviews": 16,
+    "rating": 4.0,
+    "serpapi_link": "https://serpapi.com/search.json?sample=d6c444f51cf7"
+   },
+   {
+    "title": "Cremieux Stand Collar Hipster Leather Jacket, Mens, S, Black - Dillard's Exclusive",
+    "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+    "price": "$595.00",
+    "extracted_price": 595.0,
+    "serpapi_link": "https://serpapi.com/search.json?sample=93f5d378942d"
+   },
+   {
+    "title": "Two Zipper Pockets Cognac Leather Biker Jacket",
+    "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+    "price": "$299.00",
+    "extracted_price": 299.0,
+    "serpapi_link": "https://serpapi.com/search.json?sample=c4fbb499d83c"
+   },
+   {
+    "title": "men's black lambskin leather jacket classic zip up style genuine - Men-jackets by lyoncarts",
+    "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+    "price": "$115.50",
+    "extracted_price": 115.5,
+    "original_price": "$329",
+    "extracted_original_price": 329,
+    "serpapi_link": "https://serpapi.com/search.json?sample=a1e59214477b"
+   },
+   {
+    "title": "Men's Brown Leather Biker Jacket",
+    "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+    "price": "$198.00",
+    "extracted_price": 198.0,
+    "serpapi_link": "https://serpapi.com/search.json?sample=ef1c3d4617d6"
+   },
+   {
+    "title": "Men's Black PU Leather Jacket - Slim Fit Zipper Outerwear",
+    "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+    "price": "$117.49",
+    "extracted_price": 117.49,
+    "original_price": "$235",
+    "extracted_original_price": 235,
+    "serpapi_link": "https://serpapi.com/search.json?sample=b6755660ddf3"
+   },
+   {
+    "title": "NYC Leather Jackets Men Eric Black Leather Racer Jacket Men Leather Jackets",
+    "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+    "price": "$190.00",
+    "extracted_price": 190.0,
+    "reviews": 13,
+    "rating": 4.7,
+    "serpapi_link": "https://serpapi.com/search.json?sample=ab932366bc56"
+   },
+   {
+    "title": "Men's Black Genuine Leather Bomber Jacket Premium Real Leather Classic",
+    "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+    "price": "$167.99",
+    "extracted_price": 167.99,
+    "original_price": "$240",
+    "extracted_original_price": 240,
+    "serpapi_link": "https://serpapi.com/search.json?sample=eafa9eab9bc9"
+   }
+  ],
+  "variants": [
+   {
+    "title": "Size",
+    "items": [
+     {
+      "name": "Any Size",
+      "serpapi_link": "https://serpapi.com/search.json?sample=50ee15bfe5a6"
+     },
+     {
+      "name": "S",
+      "available": true,
+      "serpapi_link": "https://serpapi.com/search.json?sample=38938b853ded"
+     },
+     {
+      "name": "M",
+      "available": true,
+      "serpapi_link": "https://serpapi.com/search.json?sample=8ebcdc448777"
+     },
+     {
+      "name": "L",
+      "available": true,
+      "serpapi_link": "https://serpapi.com/search.json?sample=366393587947"
+     },
+     {
+      "name": "XL",
+      "available": true,
+      "serpapi_link": "https://serpapi.com/search.json?sample=93fb96b0ebc9"
+     }
+    ]
+   }
+  ]
+ }
+}

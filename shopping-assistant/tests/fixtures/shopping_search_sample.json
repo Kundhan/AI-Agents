@@ -1,0 +1,2317 @@
+{
+ "search_metadata": {
+  "id": "sample",
+  "status": "Success",
+  "created_at": "2026-11-21 17:18:00 UTC",
+  "total_time_taken": 8.71,
+  "note": "Anonymized sample in the shape of a real SerpApi response. Titles, stores and prices are kept as facts; IDs, tokens, links, images and descriptions are fake."
+ },
+ "search_parameters": {
+  "engine": "google_shopping",
+  "q": "men's leather jacket",
+  "location_requested": "Austin, Texas, United States",
+  "location_used": "Austin,Texas,United States",
+  "google_domain": "google.com",
+  "hl": "en",
+  "gl": "us",
+  "device": "desktop",
+  "on_sale": true
+ },
+ "search_information": {
+  "query_displayed": "men's leather jacket on sale",
+  "shopping_results_state": "Results for exact spelling"
+ },
+ "shopping_results": [
+  {
+   "position": 1,
+   "title": "Andrew Marc Men's Macneil Leather Bomber Jacket",
+   "product_id": "2693216570313246183",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:2693216570313246183",
+   "immersive_product_page_token": "sample-token-e39602d76f52",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=eca12dc1f16c",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=ba3a15a6d3e2",
+   "source": "Macy's",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$195.00",
+   "extracted_price": 195.0,
+   "old_price": "$650",
+   "extracted_old_price": 650,
+   "rating": 4.6,
+   "reviews": 35,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "70% OFF",
+   "extensions": [
+    "70% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 2,
+   "title": "Wilsons Leather Jett Leather Jacket With Removable Hood",
+   "product_id": "192395317545592859",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:192395317545592859",
+   "immersive_product_page_token": "sample-token-0f7f1aaa929e",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=95b5110d7b13",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=4b163eab0543",
+   "source": "Wilsons Leather",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$127.50",
+   "extracted_price": 127.5,
+   "old_price": "$425",
+   "extracted_old_price": 425,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "70% OFF",
+   "extensions": [
+    "70% OFF"
+   ],
+   "delivery": "Free delivery by Wed"
+  },
+  {
+   "position": 3,
+   "title": "Thursday Boot Company Men's Brown Leather Roadster Jacket",
+   "product_id": "5716377215235600078",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:5716377215235600078",
+   "immersive_product_page_token": "sample-token-54d80574818e",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=0474569f9a5c",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=3263847b84cb",
+   "source": "Thursday Boot Company",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$259.00",
+   "extracted_price": 259.0,
+   "old_price": "$360",
+   "extracted_old_price": 360,
+   "rating": 4.6,
+   "reviews": 987,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "28% OFF",
+   "extensions": [
+    "28% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 4,
+   "title": "AllSaints Men's Morten Leather Bomber Jacket",
+   "product_id": "6907941456228169693",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:6907941456228169693",
+   "immersive_product_page_token": "sample-token-554ebe4cd1f2",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=78b100d28753",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=0411fc89ef36",
+   "source": "ALLSAINTS",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$278.60",
+   "extracted_price": 278.6,
+   "old_price": "$569",
+   "extracted_old_price": 569,
+   "rating": 4.7,
+   "reviews": 12,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "51% OFF",
+   "extensions": [
+    "51% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 5,
+   "title": "Wilsons Leather Jonah Vintage Leather Shirt Jacket",
+   "product_id": "5204078680744915393",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:5204078680744915393",
+   "immersive_product_page_token": "sample-token-17ea89e3b08e",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=b07d6e72e234",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=3e5aada1b9a4",
+   "source": "Wilsons Leather",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$112.50",
+   "extracted_price": 112.5,
+   "old_price": "$450",
+   "extracted_old_price": 450,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "75% OFF",
+   "extensions": [
+    "75% OFF"
+   ],
+   "delivery": "Free delivery by Wed"
+  },
+  {
+   "position": 6,
+   "title": "Frye Men's Modern Cafe Racer Leather Jacket",
+   "product_id": "1875770614802219037",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:1875770614802219037",
+   "immersive_product_page_token": "sample-token-d7a55bc30bb2",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=d461fbcd8d53",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=468ba529e17b",
+   "source": "Macy's",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "multiple_sources": true,
+   "price": "$249.50",
+   "extracted_price": 249.5,
+   "old_price": "$499",
+   "extracted_old_price": 499,
+   "rating": 4.3,
+   "reviews": 6,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "50% OFF",
+   "extensions": [
+    "50% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 7,
+   "title": "Wilsons Leather Sean Vintage Leather Racer Jacket",
+   "product_id": "2636854464790830789",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:2636854464790830789",
+   "immersive_product_page_token": "sample-token-9e0b32261076",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=f48257169641",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=90de2c8c393d",
+   "source": "Wilsons Leather",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$138.25",
+   "extracted_price": 138.25,
+   "old_price": "$395",
+   "extracted_old_price": 395,
+   "rating": 4.6,
+   "reviews": 49,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "65% OFF",
+   "extensions": [
+    "65% OFF"
+   ],
+   "delivery": "Free delivery by Wed"
+  },
+  {
+   "position": 8,
+   "title": "Lucky Brand Men's Bonneville Leather Jacket",
+   "product_id": "3569112188724422289",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:3569112188724422289",
+   "immersive_product_page_token": "sample-token-97d0c32bcb15",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=e8bfb5f24f51",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=8ecf54e00947",
+   "source": "Nordstrom",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "multiple_sources": true,
+   "price": "$299.40",
+   "extracted_price": 299.4,
+   "old_price": "$499",
+   "extracted_old_price": 499,
+   "rating": 4.8,
+   "reviews": 171,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "40% OFF",
+   "extensions": [
+    "40% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 9,
+   "title": "HUGO BOSS Men's Boss Slim-fit Biker Leather Jacket",
+   "product_id": "3163802004997911211",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:3163802004997911211",
+   "immersive_product_page_token": "sample-token-e2be53d8299a",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=dc09fe609695",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=5539222291cc",
+   "source": "Macy's",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$297.50",
+   "extracted_price": 297.5,
+   "old_price": "$595",
+   "extracted_old_price": 595,
+   "extensions": [
+    "Nearby, 20 mi",
+    "50% OFF"
+   ],
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "50% OFF",
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 10,
+   "title": "Wilsons Leather Chase Leather",
+   "product_id": "6583169990210858360",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:6583169990210858360",
+   "immersive_product_page_token": "sample-token-840c8253219c",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=7d278dbea5f8",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=50e4e9b0e792",
+   "source": "Wilsons Leather",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$106.25",
+   "extracted_price": 106.25,
+   "old_price": "$425",
+   "extracted_old_price": 425,
+   "rating": 4.6,
+   "reviews": 21,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "75% OFF",
+   "extensions": [
+    "75% OFF"
+   ],
+   "delivery": "Free delivery by Wed"
+  },
+  {
+   "position": 11,
+   "title": "Cole Haan Men's Leather Moto Jacket",
+   "product_id": "2680486279844941520",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:2680486279844941520",
+   "immersive_product_page_token": "sample-token-caf5830572a8",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=4134cddecd0a",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=4fdcb0659078",
+   "source": "Nordstrom",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "multiple_sources": true,
+   "price": "$418.80",
+   "extracted_price": 418.8,
+   "old_price": "$698",
+   "extracted_old_price": 698,
+   "rating": 4.5,
+   "reviews": 39,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "40% OFF",
+   "extensions": [
+    "40% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 12,
+   "title": "Wilsons Leather Quinton Lightweight Leather Racer Jacket",
+   "product_id": "4166203616572891129",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:4166203616572891129",
+   "immersive_product_page_token": "sample-token-372c11ce8542",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=e68902b9dfc2",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=0029c9555dc4",
+   "source": "Wilsons Leather",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "multiple_sources": true,
+   "price": "$174.65",
+   "extracted_price": 174.65,
+   "old_price": "$499",
+   "extracted_old_price": 499,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "65% OFF",
+   "extensions": [
+    "65% OFF"
+   ],
+   "delivery": "Free delivery by Wed"
+  },
+  {
+   "position": 13,
+   "title": "Cole Haan Men's Leather Jacket",
+   "product_id": "9814453875760599771",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:9814453875760599771",
+   "immersive_product_page_token": "sample-token-fd31fa293c5a",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=f25329629b36",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=bea5ed008b32",
+   "source": "Macy's",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "multiple_sources": true,
+   "price": "$199.99",
+   "extracted_price": 199.99,
+   "old_price": "$425",
+   "extracted_old_price": 425,
+   "rating": 4.4,
+   "reviews": 364,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "52% OFF",
+   "extensions": [
+    "52% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 14,
+   "title": "Michael Kors Men's Leather Racer Jacket",
+   "product_id": "3716172137553122887",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:3716172137553122887",
+   "immersive_product_page_token": "sample-token-1352d5ddc30b",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=1ec60d6fe0e0",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=b4f574f7bb70",
+   "source": "Michael Kors",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$180.00",
+   "extracted_price": 180.0,
+   "old_price": "$400",
+   "extracted_old_price": 400,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "54% OFF",
+   "extensions": [
+    "54% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 15,
+   "title": "Andrew Marc Men's Weston Leather Moto Jacket",
+   "product_id": "2324926185263247905",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:2324926185263247905",
+   "immersive_product_page_token": "sample-token-a267446772e3",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=f1243cdfa48d",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=62e42d3f570f",
+   "source": "Nordstrom",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$390.00",
+   "extracted_price": 390.0,
+   "old_price": "$650",
+   "extracted_old_price": 650,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "40% OFF",
+   "extensions": [
+    "40% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 16,
+   "title": "Wilsons Leather Lance Moto Leather Jacket Collarless Moto Jacket",
+   "product_id": "3428916737596345742",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:3428916737596345742",
+   "immersive_product_page_token": "sample-token-d1901ae9745e",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=1ebe32694459",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=4ac1c0184c38",
+   "source": "Wilsons Leather",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$118.50",
+   "extracted_price": 118.5,
+   "old_price": "$395",
+   "extracted_old_price": 395,
+   "rating": 4.0,
+   "reviews": 1,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "70% OFF",
+   "extensions": [
+    "70% OFF"
+   ],
+   "delivery": "Free delivery by Wed"
+  },
+  {
+   "position": 17,
+   "title": "Kenneth Cole Men's Moto Classic-fit Leather Jacket",
+   "product_id": "5233082558117915767",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:5233082558117915767",
+   "immersive_product_page_token": "sample-token-70486f7c7a80",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=b786f8954f96",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=78ca6f7da2bb",
+   "source": "Macy's",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$299.50",
+   "extracted_price": 299.5,
+   "old_price": "$599",
+   "extracted_old_price": 599,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "50% OFF",
+   "extensions": [
+    "50% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 18,
+   "title": "REGENCY Leather Bomber Jacket in Dark Brown at Nordstrom Rack",
+   "product_id": "5643352335946053741",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:5643352335946053741",
+   "immersive_product_page_token": "sample-token-a324c749fad9",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=bf615af12eb0",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=bf7269567932",
+   "source": "Nordstrom Rack",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$299.96",
+   "extracted_price": 299.96,
+   "old_price": "$400",
+   "extracted_old_price": 400,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "25% OFF",
+   "extensions": [
+    "25% OFF"
+   ]
+  },
+  {
+   "position": 19,
+   "title": "AllSaints Men's Alkan Leather Jacket",
+   "product_id": "371827022322016294",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:371827022322016294",
+   "immersive_product_page_token": "sample-token-26b1a08bfed2",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=dd178f81e1e8",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=374503d10904",
+   "source": "Nordstrom",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "multiple_sources": true,
+   "price": "$481.73",
+   "extracted_price": 481.73,
+   "old_price": "$719",
+   "extracted_old_price": 719,
+   "rating": 4.3,
+   "reviews": 29,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "33% OFF",
+   "extensions": [
+    "33% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 20,
+   "title": "Men's Vintage Leather Lambskin Jacket",
+   "product_id": "8379568763861058786",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:8379568763861058786",
+   "immersive_product_page_token": "sample-token-a90d45199c33",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=170b4f6ad1b7",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=a9f77fb9395f",
+   "source": "Kohl's",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$168.00",
+   "extracted_price": 168.0,
+   "old_price": "$350",
+   "extracted_old_price": 350,
+   "rating": 4.4,
+   "reviews": 136,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "52% OFF",
+   "extensions": [
+    "52% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 21,
+   "title": "Mango MAN 100% leather jacket with pockets",
+   "product_id": "1430747774191395389",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:1430747774191395389",
+   "immersive_product_page_token": "sample-token-61d4d19d7f7e",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=7f2c789e4f13",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=1d02b863f22b",
+   "source": "Macy's",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$265.99",
+   "extracted_price": 265.99,
+   "old_price": "$380",
+   "extracted_old_price": 380,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "30% OFF",
+   "extensions": [
+    "30% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 22,
+   "title": "Andrew Marc Black Label Men's Skeld Leather Jacket",
+   "product_id": "4769411926477334572",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:4769411926477334572",
+   "immersive_product_page_token": "sample-token-60f0758bddaf",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=546740dd8ade",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=ecefee3bc677",
+   "source": "Nordstrom",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$417.00",
+   "extracted_price": 417.0,
+   "old_price": "$695",
+   "extracted_old_price": 695,
+   "rating": 5.0,
+   "reviews": 1,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "40% OFF",
+   "extensions": [
+    "40% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 23,
+   "title": "Men's Vintage Leather Jacket, Size: Small, Black",
+   "product_id": "3327362072342381278",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:2883853017243432820",
+   "immersive_product_page_token": "sample-token-2745771008ee",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=44867525ced0",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=0a2751c7fbbe",
+   "source": "Kohl's",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$120.00",
+   "extracted_price": 120.0,
+   "old_price": "$250",
+   "extracted_old_price": 250,
+   "rating": 4.2,
+   "reviews": 267,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "52% OFF",
+   "extensions": [
+    "52% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 24,
+   "title": "Michael Kors Men's Michael Perforated Leather Moto Jacket",
+   "product_id": "7199882330689104527",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:7199882330689104527",
+   "immersive_product_page_token": "sample-token-e171b8e6e1da",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=8a10b73aa49b",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=c0f3746bc537",
+   "source": "Macy's",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "multiple_sources": true,
+   "price": "$178.50",
+   "extracted_price": 178.5,
+   "old_price": "$595",
+   "extracted_old_price": 595,
+   "rating": 4.5,
+   "reviews": 78,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "70% OFF",
+   "extensions": [
+    "70% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 25,
+   "title": "AllSaints Men's Miller Leather Jacket",
+   "product_id": "9964963533617488813",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:9964963533617488813",
+   "immersive_product_page_token": "sample-token-d3cd3c9093c3",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=5da43394aab0",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=9a10c1706944",
+   "source": "Nordstrom",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "multiple_sources": true,
+   "price": "$434.83",
+   "extracted_price": 434.83,
+   "old_price": "$649",
+   "extracted_old_price": 649,
+   "rating": 4.5,
+   "reviews": 15,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "33% OFF",
+   "extensions": [
+    "33% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 26,
+   "title": "Tommy Hilfiger Men's Point Collar Open Bottom Jacket",
+   "product_id": "5455703361186805482",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:5455703361186805482",
+   "immersive_product_page_token": "sample-token-3c36b1396897",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=703fdebec656",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=3f2355a1d85a",
+   "source": "Macy's",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$79.99",
+   "extracted_price": 79.99,
+   "old_price": "$195",
+   "extracted_old_price": 195,
+   "rating": 4.8,
+   "reviews": 13,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "58% OFF",
+   "extensions": [
+    "58% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 27,
+   "title": "REGENCY Lambskin Leather Jacket in Brown at Nordstrom Rack, Size Xx-Large",
+   "product_id": "5749007982384284933",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:1902811787414265107",
+   "immersive_product_page_token": "sample-token-6793fa64081c",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=9a51bb067e58",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=0385531b01d7",
+   "source": "Nordstrom Rack",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$299.96",
+   "extracted_price": 299.96,
+   "old_price": "$400",
+   "extracted_old_price": 400,
+   "rating": 5.0,
+   "reviews": 1,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "25% OFF",
+   "extensions": [
+    "25% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 28,
+   "title": "Maceoo Men's Leather Jacket",
+   "product_id": "3058935748506024562",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:3058935748506024562",
+   "immersive_product_page_token": "sample-token-b318d19a62fc",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=5e28cffbe99c",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=ccd905d70876",
+   "source": "Nordstrom",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$478.80",
+   "extracted_price": 478.8,
+   "old_price": "$798",
+   "extracted_old_price": 798,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "40% OFF",
+   "extensions": [
+    "40% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 29,
+   "title": "Perry Ellis Men's Leather Jacket",
+   "product_id": "3876851376794141654",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:3876851376794141654",
+   "immersive_product_page_token": "sample-token-3a38c981be06",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=956301b64cef",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=acc1accea33a",
+   "source": "Macy's",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "multiple_sources": true,
+   "price": "$189.99",
+   "extracted_price": 189.99,
+   "old_price": "$525",
+   "extracted_old_price": 525,
+   "rating": 4.1,
+   "reviews": 259,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "63% OFF",
+   "extensions": [
+    "63% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 30,
+   "title": "Vincent Men's Cafe Style Leather Jacket",
+   "product_id": "930500273562677786",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:930500273562677786",
+   "immersive_product_page_token": "sample-token-ce8863775dab",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=8d6adf7700a1",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=74124b145024",
+   "source": "First Manufacturing Company",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$239.99",
+   "extracted_price": 239.99,
+   "old_price": "$600",
+   "extracted_old_price": 600,
+   "rating": 4.8,
+   "reviews": 37,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "60% OFF",
+   "extensions": [
+    "60% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 31,
+   "title": "Cole Haan Men's Textured Leather Bomber Jacket",
+   "product_id": "3683979737337881007",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:3683979737337881007",
+   "immersive_product_page_token": "sample-token-89e3739fe79b",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=aeff890473df",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=204dc1312a61",
+   "source": "Macy's",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "multiple_sources": true,
+   "price": "$262.50",
+   "extracted_price": 262.5,
+   "old_price": "$525",
+   "extracted_old_price": 525,
+   "rating": 4.9,
+   "reviews": 16,
+   "extensions": [
+    "Nearby, 20 mi",
+    "50% OFF"
+   ],
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "50% OFF",
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 32,
+   "title": "Lucky Brand Men's Aviator Leather Jacket",
+   "product_id": "5505991045866650088",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:5505991045866650088",
+   "immersive_product_page_token": "sample-token-4edc96876841",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=fcc77a6414b6",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=720df8c4f714",
+   "source": "Nordstrom",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$359.40",
+   "extracted_price": 359.4,
+   "old_price": "$599",
+   "extracted_old_price": 599,
+   "rating": 4.6,
+   "reviews": 9,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "40% OFF",
+   "extensions": [
+    "40% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 33,
+   "title": "Landing Leathers Men A-2 Leather Flight Bomber Jacket",
+   "product_id": "3977445040824947095",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:3977445040824947095",
+   "immersive_product_page_token": "sample-token-af62298fb056",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=3289c82f55f2",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=06d45e2639ff",
+   "source": "Macy's",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "multiple_sources": true,
+   "price": "$239.99",
+   "extracted_price": 239.99,
+   "old_price": "$400",
+   "extracted_old_price": 400,
+   "rating": 4.2,
+   "reviews": 12,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "40% OFF",
+   "extensions": [
+    "40% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 34,
+   "title": "Cole Haan Men's Leather Bomber Jacket",
+   "product_id": "7359103787702627482",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:7359103787702627482",
+   "immersive_product_page_token": "sample-token-5ad1f36c95e7",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=a096588fd232",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=b4f9ce6956c3",
+   "source": "Nordstrom",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$418.80",
+   "extracted_price": 418.8,
+   "old_price": "$698",
+   "extracted_old_price": 698,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "40% OFF",
+   "extensions": [
+    "40% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 35,
+   "title": "Michael Michael Kors Men's Leather Jacket",
+   "product_id": "2442208718350820024",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:2442208718350820024",
+   "immersive_product_page_token": "sample-token-2c77b5db0bac",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=b0f54dd0b14d",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=39e491510c27",
+   "source": "Macy's",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$247.50",
+   "extracted_price": 247.5,
+   "old_price": "$495",
+   "extracted_old_price": 495,
+   "rating": 4.4,
+   "reviews": 92,
+   "extensions": [
+    "Nearby, 4 mi",
+    "50% OFF"
+   ],
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "50% OFF",
+   "delivery": "Same-day delivery $15"
+  },
+  {
+   "position": 36,
+   "title": "Raider Men's Motorcycle Leather Jacket",
+   "product_id": "5946362660066101400",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:5946362660066101400",
+   "immersive_product_page_token": "sample-token-85e211a5aadd",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=036435343cf0",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=1a59927348d5",
+   "source": "First Manufacturing Company",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "multiple_sources": true,
+   "price": "$229.99",
+   "extracted_price": 229.99,
+   "old_price": "$575",
+   "extracted_old_price": 575,
+   "rating": 4.8,
+   "reviews": 354,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "60% OFF",
+   "extensions": [
+    "60% OFF"
+   ],
+   "delivery": "Free delivery by Fri"
+  },
+  {
+   "position": 37,
+   "title": "Calvin Klein Men's Faux Leather Jacket",
+   "product_id": "974505621338510233",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:974505621338510233",
+   "immersive_product_page_token": "sample-token-a627f1967bac",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=2882b222713d",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=9c9ca303990e",
+   "source": "Macy's",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$79.99",
+   "extracted_price": 79.99,
+   "old_price": "$225",
+   "extracted_old_price": 225,
+   "rating": 4.4,
+   "reviews": 167,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "64% OFF",
+   "extensions": [
+    "64% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 38,
+   "title": "Andrew Marc Leather Racer Jacket Mens",
+   "product_id": "6253093311880490987",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:6253093311880490987",
+   "immersive_product_page_token": "sample-token-59f823bb1b96",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=c9871a11d02b",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=0cbf192e30a8",
+   "source": "Nordstrom",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$358.80",
+   "extracted_price": 358.8,
+   "old_price": "$598",
+   "extracted_old_price": 598,
+   "rating": 5.0,
+   "reviews": 3,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "40% OFF",
+   "extensions": [
+    "40% OFF"
+   ],
+   "delivery": "Free delivery"
+  },
+  {
+   "position": 39,
+   "title": "Michael Kors Men's Genuine Leather Double-zip Moto Jacket",
+   "product_id": "16197394389524406",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:16197394389524406",
+   "immersive_product_page_token": "sample-token-28a3c6aceb38",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=ee8dfcd4906c",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=32ee44c1d38e",
+   "source": "Macy's",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$247.50",
+   "extracted_price": 247.5,
+   "old_price": "$495",
+   "extracted_old_price": 495,
+   "rating": 4.8,
+   "reviews": 9,
+   "extensions": [
+    "Nearby, 4 mi",
+    "50% OFF"
+   ],
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "50% OFF",
+   "delivery": "Same-day delivery $15"
+  },
+  {
+   "position": 40,
+   "title": "Excelled Men's Leather Bomber Jacket",
+   "product_id": "1065168740209410717",
+   "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:1065168740209410717",
+   "immersive_product_page_token": "sample-token-a3ae824ce72b",
+   "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=db9be3734514",
+   "serpapi_product_api": "https://serpapi.com/search.json?sample=a6defd87ec2f",
+   "source": "Kohl's",
+   "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "price": "$144.00",
+   "extracted_price": 144.0,
+   "old_price": "$300",
+   "extracted_old_price": 300,
+   "rating": 3.5,
+   "reviews": 14,
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+   "tag": "52% OFF",
+   "extensions": [
+    "52% OFF"
+   ],
+   "delivery": "Free delivery"
+  }
+ ],
+ "categorized_shopping_results": [
+  {
+   "title": "Deals on Men's Genuine Leather Coats & Jackets",
+   "shopping_results": [
+    {
+     "position": 1,
+     "title": "Cole Haan Men's Leather Jacket",
+     "product_id": "4871862125337298096",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:4871862125337298096",
+     "immersive_product_page_token": "sample-token-29006ba54632",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=b64bf2bf6454",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=e7c4a2ca7642",
+     "source": "Macy's",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$199.99",
+     "extracted_price": 199.99,
+     "old_price": "$425",
+     "extracted_old_price": 425,
+     "rating": 4.4,
+     "reviews": 364,
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "52% OFF",
+     "extensions": [
+      "52% OFF"
+     ],
+     "delivery": "Free delivery"
+    },
+    {
+     "position": 2,
+     "title": "Lucky Brand Men's Bonneville Leather Jacket",
+     "product_id": "3569112188724422289",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:3569112188724422289",
+     "immersive_product_page_token": "sample-token-5da20e22433f",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=d1944530f1fc",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=dc12c2c3c448",
+     "source": "Nordstrom",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$299.40",
+     "extracted_price": 299.4,
+     "old_price": "$499",
+     "extracted_old_price": 499,
+     "rating": 4.8,
+     "reviews": 171,
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "40% OFF",
+     "extensions": [
+      "40% OFF"
+     ],
+     "delivery": "Free delivery"
+    },
+    {
+     "position": 3,
+     "title": "Michael Kors Men's Michael Perforated Leather Moto Jacket",
+     "product_id": "972202613761236121",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:972202613761236121",
+     "immersive_product_page_token": "sample-token-daec47d4fc78",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=da1ac76bf7c0",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=d3e2c2195f90",
+     "source": "Macy's",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$178.50",
+     "extracted_price": 178.5,
+     "old_price": "$595",
+     "extracted_old_price": 595,
+     "rating": 4.5,
+     "reviews": 78,
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "70% OFF",
+     "extensions": [
+      "70% OFF"
+     ],
+     "delivery": "Free delivery"
+    },
+    {
+     "position": 4,
+     "title": "AllSaints Men's Alkan Leather Jacket",
+     "product_id": "9581899698249726012",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:9581899698249726012",
+     "immersive_product_page_token": "sample-token-0c0f2cf6bd3c",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=d900200ace2e",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=e29038870b0f",
+     "source": "Nordstrom",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$481.73",
+     "extracted_price": 481.73,
+     "old_price": "$719",
+     "extracted_old_price": 719,
+     "rating": 4.3,
+     "reviews": 29,
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "33% OFF",
+     "extensions": [
+      "33% OFF"
+     ],
+     "delivery": "Free delivery"
+    },
+    {
+     "position": 5,
+     "title": "Perry Ellis Men's Leather Jacket",
+     "product_id": "6560678866046936718",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:6560678866046936718",
+     "immersive_product_page_token": "sample-token-9f04a3dee479",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=7d4236da172f",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=7a0d420f6017",
+     "source": "Macy's",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$189.99",
+     "extracted_price": 189.99,
+     "old_price": "$525",
+     "extracted_old_price": 525,
+     "rating": 4.1,
+     "reviews": 259,
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "63% OFF",
+     "extensions": [
+      "63% OFF"
+     ],
+     "delivery": "Free delivery"
+    },
+    {
+     "position": 6,
+     "title": "AllSaints Men's Miller Leather Jacket",
+     "product_id": "4199514824573595400",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:4199514824573595400",
+     "immersive_product_page_token": "sample-token-a1ccaf83c3e2",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=575515fd2eae",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=de12fb20fcd8",
+     "source": "Nordstrom",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$434.83",
+     "extracted_price": 434.83,
+     "old_price": "$649",
+     "extracted_old_price": 649,
+     "rating": 4.5,
+     "reviews": 15,
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "33% OFF",
+     "extensions": [
+      "33% OFF"
+     ],
+     "delivery": "Free delivery"
+    }
+   ]
+  },
+  {
+   "title": "Men's bomber leather jackets on sale",
+   "shopping_results": [
+    {
+     "position": 1,
+     "title": "AllSaints Men's Morten Leather Bomber Jacket",
+     "product_id": "6907941456228169693",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:6907941456228169693",
+     "immersive_product_page_token": "sample-token-e0c646a9f64c",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=bce400630e1f",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=60667134d3c3",
+     "source": "ALLSAINTS",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "price": "$278.60",
+     "extracted_price": 278.6,
+     "old_price": "$569",
+     "extracted_old_price": 569,
+     "rating": 4.7,
+     "reviews": 12,
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "51% OFF",
+     "extensions": [
+      "51% OFF"
+     ],
+     "delivery": "Free delivery"
+    },
+    {
+     "position": 2,
+     "title": "Cole Haan Men's Textured Leather Bomber Jacket",
+     "product_id": "3683979737337881007",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:3683979737337881007",
+     "immersive_product_page_token": "sample-token-360b1afbb8a2",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=1a9a9b0c4e6f",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=2b043af8b82b",
+     "source": "Macy's",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$262.50",
+     "extracted_price": 262.5,
+     "old_price": "$525",
+     "extracted_old_price": 525,
+     "rating": 4.9,
+     "reviews": 16,
+     "extensions": [
+      "Nearby, 20 mi",
+      "50% OFF"
+     ],
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "50% OFF",
+     "delivery": "Free delivery"
+    },
+    {
+     "position": 3,
+     "title": "Landing Leathers Men A-2 Leather Flight Bomber Jacket",
+     "product_id": "3977445040824947095",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:3977445040824947095",
+     "immersive_product_page_token": "sample-token-c83da04767a4",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=469a91f6437d",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=82239085af33",
+     "source": "Macy's",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$239.99",
+     "extracted_price": 239.99,
+     "old_price": "$400",
+     "extracted_old_price": 400,
+     "rating": 4.2,
+     "reviews": 12,
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "40% OFF",
+     "extensions": [
+      "40% OFF"
+     ],
+     "delivery": "Free delivery"
+    },
+    {
+     "position": 4,
+     "title": "Landing Leathers Men A-2 Distressed Leather Flight Bomber Jacket",
+     "product_id": "1865014739650526339",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:1865014739650526339",
+     "immersive_product_page_token": "sample-token-dc911e9a8181",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=fb27045f6fdc",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=07e8f48e0d0f",
+     "source": "Macy's",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$209.99",
+     "extracted_price": 209.99,
+     "old_price": "$350",
+     "extracted_old_price": 350,
+     "rating": 3.7,
+     "reviews": 20,
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "40% OFF",
+     "extensions": [
+      "40% OFF"
+     ],
+     "delivery": "Free delivery"
+    },
+    {
+     "position": 5,
+     "title": "NYC Leather Jackets Men Luke Black Bomber Leather Jacket Men Leather Jackets",
+     "product_id": "1225305335073760366",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:1225305335073760366",
+     "immersive_product_page_token": "sample-token-1f4ca561804a",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=57b4ed775701",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=a5785cf0ebc1",
+     "source": "NYC Leather Jackets",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$190.00",
+     "extracted_price": 190.0,
+     "old_price": "$295",
+     "extracted_old_price": 295,
+     "rating": 4.5,
+     "reviews": 15,
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "35% OFF",
+     "extensions": [
+      "35% OFF"
+     ],
+     "delivery": "Free delivery"
+    }
+   ]
+  },
+  {
+   "title": "Men's biker leather jackets on sale",
+   "shopping_results": [
+    {
+     "position": 1,
+     "title": "Vendetta Men's Leather Motorcycle Jacket",
+     "product_id": "3593808544101346877",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:3593808544101346877",
+     "immersive_product_page_token": "sample-token-634eb62833c5",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=ab32c290f923",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=0944cf97d24d",
+     "source": "Lifestyle Cycles",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$219.99",
+     "extracted_price": 219.99,
+     "old_price": "$550",
+     "extracted_old_price": 550,
+     "rating": 4.8,
+     "reviews": 234,
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "60% OFF",
+     "extensions": [
+      "60% OFF"
+     ],
+     "delivery": "Free delivery"
+    },
+    {
+     "position": 2,
+     "title": "Raider Men's Motorcycle Leather Jacket",
+     "product_id": "1739609565510549462",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:1739609565510549462",
+     "immersive_product_page_token": "sample-token-6b12d4c455da",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=751565eb86cb",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=3669135776ef",
+     "source": "Best Leather NY",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$214.99",
+     "extracted_price": 214.99,
+     "old_price": "$538",
+     "extracted_old_price": 538,
+     "rating": 4.8,
+     "reviews": 354,
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "60% OFF",
+     "extensions": [
+      "60% OFF"
+     ],
+     "delivery": "Free delivery"
+    },
+    {
+     "position": 3,
+     "title": "Mode Of One Men's Asymmetric Faux Leather Motorcycle Jacket",
+     "product_id": "5611338633140141776",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:5611338633140141776",
+     "immersive_product_page_token": "sample-token-5bb4deb042f4",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=3a70c7adc03c",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=b275be221bb1",
+     "source": "Macy's",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$62.77",
+     "extracted_price": 62.77,
+     "old_price": "$140",
+     "extracted_old_price": 140,
+     "rating": 4.7,
+     "reviews": 46,
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "55% OFF",
+     "extensions": [
+      "55% OFF"
+     ],
+     "delivery": "Free delivery"
+    },
+    {
+     "position": 4,
+     "title": "Milwaukee Leather LKM1703 Men's Classic Black Premium Leather Motorcycle Biker Rider Jacket",
+     "product_id": "6188097167855523566",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:6188097167855523566",
+     "immersive_product_page_token": "sample-token-03203eb96896",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=9740b8296252",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=f1ba694abfc8",
+     "source": "Hot Leathers",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$99.99",
+     "extracted_price": 99.99,
+     "old_price": "$140",
+     "extracted_old_price": 140,
+     "rating": 4.9,
+     "reviews": 15,
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "28% OFF",
+     "extensions": [
+      "28% OFF"
+     ],
+     "delivery": "Free delivery"
+    },
+    {
+     "position": 5,
+     "title": "Michael Kors Men's Perforated Faux Leather Moto Jacket",
+     "product_id": "9586262295834174674",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:9586262295834174674",
+     "immersive_product_page_token": "sample-token-825493e830cf",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=32d91e2d3de0",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=b577787115c3",
+     "source": "Macy's",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$89.99",
+     "extracted_price": 89.99,
+     "old_price": "$250",
+     "extracted_old_price": 250,
+     "rating": 3.8,
+     "reviews": 147,
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "64% OFF",
+     "extensions": [
+      "64% OFF"
+     ],
+     "delivery": "Free delivery"
+    }
+   ]
+  },
+  {
+   "title": "Men's faux-leather jackets on sale",
+   "shopping_results": [
+    {
+     "position": 1,
+     "title": "Michael Kors Men's Perforated Faux Leather Moto Jacket",
+     "product_id": "9586262295834174674",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:9586262295834174674",
+     "immersive_product_page_token": "sample-token-8512a75fec18",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=f4f919d0c402",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=3416dee5fd52",
+     "source": "Macy's",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$89.99",
+     "extracted_price": 89.99,
+     "old_price": "$250",
+     "extracted_old_price": 250,
+     "rating": 3.8,
+     "reviews": 147,
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "64% OFF",
+     "extensions": [
+      "64% OFF"
+     ],
+     "delivery": "Free delivery"
+    },
+    {
+     "position": 2,
+     "title": "Men's Fashion Nova Faux Leather Work Jacket",
+     "product_id": "2698897727443593460",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:2698897727443593460",
+     "immersive_product_page_token": "sample-token-6f47582ef7c3",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=aeca0156aed7",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=93a45c8e4e06",
+     "source": "Fashion Nova",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$27.99",
+     "extracted_price": 27.99,
+     "old_price": "$40",
+     "extracted_old_price": 40,
+     "rating": 4.7,
+     "reviews": 15,
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "30% OFF",
+     "extensions": [
+      "30% OFF"
+     ],
+     "delivery": "Free delivery on $75+"
+    },
+    {
+     "position": 3,
+     "title": "Old Navy Men's Faux-Leather Jacket",
+     "product_id": "611134471121546011",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:611134471121546011",
+     "immersive_product_page_token": "sample-token-a3164ada2218",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=622fcad486ec",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=3fa59c2c2880",
+     "source": "Old Navy",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$69.99",
+     "extracted_price": 69.99,
+     "old_price": "$100",
+     "extracted_old_price": 100,
+     "extensions": [
+      "Nearby, 3 mi",
+      "30% OFF"
+     ],
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "30% OFF"
+    },
+    {
+     "position": 4,
+     "title": "Men's Fashion Nova Uncompromising Faux Leather Jacket",
+     "product_id": "7706306872414362651",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:7706306872414362651",
+     "immersive_product_page_token": "sample-token-eb3e17aeae4f",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=5972c6f2926f",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=b2e5cc2e0a6b",
+     "source": "Fashion Nova",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$41.99",
+     "extracted_price": 41.99,
+     "old_price": "$60",
+     "extracted_old_price": 60,
+     "rating": 4.7,
+     "reviews": 66,
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "30% OFF",
+     "extensions": [
+      "30% OFF"
+     ],
+     "delivery": "Free delivery on $75+"
+    },
+    {
+     "position": 5,
+     "title": "Men's Fashion Nova Uptown Faux Leather Jacket",
+     "product_id": "8412199400785611658",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:8412199400785611658",
+     "immersive_product_page_token": "sample-token-01f0697cfba1",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=246372be1eb9",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=a4780700d3a8",
+     "source": "Fashion Nova",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$47.99",
+     "extracted_price": 47.99,
+     "old_price": "$60",
+     "extracted_old_price": 60,
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "20% OFF",
+     "extensions": [
+      "20% OFF"
+     ],
+     "delivery": "Free delivery on $75+"
+    }
+   ]
+  },
+  {
+   "title": "In stores nearby",
+   "shopping_results": [
+    {
+     "position": 1,
+     "title": "Michael Michael Kors Men's Leather Jacket",
+     "product_id": "2442208718350820024",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:2442208718350820024",
+     "immersive_product_page_token": "sample-token-3a0b25c0581e",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=c76d6dd06c2b",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=9a27a31ce125",
+     "source": "Macy's",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "price": "$247.50",
+     "extracted_price": 247.5,
+     "old_price": "$495",
+     "extracted_old_price": 495,
+     "rating": 4.4,
+     "reviews": 92,
+     "extensions": [
+      "Nearby, 4 mi",
+      "50% OFF"
+     ],
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "50% OFF",
+     "delivery": "Same-day delivery $15"
+    },
+    {
+     "position": 2,
+     "title": "Old Navy Men's Faux-Leather Jacket",
+     "product_id": "611134471121546011",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:611134471121546011",
+     "immersive_product_page_token": "sample-token-90d9dbca4382",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=2e3fb4211717",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=cf4d0d82da13",
+     "source": "Old Navy",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$69.99",
+     "extracted_price": 69.99,
+     "old_price": "$100",
+     "extracted_old_price": 100,
+     "extensions": [
+      "Nearby, 3 mi",
+      "30% OFF"
+     ],
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "30% OFF"
+    },
+    {
+     "position": 3,
+     "title": "Cole Haan Men's Textured Leather Bomber Jacket",
+     "product_id": "9092416496056353661",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:9092416496056353661",
+     "immersive_product_page_token": "sample-token-546b0c10385d",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=49c1924b5482",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=5506e4cd9ab8",
+     "source": "Macy's",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$262.50",
+     "extracted_price": 262.5,
+     "old_price": "$525",
+     "extracted_old_price": 525,
+     "rating": 4.9,
+     "reviews": 16,
+     "extensions": [
+      "Nearby, 4 mi",
+      "50% OFF"
+     ],
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "50% OFF",
+     "delivery": "Same-day delivery $15"
+    },
+    {
+     "position": 4,
+     "title": "Michael Kors Men's Genuine Leather Double-zip Moto Jacket",
+     "product_id": "16197394389524406",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:16197394389524406",
+     "immersive_product_page_token": "sample-token-021339175329",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=624923dc9395",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=b0cfc7d6288f",
+     "source": "Macy's",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "price": "$247.50",
+     "extracted_price": 247.5,
+     "old_price": "$495",
+     "extracted_old_price": 495,
+     "rating": 4.8,
+     "reviews": 9,
+     "extensions": [
+      "Nearby, 4 mi",
+      "50% OFF"
+     ],
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "50% OFF",
+     "delivery": "Same-day delivery $15"
+    },
+    {
+     "position": 5,
+     "title": "Michael Kors Men's James Dean Leather Jacket",
+     "product_id": "7447377527628396542",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:7447377527628396542",
+     "immersive_product_page_token": "sample-token-89449c94d5b0",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=f7340ce9fc0f",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=ba6158df524e",
+     "source": "Macy's",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "multiple_sources": true,
+     "price": "$247.50",
+     "extracted_price": 247.5,
+     "old_price": "$495",
+     "extracted_old_price": 495,
+     "rating": 4.4,
+     "reviews": 92,
+     "extensions": [
+      "Nearby, 4 mi",
+      "50% OFF"
+     ],
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "50% OFF",
+     "delivery": "Same-day delivery $15"
+    },
+    {
+     "position": 6,
+     "title": "HUGO BOSS Men's Boss Slim-fit Biker Leather Jacket",
+     "product_id": "3163802004997911211",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:3163802004997911211",
+     "immersive_product_page_token": "sample-token-460ff44e23a0",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=3d74695bd3ab",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=6ea7256405a1",
+     "source": "Macy's",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "price": "$297.50",
+     "extracted_price": 297.5,
+     "old_price": "$595",
+     "extracted_old_price": 595,
+     "extensions": [
+      "Nearby, 20 mi",
+      "50% OFF"
+     ],
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "50% OFF",
+     "delivery": "Free delivery"
+    },
+    {
+     "position": 7,
+     "title": "Marc New York Men's Genuine Leather Racer Jacket",
+     "product_id": "8840768800421688618",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:8840768800421688618",
+     "immersive_product_page_token": "sample-token-3d48a671492e",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=db157a977b64",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=09c520b5091f",
+     "source": "Macy's",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "price": "$199.99",
+     "extracted_price": 199.99,
+     "old_price": "$425",
+     "extracted_old_price": 425,
+     "rating": 4.2,
+     "reviews": 5,
+     "extensions": [
+      "Nearby, 15 mi",
+      "52% OFF"
+     ],
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "52% OFF",
+     "delivery": "Free delivery"
+    },
+    {
+     "position": 8,
+     "title": "Mode of One Men's Relaxed-fit Genuine Leather Bomber Jacket",
+     "product_id": "6580592583425778805",
+     "product_link": "https://www.google.com/search?ibp=oshop&q=men's leather jacket&prds=catalogid:6580592583425778805",
+     "immersive_product_page_token": "sample-token-adb7ffc7af85",
+     "serpapi_immersive_product_api": "https://serpapi.com/search.json?sample=7d210fe944a6",
+     "serpapi_product_api": "https://serpapi.com/search.json?sample=db7d3b0b6c4b",
+     "source": "Macy's",
+     "source_icon": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "price": "$112.27",
+     "extracted_price": 112.27,
+     "old_price": "$250",
+     "extracted_old_price": 250,
+     "rating": 5.0,
+     "reviews": 1,
+     "extensions": [
+      "Nearby, 20 mi",
+      "55% OFF"
+     ],
+     "thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "serpapi_thumbnail": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:sample-image",
+     "tag": "55% OFF",
+     "delivery": "Free delivery"
+    }
+   ]
+  }
+ ],
+ "filters": [
+  {
+   "input_type": "link_with_icon",
+   "options": [
+    {
+     "text": "Nearby",
+     "shoprs": "sample-token-e4bd7fa5093f",
+     "serpapi_link": "https://serpapi.com/search.json?sample=58fc08184454"
+    },
+    {
+     "text": "Get it today",
+     "shoprs": "sample-token-ce301137739b",
+     "serpapi_link": "https://serpapi.com/search.json?sample=974f4205f7a0"
+    },
+    {
+     "text": "Small business",
+     "shoprs": "sample-token-3a04a2e270cc",
+     "serpapi_link": "https://serpapi.com/search.json?sample=d7e2b948947f"
+    }
+   ]
+  },
+  {
+   "type": "Type",
+   "input_type": "checkbox",
+   "options": [
+    {
+     "text": "Motorcycle",
+     "shoprs": "sample-token-83eea0675868",
+     "serpapi_link": "https://serpapi.com/search.json?sample=4281061666b3"
+    },
+    {
+     "text": "Bomber",
+     "shoprs": "sample-token-6a0cad5497ce",
+     "serpapi_link": "https://serpapi.com/search.json?sample=1e958720e98c"
+    },
+    {
+     "text": "Blazer",
+     "shoprs": "sample-token-2c9292630bb0",
+     "serpapi_link": "https://serpapi.com/search.json?sample=aa055b41a0da"
+    },
+    {
+     "text": "Overcoat",
+     "shoprs": "sample-token-f6997ab4a842",
+     "serpapi_link": "https://serpapi.com/search.json?sample=176f8bc78da1"
+    }
+   ]
+  },
+  {
+   "type": "Fastener Type",
+   "input_type": "checkbox",
+   "options": [
+    {
+     "text": "Zipper",
+     "shoprs": "sample-token-958ddc96bb54",
+     "serpapi_link": "https://serpapi.com/search.json?sample=860c9c480337"
+    },
+    {
+     "text": "Button",
+     "shoprs": "sample-token-47b6468f99ea",
+     "serpapi_link": "https://serpapi.com/search.json?sample=7747f8d94a34"
+    }
+   ]
+  },
+  {
+   "type": "Color",
+   "input_type": "color",
+   "options": [
+    {
+     "text": "Black",
+     "shoprs": "sample-token-d0b8ff30f2dc",
+     "serpapi_link": "https://serpapi.com/search.json?sample=606fbfa94759"
+    },
+    {
+     "text": "Brown",
+     "shoprs": "sample-token-f5ce3a5eab5a",
+     "serpapi_link": "https://serpapi.com/search.json?sample=964943c712d0"
+    },
+    {
+     "text": "Blue",
+     "shoprs": "sample-token-8885c0fd8d48",
+     "serpapi_link": "https://serpapi.com/search.json?sample=40caaeca6b9c"
+    },
+    {
+     "text": "White",
+     "shoprs": "sample-token-4ed63815e879",
+     "serpapi_link": "https://serpapi.com/search.json?sample=6849e3ac935a"
+    }
+   ]
+  },
+  {
+   "type": "Features",
+   "input_type": "checkbox",
+   "options": [
+    {
+     "text": "With Hood",
+     "shoprs": "sample-token-1973a7d4cfd7",
+     "serpapi_link": "https://serpapi.com/search.json?sample=74aa617d545b"
+    },
+    {
+     "text": "Performance Coat",
+     "shoprs": "sample-token-54452455f3a5",
+     "serpapi_link": "https://serpapi.com/search.json?sample=7f9c55e52a39"
+    },
+    {
+     "text": "With Lapel",
+     "shoprs": "sample-token-8d974522ebcc",
+     "serpapi_link": "https://serpapi.com/search.json?sample=5348afe7f414"
+    },
+    {
+     "text": "With Two-way Zipper",
+     "shoprs": "sample-token-f54cdd072d6c",
+     "serpapi_link": "https://serpapi.com/search.json?sample=617d00588d63"
+    }
+   ]
+  },
+  {
+   "type": "Season",
+   "input_type": "checkbox",
+   "options": [
+    {
+     "text": "Winter",
+     "shoprs": "sample-token-8e2ed137c3f2",
+     "serpapi_link": "https://serpapi.com/search.json?sample=59f17b0c6583"
+    },
+    {
+     "text": "Fall",
+     "shoprs": "sample-token-8bc5415f5e79",
+     "serpapi_link": "https://serpapi.com/search.json?sample=fd9fbae36d05"
+    },
+    {
+     "text": "Spring",
+     "shoprs": "sample-token-a7231d7cf144",
+     "serpapi_link": "https://serpapi.com/search.json?sample=15290454a904"
+    }
+   ]
+  },
+  {
+   "type": "Price",
+   "input_type": "price_range",
+   "options": [
+    {
+     "text": "Under $100",
+     "shoprs": "sample-token-ee1820758e03",
+     "serpapi_link": "https://serpapi.com/search.json?sample=e363141698e1"
+    },
+    {
+     "text": "$100 - $250",
+     "shoprs": "sample-token-b719991b6770",
+     "serpapi_link": "https://serpapi.com/search.json?sample=adbf0941bcc9"
+    },
+    {
+     "text": "$250 - $500",
+     "shoprs": "sample-token-ef6b2c7c0d7f",
+     "serpapi_link": "https://serpapi.com/search.json?sample=6724a5904daf"
+    },
+    {
+     "text": "Over $500",
+     "shoprs": "sample-token-dcc9e52a47ee",
+     "serpapi_link": "https://serpapi.com/search.json?sample=caa1355539a9"
+    }
+   ]
+  },
+  {
+   "type": "Fit",
+   "input_type": "checkbox",
+   "options": [
+    {
+     "text": "Relaxed",
+     "shoprs": "sample-token-59c7eebaafa8",
+     "serpapi_link": "https://serpapi.com/search.json?sample=456bf880923c"
+    },
+    {
+     "text": "Skinny",
+     "shoprs": "sample-token-7935a59512c6",
+     "serpapi_link": "https://serpapi.com/search.json?sample=5aa32c6161c1"
+    }
+   ]
+  },
+  {
+   "type": "Lining Style",
+   "input_type": "checkbox",
+   "options": [
+    {
+     "text": "Full",
+     "shoprs": "sample-token-b78553eb59d9",
+     "serpapi_link": "https://serpapi.com/search.json?sample=222626bc0f47"
+    },
+    {
+     "text": "Unlined",
+     "shoprs": "sample-token-b9f2aafa84f6",
+     "serpapi_link": "https://serpapi.com/search.json?sample=73f14c8123a8"
+    },
+    {
+     "text": "Half",
+     "shoprs": "sample-token-1498c7b9c3a3",
+     "serpapi_link": "https://serpapi.com/search.json?sample=f5b77f1d113c"
+    }
+   ]
+  },
+  {
+   "type": "Size Type",
+   "input_type": "checkbox",
+   "options": [
+    {
+     "text": "Tall",
+     "shoprs": "sample-token-5a62f119dd54",
+     "serpapi_link": "https://serpapi.com/search.json?sample=d24e039c92f4"
+    },
+    {
+     "text": "Regular",
+     "shoprs": "sample-token-ebc5e9a25926",
+     "serpapi_link": "https://serpapi.com/search.json?sample=3a9eaf900fc8"
+    },
+    {
+     "text": "Big",
+     "shoprs": "sample-token-6abc1ba5466d",
+     "serpapi_link": "https://serpapi.com/search.json?sample=e4f35ccfe715"
+    }
+   ]
+  },
+  {
+   "type": "Length",
+   "input_type": "checkbox",
+   "options": [
+    {
+     "text": "Hip",
+     "shoprs": "sample-token-c6cf307c49a5",
+     "serpapi_link": "https://serpapi.com/search.json?sample=bc36f070ab25"
+    },
+    {
+     "text": "Thigh",
+     "shoprs": "sample-token-7d4e4fdf5199",
+     "serpapi_link": "https://serpapi.com/search.json?sample=247d9b708d26"
+    },
+    {
+     "text": "Crop",
+     "shoprs": "sample-token-c1a7799b6b08",
+     "serpapi_link": "https://serpapi.com/search.json?sample=30b1f025134b"
+    }
+   ]
+  },
+  {
+   "type": "Size",
+   "input_type": "size_button",
+   "options": [
+    {
+     "text": "S",
+     "shoprs": "sample-token-80b3ada9d103",
+     "serpapi_link": "https://serpapi.com/search.json?sample=634ba32349df"
+    },
+    {
+     "text": "M",
+     "shoprs": "sample-token-551966726c28",
+     "serpapi_link": "https://serpapi.com/search.json?sample=f846e0587808"
+    },
+    {
+     "text": "L",
+     "shoprs": "sample-token-d776e2b1b10d",
+     "serpapi_link": "https://serpapi.com/search.json?sample=ccaffebfafb2"
+    },
+    {
+     "text": "XL",
+     "shoprs": "sample-token-a44e94d03462",
+     "serpapi_link": "https://serpapi.com/search.json?sample=e153d3685177"
+    },
+    {
+     "text": "XXL",
+     "shoprs": "sample-token-3f9f70a30c6f",
+     "serpapi_link": "https://serpapi.com/search.json?sample=f3b2b4f3ebc2"
+    },
+    {
+     "text": "2XL",
+     "shoprs": "sample-token-5822ce344d0c",
+     "serpapi_link": "https://serpapi.com/search.json?sample=bed6edb9d755"
+    },
+    {
+     "text": "3XL",
+     "shoprs": "sample-token-46d637e7b0fa",
+     "serpapi_link": "https://serpapi.com/search.json?sample=dd087f96f3ef"
+    }
+   ]
+  },
+  {
+   "type": "Product Rating",
+   "input_type": "link",
+   "options": [
+    {
+     "text": "4 and up",
+     "shoprs": "sample-token-d6fe5863f826",
+     "serpapi_link": "https://serpapi.com/search.json?sample=f60112e53b38"
+    }
+   ]
+  },
+  {
+   "type": "Stores",
+   "input_type": "link",
+   "options": [
+    {
+     "text": "JCPenney",
+     "shoprs": "sample-token-1c077484d6dd",
+     "serpapi_link": "https://serpapi.com/search.json?sample=49e7e94214d6"
+    },
+    {
+     "text": "Macy's",
+     "shoprs": "sample-token-0ca0ca19bf48",
+     "serpapi_link": "https://serpapi.com/search.json?sample=3167f27bc676"
+    },
+    {
+     "text": "Nordstrom",
+     "shoprs": "sample-token-b3f989b3f81b",
+     "serpapi_link": "https://serpapi.com/search.json?sample=c14846009a2b"
+    },
+    {
+     "text": "Saks Fifth Avenue",
+     "shoprs": "sample-token-0dee9a3f7a16",
+     "serpapi_link": "https://serpapi.com/search.json?sample=38cd3ffb18d1"
+    }
+   ]
+  },
+  {
+   "type": "Care Instructions",
+   "input_type": "checkbox",
+   "options": [
+    {
+     "text": "Dry Clean",
+     "shoprs": "sample-token-f17aca60ada1",
+     "serpapi_link": "https://serpapi.com/search.json?sample=42693ccdb729"
+    },
+    {
+     "text": "Machine Wash",
+     "shoprs": "sample-token-0f0700a09ca6",
+     "serpapi_link": "https://serpapi.com/search.json?sample=125c6507ee2e"
+    },
+    {
+     "text": "Hand Wash",
+     "shoprs": "sample-token-d82a46632633",
+     "serpapi_link": "https://serpapi.com/search.json?sample=1f5c0047b2d1"
+    }
+   ]
+  },
+  {
+   "type": "Performance Style",
+   "input_type": "checkbox",
+   "options": [
+    {
+     "text": "Hiking",
+     "shoprs": "sample-token-ee1572a4efa6",
+     "serpapi_link": "https://serpapi.com/search.json?sample=4a8aba31eaa9"
+    },
+    {
+     "text": "Rock",
+     "shoprs": "sample-token-0d715041a896",
+     "serpapi_link": "https://serpapi.com/search.json?sample=010d067c3e24"
+    }
+   ]
+  },
+  {
+   "type": "Pattern",
+   "input_type": "checkbox",
+   "options": [
+    {
+     "text": "Striped",
+     "shoprs": "sample-token-e95f718507d9",
+     "serpapi_link": "https://serpapi.com/search.json?sample=3faab68655f0"
+    },
+    {
+     "text": "Paisley",
+     "shoprs": "sample-token-75fae80d0bd1",
+     "serpapi_link": "https://serpapi.com/search.json?sample=9c3d5b93e31b"
+    },
+    {
+     "text": "Plaid",
+     "shoprs": "sample-token-cc9bfc9926f5",
+     "serpapi_link": "https://serpapi.com/search.json?sample=70c85d310ba4"
+    },
+    {
+     "text": "Solid",
+     "shoprs": "sample-token-9684cd0d234a",
+     "serpapi_link": "https://serpapi.com/search.json?sample=b33cf3dd0073"
+    }
+   ]
+  },
+  {
+   "type": "Neck Style",
+   "input_type": "checkbox",
+   "options": [
+    {
+     "text": "Mock Turtleneck",
+     "shoprs": "sample-token-e972553c4f8d",
+     "serpapi_link": "https://serpapi.com/search.json?sample=e74378229b18"
+    },
+    {
+     "text": "V-neck",
+     "shoprs": "sample-token-06753224a978",
+     "serpapi_link": "https://serpapi.com/search.json?sample=80e9bbb22c31"
+    },
+    {
+     "text": "Turtleneck",
+     "shoprs": "sample-token-261b80e86796",
+     "serpapi_link": "https://serpapi.com/search.json?sample=b4e418d238a0"
+    },
+    {
+     "text": "Crew",
+     "shoprs": "sample-token-6ce2a7a30a35",
+     "serpapi_link": "https://serpapi.com/search.json?sample=acf8430b6528"
+    }
+   ]
+  },
+  {
+   "type": "Free shipping",
+   "input_type": "link",
+   "options": [
+    {
+     "text": "Free shipping",
+     "shoprs": "sample-token-9f62ba4f4ba4",
+     "serpapi_link": "https://serpapi.com/search.json?sample=312ce40c2f07"
+    }
+   ]
+  },
+  {
+   "type": "Brand",
+   "input_type": "checkbox",
+   "options": [
+    {
+     "text": "NYC Leather Jackets",
+     "shoprs": "sample-token-8858467f160e",
+     "serpapi_link": "https://serpapi.com/search.json?sample=3e3df780bab2"
+    },
+    {
+     "text": "Landing Leathers",
+     "shoprs": "sample-token-0f1aaf1c00fc",
+     "serpapi_link": "https://serpapi.com/search.json?sample=71526fcf7980"
+    },
+    {
+     "text": "Milwaukee Leather",
+     "shoprs": "sample-token-5767e88590c8",
+     "serpapi_link": "https://serpapi.com/search.json?sample=20ccc946c85c"
+    },
+    {
+     "text": "Andrew Marc",
+     "shoprs": "sample-token-42fbe5f49111",
+     "serpapi_link": "https://serpapi.com/search.json?sample=b4f4aba414ab"
+    }
+   ]
+  },
+  {
+   "type": "Carousel Filters",
+   "options": [
+    {
+     "text": "On sale",
+     "selected": true,
+     "shoprs": "sample-token-b1f16c1eb6ad",
+     "serpapi_link": "https://serpapi.com/search.json?sample=d20e1831fd26",
+     "input_type": "link"
+    },
+    {
+     "text": "Motorcycle",
+     "shoprs": "sample-token-b95c8619a654",
+     "serpapi_link": "https://serpapi.com/search.json?sample=11851f345499",
+     "input_type": "checkbox"
+    },
+    {
+     "text": "Zipper",
+     "shoprs": "sample-token-9e4eb6a34042",
+     "serpapi_link": "https://serpapi.com/search.json?sample=6e602b0ae945",
+     "input_type": "checkbox"
+    },
+    {
+     "text": "Bomber",
+     "shoprs": "sample-token-d15e8deb5d58",
+     "serpapi_link": "https://serpapi.com/search.json?sample=46b980d6d5ed",
+     "input_type": "checkbox"
+    },
+    {
+     "text": "Black",
+     "shoprs": "sample-token-05c5799c7108",
+     "serpapi_link": "https://serpapi.com/search.json?sample=91b80922735f",
+     "input_type": "color"
+    },
+    {
+     "text": "Brown",
+     "shoprs": "sample-token-10c2f56019dd",
+     "serpapi_link": "https://serpapi.com/search.json?sample=bfd70fb47aa9",
+     "input_type": "color"
+    },
+    {
+     "text": "Nearby",
+     "shoprs": "sample-token-27123c27c5c1",
+     "serpapi_link": "https://serpapi.com/search.json?sample=e8a5cd26c6b9",
+     "input_type": "link_with_icon"
+    },
+    {
+     "text": "With Hood",
+     "shoprs": "sample-token-768e71af7ac7",
+     "serpapi_link": "https://serpapi.com/search.json?sample=653d9427f655",
+     "input_type": "checkbox"
+    },
+    {
+     "text": "Winter",
+     "shoprs": "sample-token-962024743940",
+     "serpapi_link": "https://serpapi.com/search.json?sample=31a2d9a77e07",
+     "input_type": "checkbox"
+    },
+    {
+     "text": "Casual",
+     "shoprs": "sample-token-e7d86070c882",
+     "serpapi_link": "https://serpapi.com/search.json?sample=e5957b4dc9d3",
+     "input_type": "link"
+    },
+    {
+     "text": "Under $100",
+     "shoprs": "sample-token-ab9a245e9fce",
+     "serpapi_link": "https://serpapi.com/search.json?sample=703b0b3cf61f",
+     "input_type": "price_range"
+    },
+    {
+     "text": "Get it today",
+     "shoprs": "sample-token-5f67a8acd388",
+     "serpapi_link": "https://serpapi.com/search.json?sample=cc6e37b6765f",
+     "input_type": "link_with_icon"
+    },
+    {
+     "text": "Fall",
+     "shoprs": "sample-token-70e877cd0405",
+     "serpapi_link": "https://serpapi.com/search.json?sample=24dc796cf3e7",
+     "input_type": "checkbox"
+    },
+    {
+     "text": "Spring",
+     "shoprs": "sample-token-be72594bdc0c",
+     "serpapi_link": "https://serpapi.com/search.json?sample=643cc6f9463a",
+     "input_type": "checkbox"
+    },
+    {
+     "text": "Relaxed",
+     "shoprs": "sample-token-c5c987bcdff5",
+     "serpapi_link": "https://serpapi.com/search.json?sample=bb1b37a52853",
+     "input_type": "checkbox"
+    },
+    {
+     "text": "Full",
+     "shoprs": "sample-token-27e54c3e490c",
+     "serpapi_link": "https://serpapi.com/search.json?sample=d744f487d13c",
+     "input_type": "checkbox"
+    },
+    {
+     "text": "Button",
+     "shoprs": "sample-token-61a6a8e8b066",
+     "serpapi_link": "https://serpapi.com/search.json?sample=a62d01842afe",
+     "input_type": "checkbox"
+    },
+    {
+     "text": "Tall",
+     "shoprs": "sample-token-aca47b1ef856",
+     "serpapi_link": "https://serpapi.com/search.json?sample=7a970089d717",
+     "input_type": "checkbox"
+    },
+    {
+     "text": "Blue",
+     "shoprs": "sample-token-4131b71bddbe",
+     "serpapi_link": "https://serpapi.com/search.json?sample=d82a80857640",
+     "input_type": "color"
+    },
+    {
+     "text": "White",
+     "shoprs": "sample-token-be6e9964da62",
+     "serpapi_link": "https://serpapi.com/search.json?sample=b261da3e1d84",
+     "input_type": "color"
+    },
+    {
+     "text": "Red",
+     "shoprs": "sample-token-0f6c9fab3b6f",
+     "serpapi_link": "https://serpapi.com/search.json?sample=078a33905206",
+     "input_type": "link"
+    },
+    {
+     "text": "Performance Coat",
+     "shoprs": "sample-token-aa583d145c25",
+     "serpapi_link": "https://serpapi.com/search.json?sample=defa5afd9eb0",
+     "input_type": "checkbox"
+    },
+    {
+     "text": "Hip",
+     "shoprs": "sample-token-eb0ef4128ddb",
+     "serpapi_link": "https://serpapi.com/search.json?sample=6d52fdf0abb4",
+     "input_type": "checkbox"
+    },
+    {
+     "text": "Regular",
+     "shoprs": "sample-token-205211961cf7",
+     "serpapi_link": "https://serpapi.com/search.json?sample=ea891a18e137",
+     "input_type": "checkbox"
+    },
+    {
+     "text": "Big",
+     "shoprs": "sample-token-e1d31e4ec85e",
+     "serpapi_link": "https://serpapi.com/search.json?sample=cfba1840eb08",
+     "input_type": "checkbox"
+    },
+    {
+     "text": "With Lapel",
+     "shoprs": "sample-token-2d79310c0f9c",
+     "serpapi_link": "https://serpapi.com/search.json?sample=a821fcf42ac8",
+     "input_type": "checkbox"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-label="Clothing Deals Assistant architecture" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5f6368"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="800" height="400" fill="#ffffff"/>
+  <text x="24" y="34" font-size="16" font-weight="600" fill="#1f1f1f">Cloud Run guards the door; the agent runs on Agent Engine</text>
+
+  <!-- connectors -->
+  <g fill="none" stroke="#5f6368" stroke-width="1.5">
+    <path d="M124 124V164" marker-end="url(#arrow)"/>
+    <path d="M124 220V260"/>
+    <path d="M224 192H296" marker-end="url(#arrow)"/>
+    <path d="M516 96H572" marker-end="url(#arrow)"/>
+    <path d="M516 168H572" marker-end="url(#arrow)"/>
+    <path d="M516 240H572" marker-end="url(#arrow)"/>
+    <path d="M516 312H572" marker-end="url(#arrow)"/>
+  </g>
+  <text x="132" y="148" font-size="11" fill="#5f6368">HTTPS + ID token</text>
+  <text x="132" y="244" font-size="11" fill="#5f6368">verifies sign-in</text>
+
+  <!-- left column -->
+  <rect x="24" y="68" width="200" height="56" rx="8" fill="#ffffff" stroke="#5f6368" stroke-width="1.5"/>
+  <text x="40" y="92" font-weight="600" fill="#1f1f1f">Mobile web chat</text>
+  <text x="40" y="110" font-size="11.5" fill="#5f6368">Shares location when open</text>
+
+  <rect x="24" y="164" width="200" height="56" rx="8" fill="#ffffff" stroke="#5f6368" stroke-width="1.5"/>
+  <text x="40" y="188" font-weight="600" fill="#1f1f1f">Cloud Run API (FastAPI)</text>
+  <text x="40" y="206" font-size="11.5" fill="#5f6368">Caps, cache, photo uploads</text>
+
+  <rect x="24" y="260" width="200" height="56" rx="8" fill="#ffffff" stroke="#5f6368" stroke-width="1.5"/>
+  <text x="40" y="284" font-weight="600" fill="#1f1f1f">Firebase Hosting + Auth</text>
+  <text x="40" y="302" font-size="11.5" fill="#5f6368">Chat page, Google sign-in</text>
+
+  <!-- agent -->
+  <rect x="296" y="68" width="220" height="272" rx="8" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+  <text x="312" y="96" font-weight="600" fill="#1f1f1f">Root agent on Agent Engine</text>
+  <text x="312" y="116" font-size="11.5" fill="#5f6368">ADK with Gemini Flash</text>
+  <text x="312" y="156" font-size="12" fill="#1f1f1f">Asks about size, brand, budget</text>
+  <text x="312" y="178" font-size="12" fill="#1f1f1f">Ranks deals for this shopper</text>
+  <text x="312" y="200" font-size="12" fill="#1f1f1f">Matches the wishlist</text>
+  <text x="312" y="222" font-size="12" fill="#1f1f1f">Flags items already owned</text>
+  <text x="312" y="262" font-size="11.5" fill="#5f6368">Prices only from tool results</text>
+  <text x="312" y="280" font-size="11.5" fill="#5f6368">Never claims size is in stock</text>
+
+  <!-- right column -->
+  <rect x="572" y="68" width="204" height="56" rx="8" fill="#ffffff" stroke="#5f6368" stroke-width="1.5"/>
+  <text x="588" y="92" font-weight="600" fill="#1f1f1f">Deal search tool</text>
+  <text x="588" y="110" font-size="11.5" fill="#5f6368">Shopping search API (external)</text>
+
+  <rect x="572" y="140" width="204" height="56" rx="8" fill="#ffffff" stroke="#5f6368" stroke-width="1.5"/>
+  <text x="588" y="164" font-weight="600" fill="#1f1f1f">Web search agent</text>
+  <text x="588" y="182" font-size="11.5" fill="#5f6368">Google Search tool only</text>
+
+  <rect x="572" y="212" width="204" height="56" rx="8" fill="#ffffff" stroke="#5f6368" stroke-width="1.5"/>
+  <text x="588" y="236" font-weight="600" fill="#1f1f1f">Memory Bank + Sessions</text>
+  <text x="588" y="254" font-size="11.5" fill="#5f6368">Sizes, wishlist, closet</text>
+
+  <rect x="572" y="284" width="204" height="56" rx="8" fill="#ffffff" stroke="#5f6368" stroke-width="1.5"/>
+  <text x="588" y="308" font-weight="600" fill="#1f1f1f">Cloud Storage</text>
+  <text x="588" y="326" font-size="11.5" fill="#5f6368">Closet photos, Gemini tags</text>
+
+  <text x="24" y="376" font-size="11.5" fill="#5f6368">Secrets in Secret Manager. No Firestore. User ID is opaque, never the email address.</text>
+</svg>

@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+httpx
+firebase-admin
+google-cloud-firestore
+google-cloud-aiplatform[agent_engines]

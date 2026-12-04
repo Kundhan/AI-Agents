@@ -1,0 +1,10 @@
+{
+  "display_name": "clothing-deals-assistant",
+  "description": "Finds clothing deals nearby and online in the shopper's size.",
+  "env_vars": {
+    "GOOGLE_GENAI_USE_ENTERPRISE": "1",
+    "AGENT_MODEL": "gemini-3.6-flash",
+    "AGENT_MODEL_LOCATION": "global",
+    "SERPAPI_API_KEY": {"secret": "serpapi-api-key", "version": "latest"}
+  }
+}

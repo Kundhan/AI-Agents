@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14532d">
+  <title>Clothing Deals Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Sign-in and consent -->
+  <main id="view-signin" class="view" hidden>
+    <h1>Clothing deals in your size</h1>
+    <p>Tell it your sizes once. It finds deals near you and online.</p>
+    <ul class="consent">
+      <li>We store the sizes, measurements and wishlist you give us.</li>
+      <li>Your location is used only while the page is open, rounded to about 1 km.</li>
+      <li>You can delete your data at any time.</li>
+      <li>For adults in the United States.</li>
+    </ul>
+    <button id="btn-signin" class="primary">Sign in with Google</button>
+    <p id="signin-error" class="error" role="alert"></p>
+  </main>
+
+  <!-- Location -->
+  <main id="view-location" class="view" hidden>
+    <h1>Where are you shopping?</h1>
+    <p>This lets us show stores near you. Skip it to see online deals only.</p>
+    <button id="btn-geo" class="primary">Use my location</button>
+    <form id="form-zip">
+      <label for="zip">Or enter a ZIP code or city</label>
+      <div class="row">
+        <input id="zip" autocomplete="postal-code" maxlength="80" placeholder="78701 or Austin, TX">
+        <button type="submit">Go</button>
+      </div>
+    </form>
+    <button id="btn-skip" class="link">Skip, online deals only</button>
+    <p id="location-error" class="error" role="alert"></p>
+  </main>
+
+  <!-- Chat -->
+  <div id="view-chat" class="view chat" hidden>
+    <header>
+      <span id="location-label"></span>
+      <button id="btn-signout" class="link">Sign out</button>
+    </header>
+    <div id="messages" aria-live="polite"></div>
+    <form id="form-chat">
+      <input id="input" autocomplete="off" maxlength="1000" placeholder="What are you looking for?" required>
+      <button type="submit" class="primary" id="btn-send">Send</button>
+    </form>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

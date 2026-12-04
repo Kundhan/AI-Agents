@@ -1,0 +1,22 @@
+{
+  "scenario": "zero-records",
+  "extends": "healthy",
+  "synthetic": true,
+  "description": "Hand-written example: both demo-job runs in the window succeeded, but the latest one processed zero records. Nothing is logged at WARNING or above; only the job's summary line shows it.",
+  "metrics": [
+    {"metric": "run.googleapis.com/job/completed_execution_count", "resource": "demo-job", "labels": {"result": "succeeded"},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 0}, {"t": "2026-11-29T10:10:00Z", "v": 0}, {"t": "2026-11-29T10:20:00Z", "v": 1},
+                {"t": "2026-11-29T10:30:00Z", "v": 0}, {"t": "2026-11-29T10:40:00Z", "v": 0}, {"t": "2026-11-29T10:50:00Z", "v": 1}]},
+    {"metric": "run.googleapis.com/job/completed_task_attempt_count", "resource": "demo-job", "labels": {"result": "succeeded"},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 0}, {"t": "2026-11-29T10:10:00Z", "v": 0}, {"t": "2026-11-29T10:20:00Z", "v": 1},
+                {"t": "2026-11-29T10:30:00Z", "v": 0}, {"t": "2026-11-29T10:40:00Z", "v": 0}, {"t": "2026-11-29T10:50:00Z", "v": 1}]},
+    {"metric": "logging.googleapis.com/user/demo_job_zero_record_runs", "resource": "demo-job", "labels": {},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 0}, {"t": "2026-11-29T10:10:00Z", "v": 0}, {"t": "2026-11-29T10:20:00Z", "v": 0},
+                {"t": "2026-11-29T10:30:00Z", "v": 0}, {"t": "2026-11-29T10:40:00Z", "v": 0}, {"t": "2026-11-29T10:50:00Z", "v": 1}]}
+  ],
+  "logs": [
+    {"timestamp": "2026-11-29T10:50:19Z", "severity": "INFO", "resource": "demo-job", "log_name": "run.googleapis.com/stdout",
+     "message": "job completed successfully",
+     "fields": {"event": "job_summary", "records_processed": 0, "execution": "demo-job-q7x2m", "task_index": 0, "attempt": 0}}
+  ]
+}

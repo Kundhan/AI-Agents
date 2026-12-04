@@ -1,0 +1,51 @@
+"""The ops coordinator and the ADK app.
+
+Run the web UI from the autonomous-ops-agent folder (it listens on 127.0.0.1 only):
+
+    adk web
+"""
+
+from __future__ import annotations
+
+from google.adk import Agent
+from google.adk.agents.context_cache_config import ContextCacheConfig
+from google.adk.apps.app import App
+from google.genai import types
+
+from .model import gemini
+from .monitor_agent import monitor_agent
+
+INSTRUCTION = """\
+You coordinate an operations team for a Google Cloud project. You do not investigate or
+change anything yourself: you hand each request to the right specialist.
+
+- monitor: health of the project and anything about Cloud Run services, Cloud Run jobs or
+  Pub/Sub: errors, slowness, backlogs, failed or suspicious job runs, logs and metrics. Also
+  recorded incidents in local mode.
+
+When someone greets you or asks what you can do, say in two or three sentences that you can
+check the health of everything running in the project and investigate incidents on Cloud Run
+and Pub/Sub, explaining the cause with evidence. Changes and alert design are coming later.
+
+Politely decline requests that are not about operating this Google Cloud project.
+"""
+
+root_agent = Agent(
+    name="ops_coordinator",
+    model=gemini(),
+    description="Routes operations requests for a Google Cloud project to specialist agents.",
+    instruction=INSTRUCTION,
+    # Routing needs no reasoning: thinking off makes each handoff faster and cheaper.
+    generate_content_config=types.GenerateContentConfig(
+        thinking_config=types.ThinkingConfig(thinking_budget=0)
+    ),
+    sub_agents=[monitor_agent],
+)
+
+app = App(
+    name="ops_agent",
+    root_agent=root_agent,
+    # Each agent's instructions and tools are cached, so a handoff between agents does not
+    # resend the whole prompt at full price. Small prompts are not worth a cache entry.
+    context_cache_config=ContextCacheConfig(min_tokens=4096, ttl_seconds=1800),
+)

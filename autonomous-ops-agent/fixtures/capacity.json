@@ -1,0 +1,30 @@
+{
+  "scenario": "capacity",
+  "extends": "healthy",
+  "synthetic": true,
+  "description": "Hand-written example: after a settings change, demo-api turns most requests away with 429. Nothing is logged as an error by the app; the service is pinned at its maximum of 1 instance handling 1 request at a time.",
+  "resources": [
+    {"type": "cloud_run_service", "name": "demo-api", "region": "us-central1",
+     "config": {"memory": "256Mi", "cpu": "1", "concurrency": 1, "min_instances": 0, "max_instances": 1,
+                "request_timeout": "30s", "ingress": "INGRESS_TRAFFIC_INTERNAL_ONLY", "latest_revision": "demo-api-00004-p8d"}}
+  ],
+  "metrics": [
+    {"metric": "run.googleapis.com/request_count", "resource": "demo-api", "labels": {"response_code": "200"},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 600}, {"t": "2026-11-29T10:10:00Z", "v": 590}, {"t": "2026-11-29T10:20:00Z", "v": 120},
+                {"t": "2026-11-29T10:30:00Z", "v": 95}, {"t": "2026-11-29T10:40:00Z", "v": 101}, {"t": "2026-11-29T10:50:00Z", "v": 98}]},
+    {"metric": "run.googleapis.com/request_count", "resource": "demo-api", "labels": {"response_code": "429"},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 0}, {"t": "2026-11-29T10:10:00Z", "v": 0}, {"t": "2026-11-29T10:20:00Z", "v": 410},
+                {"t": "2026-11-29T10:30:00Z", "v": 455}, {"t": "2026-11-29T10:40:00Z", "v": 470}, {"t": "2026-11-29T10:50:00Z", "v": 462}]}
+  ],
+  "logs": [
+    {"timestamp": "2026-11-29T10:15:03Z", "severity": "NOTICE", "resource": "demo-api", "log_name": "cloudaudit.googleapis.com/activity",
+     "message": "google.cloud.run.v2.Services.UpdateService",
+     "fields": {"revision": "demo-api-00004-p8d", "changed": "max instances 2 -> 1, concurrency 10 -> 1"}},
+    {"timestamp": "2026-11-29T10:41:27Z", "severity": "WARNING", "resource": "demo-api", "log_name": "run.googleapis.com/requests",
+     "message": "The request was aborted because there was no available instance.",
+     "fields": {"status": 429, "path": "/work", "revision": "demo-api-00004-p8d"}},
+    {"timestamp": "2026-11-29T10:52:09Z", "severity": "WARNING", "resource": "demo-api", "log_name": "run.googleapis.com/requests",
+     "message": "The request was aborted because there was no available instance.",
+     "fields": {"status": 429, "path": "/work", "revision": "demo-api-00004-p8d"}}
+  ]
+}

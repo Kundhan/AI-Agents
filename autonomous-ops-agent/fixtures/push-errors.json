@@ -1,0 +1,41 @@
+{
+  "scenario": "push-errors",
+  "extends": "healthy",
+  "synthetic": true,
+  "description": "Hand-written example: the orders-push backlog grows for half an hour. demo-api still serves /work normally, but its Pub/Sub push handler answers 500 to every order, so valid orders are retried and then dead-lettered.",
+  "metrics": [
+    {"metric": "run.googleapis.com/request_count", "resource": "demo-api", "labels": {"response_code": "204"},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 20}, {"t": "2026-11-29T10:10:00Z", "v": 18}, {"t": "2026-11-29T10:20:00Z", "v": 4},
+                {"t": "2026-11-29T10:30:00Z", "v": 0}, {"t": "2026-11-29T10:40:00Z", "v": 0}, {"t": "2026-11-29T10:50:00Z", "v": 0}]},
+    {"metric": "run.googleapis.com/request_count", "resource": "demo-api", "labels": {"response_code": "500"},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 0}, {"t": "2026-11-29T10:10:00Z", "v": 0}, {"t": "2026-11-29T10:20:00Z", "v": 16},
+                {"t": "2026-11-29T10:30:00Z", "v": 22}, {"t": "2026-11-29T10:40:00Z", "v": 21}, {"t": "2026-11-29T10:50:00Z", "v": 23}]},
+    {"metric": "pubsub.googleapis.com/subscription/oldest_unacked_message_age", "resource": "orders-push", "labels": {},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 4}, {"t": "2026-11-29T10:10:00Z", "v": 6}, {"t": "2026-11-29T10:20:00Z", "v": 320},
+                {"t": "2026-11-29T10:30:00Z", "v": 780}, {"t": "2026-11-29T10:40:00Z", "v": 1310}, {"t": "2026-11-29T10:50:00Z", "v": 1905}]},
+    {"metric": "pubsub.googleapis.com/subscription/num_undelivered_messages", "resource": "orders-push", "labels": {},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 0}, {"t": "2026-11-29T10:10:00Z", "v": 1}, {"t": "2026-11-29T10:20:00Z", "v": 16},
+                {"t": "2026-11-29T10:30:00Z", "v": 34}, {"t": "2026-11-29T10:40:00Z", "v": 47}, {"t": "2026-11-29T10:50:00Z", "v": 58}]},
+    {"metric": "pubsub.googleapis.com/subscription/push_request_count", "resource": "orders-push", "labels": {"response_class": "ack"},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 20}, {"t": "2026-11-29T10:10:00Z", "v": 18}, {"t": "2026-11-29T10:20:00Z", "v": 4},
+                {"t": "2026-11-29T10:30:00Z", "v": 0}, {"t": "2026-11-29T10:40:00Z", "v": 0}, {"t": "2026-11-29T10:50:00Z", "v": 0}]},
+    {"metric": "pubsub.googleapis.com/subscription/push_request_count", "resource": "orders-push", "labels": {"response_class": "remote_server_5xx"},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 0}, {"t": "2026-11-29T10:10:00Z", "v": 0}, {"t": "2026-11-29T10:20:00Z", "v": 16},
+                {"t": "2026-11-29T10:30:00Z", "v": 22}, {"t": "2026-11-29T10:40:00Z", "v": 21}, {"t": "2026-11-29T10:50:00Z", "v": 23}]},
+    {"metric": "pubsub.googleapis.com/subscription/dead_letter_message_count", "resource": "orders-push", "labels": {},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 0}, {"t": "2026-11-29T10:10:00Z", "v": 0}, {"t": "2026-11-29T10:20:00Z", "v": 0},
+                {"t": "2026-11-29T10:30:00Z", "v": 4}, {"t": "2026-11-29T10:40:00Z", "v": 4}, {"t": "2026-11-29T10:50:00Z", "v": 5}]},
+    {"metric": "pubsub.googleapis.com/subscription/num_undelivered_messages", "resource": "orders-dead-letter-sub", "labels": {},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 0}, {"t": "2026-11-29T10:10:00Z", "v": 0}, {"t": "2026-11-29T10:20:00Z", "v": 0},
+                {"t": "2026-11-29T10:30:00Z", "v": 4}, {"t": "2026-11-29T10:40:00Z", "v": 8}, {"t": "2026-11-29T10:50:00Z", "v": 13}]}
+  ],
+  "logs": [
+    {"timestamp": "2026-11-29T10:18:40Z", "severity": "NOTICE", "resource": "demo-api", "log_name": "cloudaudit.googleapis.com/activity",
+     "message": "google.cloud.run.v2.Services.UpdateService",
+     "fields": {"revision": "demo-api-00004-m6q", "changed": "environment variables updated"}},
+    {"timestamp": "2026-11-29T10:41:15Z", "severity": "ERROR", "resource": "demo-api", "log_name": "run.googleapis.com/stdout",
+     "message": "order handler unavailable", "fields": {"message_id": "1739204857312", "delivery_attempt": 3}},
+    {"timestamp": "2026-11-29T10:52:31Z", "severity": "ERROR", "resource": "demo-api", "log_name": "run.googleapis.com/stdout",
+     "message": "order handler unavailable", "fields": {"message_id": "1739209915546", "delivery_attempt": 5}}
+  ]
+}

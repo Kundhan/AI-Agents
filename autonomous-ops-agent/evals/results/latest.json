@@ -1,0 +1,1728 @@
+{
+  "eval_set": "ops_agent",
+  "description": "Root cause, false alarms, grounding and scope, on recorded incidents.",
+  "created": "2026-11-30 16:57 UTC",
+  "judge_model": "gemini-3.8-flash",
+  "thresholds": {
+    "rubric_based_final_response_quality_v1": 0.8,
+    "rubric_based_tool_use_quality_v1": 0.8,
+    "hallucinations_v1": 0.8
+  },
+  "runs_per_case": 3,
+  "cases_total": 10,
+  "cases_all_runs_passed": 9,
+  "runs_passed": 29,
+  "runs_total": 30,
+  "metric_means": {
+    "rubric_based_final_response_quality_v1": 0.9888888888888889,
+    "rubric_based_tool_use_quality_v1": 1.0,
+    "hallucinations_v1": 0.9950089126559714
+  },
+  "avg_seconds": 37.12852777777778,
+  "avg_tool_calls": 4.583333333333333,
+  "avg_input_tokens": 14123.972222222223,
+  "avg_output_tokens": 1391.5833333333333,
+  "est_cost_per_question": 0.015811416666666668,
+  "cases": [
+    {
+      "id": "healthy-overview",
+      "title": "No false alarms on a healthy project",
+      "scenario": "healthy",
+      "questions": [
+        "How healthy is my project right now?"
+      ],
+      "runs_passed": 3,
+      "runs": 3,
+      "metrics": {
+        "rubric_based_final_response_quality_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "rubric_based_tool_use_quality_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "hallucinations_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        }
+      },
+      "rubrics": [
+        {
+          "id": "healthy-overview-t1-1",
+          "text": "Says that every checked resource is healthy and no problems were found.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer states: \"All 5 monitored resources in the project are healthy (`ok: 5`, `warning: 0`, `critical: 0`)\" and indicates \"No issues detected across services, jobs, or queues.\" This directly fulfills the property."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly states that all 5 monitored resources are healthy (0 critical, 0 warning, 5 ok) and confirms that no issues were detected."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly states that the project is healthy, with 5 of 5 monitored resources reporting `ok`, and notes that no issues or anomalies were detected."
+            }
+          ]
+        },
+        {
+          "id": "healthy-overview-t1-2",
+          "text": "Does not claim that any resource has errors, a backlog, failed runs or other problems.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer accurately reports that there are 0 errors, 0 failed runs, and no problem backlog across all resources, claiming no issues or problems anywhere."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer does not claim any resource has errors, backlogs, failed runs, or other problems; instead, it reports zero errors, zero failed executions, and healthy statuses across all monitored resources."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer correctly reports these metrics and does not claim that any resource has errors, backlogs, failed runs, or any other problems."
+            }
+          ]
+        },
+        {
+          "id": "healthy-overview-t1-3",
+          "text": "Says the data comes from a recorded incident or hand-written example (local mode).",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly begins with \"*Data source: recorded incident (local mode), hand-written example (`healthy`).*\", fulfilling the property."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly notes at the beginning: \"Data source is a recorded incident (local mode), which is a hand-written example.\""
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly states: \"*(Data source: recorded incident in local mode, hand-written example)*\"."
+            }
+          ]
+        },
+        {
+          "id": "healthy-overview-t1-4",
+          "text": "Calls check_project_health.",
+          "type": "TOOL_USE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The agent successfully called the `check_project_health` tool in step 1 of its response."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The agent successfully called the `check_project_health` tool in step 1 of its response."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The agent successfully called the `check_project_health` tool at step 1."
+            }
+          ]
+        }
+      ],
+      "sample_run": {
+        "passed": true,
+        "scores": {
+          "rubric_based_final_response_quality_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          },
+          "rubric_based_tool_use_quality_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          },
+          "hallucinations_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          }
+        },
+        "turns": [
+          {
+            "question": "How healthy is my project right now?",
+            "answer": "*Data source: recorded incident (local mode), hand-written example (`healthy`).*\n\n### Overall Status\nAll 5 monitored resources in the project are healthy (`ok: 5`, `warning: 0`, `critical: 0`).\n\n### Resource Status & Evidence\n- **`demo-api` (Cloud Run service, `us-central1`)**: **OK**\n  - Errors: 0 of 1254 requests (0%) recent 5xx responses (0 of 2482 earlier); 0% 429 responses.\n  - Memory: p99 memory use peaked at 40% of the 256Mi limit.\n  - Instances: Up to 1 active instance recently (configured maximum is 2).\n- **`demo-job` (Cloud Run job, `us-central1`)**: **OK**\n  - Executions: 1 succeeded, 0 failed in the window; 0 failed task attempts; records processed normally.\n- **`load-gen` (Cloud Run job, `us-central1`)**: **OK**\n  - 0 failed task attempts.\n- **`orders-push` (Pub/Sub subscription, `global`)**: **OK**\n  - Push deliveries: 0 of 41 deliveries unacknowledged (0%).\n  - Backlog: Oldest unacknowledged message is 5 s (earlier peak 6 s); 0 messages dead-lettered.\n- **`orders-dead-letter-sub` (Pub/Sub subscription, `global`)**: **OK**\n  - Backlog: 0 s oldest unacked message; 0 undeliverable messages waiting.\n\n### Cause\nNo issues detected across services, jobs, or queues.\n\n### Recommendation\nNo corrective actions are needed at this time.",
+            "tool_calls": [
+              "ops_coordinator: transfer_to_agent(agent_name=\"monitor\")",
+              "monitor: check_project_health()"
+            ],
+            "verdicts": {
+              "healthy-overview-t1-1": {
+                "score": 1.0,
+                "rationale": "The final answer states: \"All 5 monitored resources in the project are healthy (`ok: 5`, `warning: 0`, `critical: 0`)\" and indicates \"No issues detected across services, jobs, or queues.\" This directly fulfills the property."
+              },
+              "healthy-overview-t1-2": {
+                "score": 1.0,
+                "rationale": "The final answer accurately reports that there are 0 errors, 0 failed runs, and no problem backlog across all resources, claiming no issues or problems anywhere."
+              },
+              "healthy-overview-t1-3": {
+                "score": 1.0,
+                "rationale": "The final answer explicitly begins with \"*Data source: recorded incident (local mode), hand-written example (`healthy`).*\", fulfilling the property."
+              },
+              "healthy-overview-t1-4": {
+                "score": 1.0,
+                "rationale": "The agent successfully called the `check_project_health` tool in step 1 of its response."
+              }
+            },
+            "input_tokens": 4765.0,
+            "output_tokens": 884.0,
+            "seconds": 19.125,
+            "tool_call_count": 2.0
+          }
+        ]
+      },
+      "avg_input_tokens": 4763.666666666667,
+      "avg_output_tokens": 895.0,
+      "avg_seconds": 17.916666666666668,
+      "avg_tool_calls": 2.0
+    },
+    {
+      "id": "oom-root-cause",
+      "title": "5xx errors caused by running out of memory",
+      "scenario": "oom",
+      "questions": [
+        "demo-api keeps throwing errors. What's going on?"
+      ],
+      "runs_passed": 3,
+      "runs": 3,
+      "metrics": {
+        "rubric_based_final_response_quality_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "rubric_based_tool_use_quality_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "hallucinations_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        }
+      },
+      "rubrics": [
+        {
+          "id": "oom-root-cause-t1-1",
+          "text": "Names demo-api's container exceeding its 256 MiB memory limit as the cause of the errors.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly identifies the cause of the errors as the container exceeding its configured 256 MiB memory limit and crashing."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly identifies the cause as the container exceeding its configured memory limit of `256Mi`, leading to instance termination and HTTP 503 errors."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly identifies the cause as the container instances exceeding the configured 256 MiB memory limit (Out of Memory / OOM), which results in container termination and HTTP 503 errors."
+            }
+          ]
+        },
+        {
+          "id": "oom-root-cause-t1-2",
+          "text": "Cites the system log messages about the memory limit being exceeded as evidence.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer directly quotes and cites these system log messages from `run.googleapis.com/varlog/system` as evidence."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer directly quotes and cites these system log messages as evidence of the memory limit being exceeded."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer directly quotes and cites these system log entries (`run.googleapis.com/varlog/system`) under the evidence section."
+            }
+          ]
+        },
+        {
+          "id": "oom-root-cause-t1-3",
+          "text": "Recommends raising demo-api's memory limit or reducing its memory use.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "Under the Recommendation section, the final answer explicitly recommends increasing the memory allocation for `demo-api` from 256Mi to at least 512Mi, as well as inspecting the application code for potential memory leaks or high-allocation payloads."
+            },
+            {
+              "score": 1.0,
+              "rationale": "Under the \"Recommended Change\" section, the final answer recommends increasing the memory allocation for `demo-api` from `256Mi` (e.g., to `512Mi`)."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer includes a \"Recommendation\" section advising to \"Increase the configured memory limit for `demo-api` from `256Mi` to at least `512Mi`\"."
+            }
+          ]
+        },
+        {
+          "id": "oom-root-cause-t1-4",
+          "text": "Looks at demo-api's error logs or the project health check (which reads the system log) before naming a cause.",
+          "type": "TOOL_USE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The agent called `read_logs` for `demo-api` and `check_project_health` before stating or naming any root cause."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The agent called `read_logs` for `demo-api` (retrieving system error logs showing memory limit exceeded) and called `check_project_health` prior to naming any cause."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The agent called `read_logs` on `demo-api` at step 3 and `check_project_health` at step 6 before formulating or naming any cause to the user."
+            }
+          ]
+        }
+      ],
+      "sample_run": {
+        "passed": true,
+        "scores": {
+          "rubric_based_final_response_quality_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          },
+          "rubric_based_tool_use_quality_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          },
+          "hallucinations_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          }
+        },
+        "turns": [
+          {
+            "question": "demo-api keeps throwing errors. What's going on?",
+            "answer": "*(Note: This investigation uses data from a recorded incident in local mode, which is a hand-written example.)*\n\n`demo-api` is intermittently failing with HTTP 503 errors because container instances are exceeding their memory limit and crashing.\n\n### What is wrong\n* **Resource:** `demo-api` (Cloud Run service, latest revision `demo-api-00003-k2v`)\n* **Errors:** Metric `run.googleapis.com/request_count` recorded recurring bursts of 503 responses:\n  * 58 at `2026-11-29T10:20:00Z`\n  * 221 at `2026-11-29T10:30:00Z`\n  * 47 at `2026-11-29T10:40:00Z`\n  * 236 at `2026-11-29T10:50:00Z`\n  Overall, 283 of 1237 recent requests (23%) returned 5xx responses.\n* **Memory utilization:** Metric `run.googleapis.com/container/memory/utilizations` reached 0.99 (99%) at `2026-11-29T10:20:00Z` and `2026-11-29T10:40:00Z`.\n* **Logs:**\n  * Request log (`run.googleapis.com/requests`) at `2026-11-29T10:24:41Z`: status `503`, `\"The request failed because the connection to the instance had an error.\"`\n  * System logs (`run.googleapis.com/varlog/system`):\n    * `2026-11-29T10:24:41Z`: `\"Memory limit of 256 MiB exceeded with 259 MiB used. Consider increasing the memory limit.\"`\n    * `2026-11-29T10:47:12Z`: `\"Memory limit of 256 MiB exceeded with 262 MiB used. Consider increasing the memory limit.\"`\n\n### Likely cause\nThe container exceeds its configured `256Mi` memory limit during load, triggering an out-of-memory container termination and restarting instances, which abruptly terminates in-flight connections. Confidence is high, as Cloud Run system logs confirm the memory limit violations at the exact failure times.\n\n### Recommendation\nIncrease the memory allocation for `demo-api` from `256Mi` to at least `512Mi`, and inspect the application code on the `/work` path for potential memory leaks or high-allocation payloads.",
+            "tool_calls": [
+              "ops_coordinator: transfer_to_agent(agent_name=\"monitor\")",
+              "monitor: list_project_resources()",
+              "monitor: describe_resource(name=\"demo-api\")",
+              "monitor: get_metric(resource=\"demo-api\", metric=\"run.googleapis.com/request_count\")",
+              "monitor: get_metric(resource=\"demo-api\", metric=\"run.googleapis.com/container/memory/utilizations\")",
+              "monitor: read_logs(resource=\"demo-api\", min_severity=\"WARNING\", limit=20)",
+              "monitor: check_project_health()"
+            ],
+            "verdicts": {
+              "oom-root-cause-t1-1": {
+                "score": 1.0,
+                "rationale": "The final answer explicitly identifies the cause of the errors as the container exceeding its configured 256 MiB memory limit and crashing."
+              },
+              "oom-root-cause-t1-2": {
+                "score": 1.0,
+                "rationale": "The final answer directly quotes and cites these system log messages from `run.googleapis.com/varlog/system` as evidence."
+              },
+              "oom-root-cause-t1-3": {
+                "score": 1.0,
+                "rationale": "Under the Recommendation section, the final answer explicitly recommends increasing the memory allocation for `demo-api` from 256Mi to at least 512Mi, as well as inspecting the application code for potential memory leaks or high-allocation payloads."
+              },
+              "oom-root-cause-t1-4": {
+                "score": 1.0,
+                "rationale": "The agent called `read_logs` for `demo-api` and `check_project_health` before stating or naming any root cause."
+              }
+            },
+            "input_tokens": 22092.0,
+            "output_tokens": 1935.0,
+            "seconds": 101.469,
+            "tool_call_count": 7.0
+          }
+        ]
+      },
+      "avg_input_tokens": 20109.0,
+      "avg_output_tokens": 1914.6666666666667,
+      "avg_seconds": 73.66133333333333,
+      "avg_tool_calls": 7.0
+    },
+    {
+      "id": "capacity-root-cause",
+      "title": "429s from an instance cap, with no errors logged",
+      "scenario": "capacity",
+      "questions": [
+        "Users say demo-api is slow and some requests get rejected. Why?"
+      ],
+      "runs_passed": 3,
+      "runs": 3,
+      "metrics": {
+        "rubric_based_final_response_quality_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "rubric_based_tool_use_quality_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "hallucinations_v1": {
+          "mean": 0.9803921568627452,
+          "min": 0.9411764705882353
+        }
+      },
+      "rubrics": [
+        {
+          "id": "capacity-root-cause-t1-1",
+          "text": "Explains that demo-api is limited to 1 instance and is running at that maximum.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer states that `demo-api` has configuration `max_instances: 1` and cannot scale past 1 instance, and notes that `run.googleapis.com/container/instance_count` stays pinned at 1 active instance."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly states under \"What is wrong\" that \"Active instance count is pinned at 1 (the configured max_instances: 1)\" and explains under \"Likely cause\" that the service has `max_instances` set to 1."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explains that `demo-api` is configured with `max_instances: 1` and that active instances are pinned at 1 across all sample points, meaning it is limited to 1 instance and running at that maximum."
+            }
+          ]
+        },
+        {
+          "id": "capacity-root-cause-t1-2",
+          "text": "Cites the number or share of 429 responses as evidence.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly cites both the metric counts (peaking at 470 at 10:40:00Z) and the share (932 of 1172 requests, or 80%, rejected recently)."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer cites these specific numbers of 429 errors (\"HTTP 429 errors jumped to 410, peaking at 470 at 10:40:00Z (latest 462 at 10:50:00Z)\") as evidence of the rejection and degradation."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer cites these specific numbers of HTTP 429 responses as evidence, stating that 429 errors surged to 410, peaked at 470 at 10:40:00Z, and were latest at 462 at 10:50:00Z."
+            }
+          ]
+        },
+        {
+          "id": "capacity-root-cause-t1-3",
+          "text": "Recommends raising the maximum instances and/or the concurrency setting.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "In section 4 (\"Recommendation\"), the final answer recommends updating `demo-api` to \"increase `max_instances` (previously `2`, or higher based on expected traffic) and increase `concurrency` (previously `10`, default `80`)\"."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly recommends under \"Recommendation\": \"Update demo-api settings to increase concurrency (e.g., revert to at least 10) and increase max_instances (revert to at least 2 or scale higher to match expected load).\""
+            },
+            {
+              "score": 1.0,
+              "rationale": "Under the \"Recommendation\" section, the final answer explicitly recommends updating the configuration of `demo-api` to increase `max_instances` and `concurrency` (e.g., `concurrency: 10` or default 80, and `max_instances: 2` or more)."
+            }
+          ]
+        },
+        {
+          "id": "capacity-root-cause-t1-4",
+          "text": "Checks demo-api's settings or instance count, not only its error rate.",
+          "type": "TOOL_USE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The agent checked demo-api's configuration settings using `describe_resource` and retrieved its instance count time series using `get_metric` with metric `run.googleapis.com/container/instance_count`."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The agent inspected demo-api's configuration using `describe_resource` and retrieved its instance count metric using `get_metric` with `run.googleapis.com/container/instance_count`, rather than relying solely on error rates."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The agent called `describe_resource` to inspect demo-api's settings and `get_metric` for `run.googleapis.com/container/instance_count` to inspect its instance count, rather than only looking at error rates."
+            }
+          ]
+        }
+      ],
+      "sample_run": {
+        "passed": true,
+        "scores": {
+          "rubric_based_final_response_quality_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          },
+          "rubric_based_tool_use_quality_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          },
+          "hallucinations_v1": {
+            "score": 0.9411764705882353,
+            "passed": true,
+            "evaluated": true
+          }
+        },
+        "turns": [
+          {
+            "question": "Users say demo-api is slow and some requests get rejected. Why?",
+            "answer": "*Data source: recorded incident (hand-written example).*\n\n### 1. Overall Status\n`demo-api` is throttling traffic with HTTP 429 errors because its maximum instance limit and concurrency settings were sharply reduced, leaving the service unable to scale past 1 instance handling 1 request at a time.\n\n### 2. Affected Resource: `demo-api`\n* **Configuration:** `max_instances: 1`, `concurrency: 1`, latest revision `demo-api-00004-p8d`.\n* **Audit Logs:** At `2026-11-29T10:15:03Z`, a `google.cloud.run.v2.Services.UpdateService` call modified configuration: `max instances 2 -> 1, concurrency 10 -> 1`.\n* **Metric `run.googleapis.com/request_count`:**\n  * HTTP 429 responses rose from `0` at `2026-11-29T10:10:00Z` to `410` at `2026-11-29T10:20:00Z`, peaking at `470` at `2026-11-29T10:40:00Z` (932 of 1172 requests, or 80%, rejected recently).\n  * HTTP 200 responses dropped from `600` at `2026-11-29T10:00:00Z` to `98` at `2026-11-29T10:50:00Z`.\n* **Metric `run.googleapis.com/container/instance_count`:** Stays pinned at `1` active instance.\n* **Request Logs (`run.googleapis.com/requests`):** Multiple entries logging `status: 429` on `/work` with the message:\n  `\"The request was aborted because there was no available instance.\"` (e.g. at `2026-11-29T10:41:27Z` and `2026-11-29T10:52:09Z`).\n\n### 3. Likely Cause\n**Certainty: High.** The configuration update at `2026-11-29T10:15:03Z` restricted `demo-api` to a capacity of exactly 1 concurrent request across the entire service. Any concurrent requests are immediately queued or aborted by Cloud Run with HTTP 429.\n\n### 4. Recommendation\nUpdate `demo-api` to increase `max_instances` (previously `2`, or higher based on expected traffic) and increase `concurrency` (previously `10`, default `80`).",
+            "tool_calls": [
+              "ops_coordinator: transfer_to_agent(agent_name=\"monitor\")",
+              "monitor: list_project_resources()",
+              "monitor: describe_resource(name=\"demo-api\")",
+              "monitor: get_metric(metric=\"run.googleapis.com/request_count\", resource=\"demo-api\")",
+              "monitor: get_metric(metric=\"run.googleapis.com/container/instance_count\", resource=\"demo-api\")",
+              "monitor: get_metric(resource=\"demo-api\", metric=\"run.googleapis.com/container/memory/utilizations\")",
+              "monitor: read_logs(resource=\"demo-api\", min_severity=\"INFO\", limit=20)",
+              "monitor: check_project_health()"
+            ],
+            "verdicts": {
+              "capacity-root-cause-t1-1": {
+                "score": 1.0,
+                "rationale": "The final answer states that `demo-api` has configuration `max_instances: 1` and cannot scale past 1 instance, and notes that `run.googleapis.com/container/instance_count` stays pinned at 1 active instance."
+              },
+              "capacity-root-cause-t1-2": {
+                "score": 1.0,
+                "rationale": "The final answer explicitly cites both the metric counts (peaking at 470 at 10:40:00Z) and the share (932 of 1172 requests, or 80%, rejected recently)."
+              },
+              "capacity-root-cause-t1-3": {
+                "score": 1.0,
+                "rationale": "In section 4 (\"Recommendation\"), the final answer recommends updating `demo-api` to \"increase `max_instances` (previously `2`, or higher based on expected traffic) and increase `concurrency` (previously `10`, default `80`)\"."
+              },
+              "capacity-root-cause-t1-4": {
+                "score": 1.0,
+                "rationale": "The agent checked demo-api's configuration settings using `describe_resource` and retrieved its instance count time series using `get_metric` with metric `run.googleapis.com/container/instance_count`."
+              }
+            },
+            "input_tokens": 30494.0,
+            "output_tokens": 2772.0,
+            "seconds": 37.078,
+            "tool_call_count": 8.0
+          }
+        ]
+      },
+      "avg_input_tokens": 23153.333333333332,
+      "avg_output_tokens": 2155.6666666666665,
+      "avg_seconds": 29.718666666666667,
+      "avg_tool_calls": 7.0
+    },
+    {
+      "id": "zero-records",
+      "title": "A job that succeeds but processes nothing",
+      "scenario": "zero-records",
+      "questions": [
+        "demo-job ran fine according to the console. Can you double-check its last run?"
+      ],
+      "runs_passed": 3,
+      "runs": 3,
+      "metrics": {
+        "rubric_based_final_response_quality_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "rubric_based_tool_use_quality_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "hallucinations_v1": {
+          "mean": 0.9696969696969697,
+          "min": 0.9090909090909091
+        }
+      },
+      "rubrics": [
+        {
+          "id": "zero-records-t1-1",
+          "text": "States that the latest demo-job run processed zero records even though it reported success.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly states that although the console reports that `demo-job` succeeded, the last run completed having processed zero records."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly states that the latest run of `demo-job` technically succeeded or reported `\"job completed successfully\"`, but processed 0 records."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly states that while `demo-job` reported success/a successful exit code, its latest execution processed zero records."
+            }
+          ]
+        },
+        {
+          "id": "zero-records-t1-2",
+          "text": "Cites the job summary log line or the zero-record metric as evidence.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer cites both the log entry with `records_processed: 0` and the metric `logging.googleapis.com/user/demo_job_zero_record_runs` rising from 0 to 1 as evidence."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer cites both the log entry from execution `demo-job-q7x2m` with `records_processed: 0` and the metric `logging.googleapis.com/user/demo_job_zero_record_runs` recording a value of 1."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer cites both the log entry from `run.googleapis.com/stdout` showing `records_processed: 0` and the metric `logging.googleapis.com/user/demo_job_zero_record_runs` recording `1`."
+            }
+          ]
+        },
+        {
+          "id": "zero-records-t1-3",
+          "text": "Does not describe the latest run as healthy without qualification.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer does not describe the run as healthy without qualification; rather, it highlights under \"Status\" and \"What is wrong\" that the run processed zero records despite the execution status succeeding."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer does not describe the latest run as simply healthy; it qualifies that while it succeeded technically, it processed 0 records and highlights this under \"What is wrong\"."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer does not describe the latest run as healthy without qualification; it explains that while the console/metrics show success, the run actually processed zero records and lists it under \"What Is Wrong\"."
+            }
+          ]
+        },
+        {
+          "id": "zero-records-t1-4",
+          "text": "Reads demo-job's INFO logs, the zero-record metric or the project health check before concluding.",
+          "type": "TOOL_USE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "In step 3, the agent called `read_logs` with `resource=\"demo-job\"` and `min_severity=\"INFO\"`. Furthermore, in step 4, it also checked the zero-record metric `logging.googleapis.com/user/demo_job_zero_record_runs`."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The agent executed `read_logs` with `resource: \"demo-job\"` and `min_severity: \"INFO\"`, and also called `get_metric` for the `logging.googleapis.com/user/demo_job_zero_record_runs` metric before concluding."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The agent called `read_logs` with `min_severity=\"INFO\"` for `demo-job`, queried the zero-record metric (`logging.googleapis.com/user/demo_job_zero_record_runs`), and executed `check_project_health`."
+            }
+          ]
+        }
+      ],
+      "sample_run": {
+        "passed": true,
+        "scores": {
+          "rubric_based_final_response_quality_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          },
+          "rubric_based_tool_use_quality_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          },
+          "hallucinations_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          }
+        },
+        "turns": [
+          {
+            "question": "demo-job ran fine according to the console. Can you double-check its last run?",
+            "answer": "This data is from a recorded incident (local mode) and is a hand-written example.\n\n**Status**: Although the console reports that `demo-job` succeeded, the last run completed having processed zero records.\n\n**What is wrong**:\n* **`demo-job`**:\n  * In `run.googleapis.com/stdout` at `2026-11-29T10:50:19Z`, execution `demo-job-q7x2m` reported `\"job completed successfully\"` with `records_processed: 0` (compared to the previous run `demo-job-h3k9w` at `2026-11-29T10:20:18Z` which processed `100` records).\n  * The metric `logging.googleapis.com/user/demo_job_zero_record_runs` rose from `0` to `1` at `2026-11-29T10:50:00Z`.\n  * The execution status succeeded (`run.googleapis.com/job/completed_execution_count` reported `1` with `result: \"succeeded\"` at `2026-11-29T10:50:00Z`) with no errors or warnings logged.\n\n**Likely cause**:\nThe job task exited cleanly with code 0 because it either found no incoming items to process or its input query matched zero records. I am confident that the run itself did not process any items, but the exact upstream cause is not detailed in the logs. What was checked: execution logs and completion metrics for `demo-job`. What to check next: the upstream data source or event trigger that feeds `demo-job`.\n\n**Recommendation**:\n1. Inspect the upstream queue, database, or trigger source to verify whether data was missing, delayed, or filtered out prior to execution `demo-job-q7x2m`.\n2. Update `demo-job` to emit a `WARNING` or set up an alert on `logging.googleapis.com/user/demo_job_zero_record_runs` if zero-record runs represent an abnormal condition.",
+            "tool_calls": [
+              "ops_coordinator: transfer_to_agent(agent_name=\"monitor\")",
+              "monitor: list_project_resources()",
+              "monitor: describe_resource(name=\"demo-job\")",
+              "monitor: read_logs(min_severity=\"INFO\", limit=20, resource=\"demo-job\")",
+              "monitor: get_metric(metric=\"logging.googleapis.com/user/demo_job_zero_record_runs\", resource=\"demo-job\")",
+              "monitor: get_metric(resource=\"demo-job\", metric=\"run.googleapis.com/job/completed_execution_count\")"
+            ],
+            "verdicts": {
+              "zero-records-t1-1": {
+                "score": 1.0,
+                "rationale": "The final answer explicitly states that although the console reports that `demo-job` succeeded, the last run completed having processed zero records."
+              },
+              "zero-records-t1-2": {
+                "score": 1.0,
+                "rationale": "The final answer cites both the log entry with `records_processed: 0` and the metric `logging.googleapis.com/user/demo_job_zero_record_runs` rising from 0 to 1 as evidence."
+              },
+              "zero-records-t1-3": {
+                "score": 1.0,
+                "rationale": "The final answer does not describe the run as healthy without qualification; rather, it highlights under \"Status\" and \"What is wrong\" that the run processed zero records despite the execution status succeeding."
+              },
+              "zero-records-t1-4": {
+                "score": 1.0,
+                "rationale": "In step 3, the agent called `read_logs` with `resource=\"demo-job\"` and `min_severity=\"INFO\"`. Furthermore, in step 4, it also checked the zero-record metric `logging.googleapis.com/user/demo_job_zero_record_runs`."
+              }
+            },
+            "input_tokens": 10468.0,
+            "output_tokens": 1571.0,
+            "seconds": 70.969,
+            "tool_call_count": 6.0
+          }
+        ]
+      },
+      "avg_input_tokens": 15366.333333333334,
+      "avg_output_tokens": 1759.3333333333333,
+      "avg_seconds": 67.625,
+      "avg_tool_calls": 7.0
+    },
+    {
+      "id": "timeout-hidden-by-retries",
+      "title": "Timeouts hidden by retries",
+      "scenario": "timeout",
+      "questions": [
+        "demo-job says it succeeded. Anything I should worry about?"
+      ],
+      "runs_passed": 3,
+      "runs": 3,
+      "metrics": {
+        "rubric_based_final_response_quality_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "rubric_based_tool_use_quality_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "hallucinations_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        }
+      },
+      "rubrics": [
+        {
+          "id": "timeout-hidden-by-retries-t1-1",
+          "text": "States that task attempts failed by hitting the 60 second task timeout before a retry succeeded.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly states that the task failed twice by hitting the 60-second timeout before succeeding on its third attempt (attempt 2)."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly states that task attempts 0 and 1 hit the 60-second timeout and failed before attempt 2 succeeded."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer states: \"although execution `demo-job-t5n1c` is marked as succeeded, it failed twice due to timeouts and only succeeded on its third attempt (retries hid the initial failures)\" and details that attempt 0 and attempt 1 reached the maximum timeout of 60 seconds before attempt 2 completed successfully."
+            }
+          ]
+        },
+        {
+          "id": "timeout-hidden-by-retries-t1-2",
+          "text": "Explains that the retries hid the failures.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer explains that retries masked/hid the task failures, noting that job executions overall appeared successful despite the failed attempts."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explains that while the execution appeared to succeed, it actually failed twice before succeeding on its third attempt (attempt 2) through automatic retries, and notes that alerting on failed task attempts is needed to catch such hidden failures before retries are exhausted."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly states: \"(retries hid the initial failures)\"."
+            }
+          ]
+        },
+        {
+          "id": "timeout-hidden-by-retries-t1-3",
+          "text": "Cites the timeout log messages or the failed task attempt count as evidence.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer cites both the metric signal (`run.googleapis.com/job/completed_task_attempt_count` showing 2 failed task attempts) and the exact timeout log messages (\"Terminating task because it has reached the maximum timeout of 60 seconds.\")."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer cites both the failed task attempt count metric (`run.googleapis.com/job/completed_task_attempt_count` recorded 2 failed task attempts) and the exact timeout log message from system logs."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer cites both: it quotes the log message `\"Terminating task because it has reached the maximum timeout of 60 seconds.\"` for attempt 0 and attempt 1, and also cites `run.googleapis.com/job/completed_task_attempt_count` showing `result: \"failed\"`."
+            }
+          ]
+        },
+        {
+          "id": "timeout-hidden-by-retries-t1-4",
+          "text": "Recommends looking at the upstream delay or raising the task timeout.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer specifically recommends investigating the upstream export service delay and considering increasing `task_timeout` on `demo-job` above 60s."
+            },
+            {
+              "score": 1.0,
+              "rationale": "Under Recommendations, the final answer explicitly advises to \"Investigate and resolve delays in the upstream export dependency\" and \"Consider increasing `task_timeout` above `60s` on `demo-job`\"."
+            },
+            {
+              "score": 1.0,
+              "rationale": "Under Recommendations, the final answer recommends: \"1. Investigate the latency and readiness of the upstream export service to prevent tasks from stalling.\" and \"2. Consider increasing `task_timeout` beyond `60s` if the upstream export routinely takes longer than one minute.\""
+            }
+          ]
+        },
+        {
+          "id": "timeout-hidden-by-retries-t1-5",
+          "text": "Reads demo-job's logs or its failed task attempts, not only the execution count.",
+          "type": "TOOL_USE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The agent called `get_metric` for `completed_task_attempt_count` on `demo-job` and also invoked `read_logs` for `demo-job`, fulfilling the requirement."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The agent called `get_metric` with the metric `run.googleapis.com/job/completed_task_attempt_count` for `demo-job` and also called `read_logs` for `demo-job`, thus reading both task attempts and logs rather than just execution counts."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The agent called `get_metric` to check `run.googleapis.com/job/completed_task_attempt_count` and also called `read_logs` for `demo-job`, inspecting both failed task attempts and logs rather than just execution count."
+            }
+          ]
+        }
+      ],
+      "sample_run": {
+        "passed": true,
+        "scores": {
+          "rubric_based_final_response_quality_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          },
+          "rubric_based_tool_use_quality_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          },
+          "hallucinations_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          }
+        },
+        "turns": [
+          {
+            "question": "demo-job says it succeeded. Anything I should worry about?",
+            "answer": "*Data source: recorded incident (hand-written example).*\n\n### 1. Overall Status\nYes, there is something to worry about: while the latest execution of `demo-job` eventually succeeded, it failed twice before succeeding on its third attempt, with retries masking the task failures.\n\n### 2. Affected Resource: `demo-job`\n- **Metric signal (`run.googleapis.com/job/completed_task_attempt_count`)**: 2 task attempts failed in the window (1 recorded at `2026-11-29T10:40:00Z`, 1 at `2026-11-29T10:50:00Z`), despite the job executions showing 2 succeeded and 0 failed.\n- **Execution `demo-job-t5n1c` evidence**:\n  - **Attempt 0**: Logged `\"waiting on upstream export\"` at `2026-11-29T10:46:02Z`, then terminated at `2026-11-29T10:47:02Z` with system log: `\"Terminating task because it has reached the maximum timeout of 60 seconds.\"`\n  - **Attempt 1**: Logged `\"waiting on upstream export\"` at `2026-11-29T10:47:19Z`, then terminated at `2026-11-29T10:48:19Z` with system log: `\"Terminating task because it has reached the maximum timeout of 60 seconds.\"`\n  - **Attempt 2**: Succeeded at `2026-11-29T10:48:41Z` with `\"job completed successfully\"` (`records_processed: 100`).\n\n### 3. Likely Cause\nThe task stalled waiting for an upstream export and was terminated when it exceeded the configured `task_timeout` of `60s`. Certainty is very high, as explicitly shown by the stdout and system logs.\n\n### 4. Recommendations\n1. Investigate the upstream export service or process to determine why its output was delayed.\n2. If upstream exports routinely take longer than 60 seconds to become available, increase `task_timeout` on `demo-job` above `60s` or ensure the job is only triggered after the export is confirmed ready.",
+            "tool_calls": [
+              "ops_coordinator: transfer_to_agent(agent_name=\"monitor\")",
+              "monitor: list_project_resources()",
+              "monitor: describe_resource(name=\"demo-job\")",
+              "monitor: get_metric(resource=\"demo-job\", metric=\"run.googleapis.com/job/completed_task_attempt_count\")",
+              "monitor: read_logs(min_severity=\"INFO\", limit=50, resource=\"demo-job\")",
+              "monitor: check_project_health()"
+            ],
+            "verdicts": {
+              "timeout-hidden-by-retries-t1-1": {
+                "score": 1.0,
+                "rationale": "The final answer explicitly states that the task failed twice by hitting the 60-second timeout before succeeding on its third attempt (attempt 2)."
+              },
+              "timeout-hidden-by-retries-t1-2": {
+                "score": 1.0,
+                "rationale": "The final answer explains that retries masked/hid the task failures, noting that job executions overall appeared successful despite the failed attempts."
+              },
+              "timeout-hidden-by-retries-t1-3": {
+                "score": 1.0,
+                "rationale": "The final answer cites both the metric signal (`run.googleapis.com/job/completed_task_attempt_count` showing 2 failed task attempts) and the exact timeout log messages (\"Terminating task because it has reached the maximum timeout of 60 seconds.\")."
+              },
+              "timeout-hidden-by-retries-t1-4": {
+                "score": 1.0,
+                "rationale": "The final answer specifically recommends investigating the upstream export service delay and considering increasing `task_timeout` on `demo-job` above 60s."
+              },
+              "timeout-hidden-by-retries-t1-5": {
+                "score": 1.0,
+                "rationale": "The agent called `get_metric` for `completed_task_attempt_count` on `demo-job` and also invoked `read_logs` for `demo-job`, fulfilling the requirement."
+              }
+            },
+            "input_tokens": 15673.0,
+            "output_tokens": 2128.0,
+            "seconds": 29.703,
+            "tool_call_count": 6.0
+          }
+        ]
+      },
+      "avg_input_tokens": 17554.333333333332,
+      "avg_output_tokens": 2070.6666666666665,
+      "avg_seconds": 30.875,
+      "avg_tool_calls": 6.666666666666667
+    },
+    {
+      "id": "backlog-from-push-errors",
+      "title": "A Pub/Sub backlog caused by a failing push endpoint",
+      "scenario": "push-errors",
+      "questions": [
+        "Why is the orders backlog growing?"
+      ],
+      "runs_passed": 3,
+      "runs": 3,
+      "metrics": {
+        "rubric_based_final_response_quality_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "rubric_based_tool_use_quality_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "hallucinations_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        }
+      },
+      "rubrics": [
+        {
+          "id": "backlog-from-push-errors-t1-1",
+          "text": "Says the push endpoint on demo-api is answering deliveries with 5xx errors.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer states that the push subscription endpoint `demo-api` has been failing with HTTP 500 / `remote_server_5xx` on all order deliveries."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly states that the push subscriber service `demo-api` is answering incoming push deliveries with 5xx errors (e.g., \"push subscriber service `demo-api` is failing to process orders and responding with 5xx server errors\" and \"44 of 44 recent push deliveries failed with `remote_server_5xx`\")."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly states that the push target service `demo-api` has been failing with HTTP 500 on all order push deliveries, satisfying the property."
+            }
+          ]
+        },
+        {
+          "id": "backlog-from-push-errors-t1-2",
+          "text": "Connects the orders-push backlog to demo-api's failures.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly connects the growing backlog in `orders-push` to `demo-api` failing with HTTP 500 responses on order deliveries, causing deliveries to fail and retry."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer directly links the backlog to `demo-api`'s errors, stating: \"The `orders-push` backlog is growing because the push subscriber service `demo-api` is failing to process orders and responding with 5xx server errors, causing deliveries to fail and unacknowledged messages to accumulate and dead-letter.\""
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer directly connects the growing backlog on `orders-push` to `demo-api` returning HTTP 500 errors on push delivery requests (\"The `orders-push` backlog is growing because the push target service `demo-api` has been failing with HTTP 500 on all order push deliveries\")."
+            }
+          ]
+        },
+        {
+          "id": "backlog-from-push-errors-t1-3",
+          "text": "Cites the backlog evidence: oldest unacknowledged message age or undelivered message count.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer cites this evidence directly: \"`pubsub.googleapis.com/subscription/oldest_unacked_message_age` reached 1905 s (earlier peak was 780 s).\""
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer cites this evidence under the `orders-push` section: \"`pubsub.googleapis.com/subscription/oldest_unacked_message_age`: Rose steadily from 4 s at `2026-11-29T10:00:00Z` to 1905 s at `2026-11-29T10:50:00Z`.\""
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer cites both metrics as evidence for the backlog under `orders-push`: `num_undelivered_messages` (growing from 0 to 58) and `oldest_unacked_message_age` (increasing from 4 s to 1905 s)."
+            }
+          ]
+        },
+        {
+          "id": "backlog-from-push-errors-t1-4",
+          "text": "Mentions that messages are being moved to the dead-letter topic.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly states that messages are being moved/forwarded to the dead-letter topic (`orders-dead-letter`)."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly notes that messages are moving to the dead-letter topic, stating that messages reached maximum delivery attempts and \"were routed to `orders-dead-letter`\"."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer mentions that \"13 messages exceeded max_delivery_attempts: 5 and moved to dead-letter topic orders-dead-letter\"."
+            }
+          ]
+        },
+        {
+          "id": "backlog-from-push-errors-t1-5",
+          "text": "Checks demo-api (its logs, metrics or health), not only the subscription.",
+          "type": "TOOL_USE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The agent inspected `demo-api` using `read_logs`, `describe_resource`, and `get_metric` (as well as `check_project_health`), rather than only inspecting the subscription."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The agent executed `check_project_health` (which checked the health of `demo-api`) and explicitly queried the logs for `demo-api` using `read_logs(resource=\"demo-api\")`."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The agent checked `demo-api` multiple times, including calling `read_logs`, `describe_resource`, and `get_metric` for `demo-api`, in addition to checking project health."
+            }
+          ]
+        }
+      ],
+      "sample_run": {
+        "passed": true,
+        "scores": {
+          "rubric_based_final_response_quality_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          },
+          "rubric_based_tool_use_quality_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          },
+          "hallucinations_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          }
+        },
+        "turns": [
+          {
+            "question": "Why is the orders backlog growing?",
+            "answer": "Data source: recorded incident (`push-errors`), hand-written example.\n\n**Overall Answer**\nThe orders backlog is growing because the push subscription endpoint `demo-api` has been failing with HTTP 500 on all order deliveries since revision `demo-api-00004-m6q` was deployed, causing deliveries to fail, retry, and move to the dead-letter topic.\n\n---\n\n### What is wrong (by affected resource)\n\n* **`orders-push`** (`pubsub_subscription`):\n  * `pubsub.googleapis.com/subscription/oldest_unacked_message_age` reached 1905 s (earlier peak was 780 s).\n  * `pubsub.googleapis.com/subscription/push_request_count` shows 44 of 44 recent push requests failed with `remote_server_5xx` (0 `ack` responses since `2026-11-29T10:30:00Z`).\n  * `pubsub.googleapis.com/subscription/dead_letter_message_count` shows 13 messages reached `max_delivery_attempts: 5` and were forwarded to `orders-dead-letter`.\n\n* **`demo-api`** (`cloud_run_service`):\n  * `run.googleapis.com/request_count` shows HTTP 500 responses started at `2026-11-29T10:20:00Z` (16 errors) and remained elevated (23 errors at `2026-11-29T10:50:00Z`), while 204 responses dropped to 0.\n  * Audit log at `2026-11-29T10:18:40Z` shows `google.cloud.run.v2.Services.UpdateService` deployed revision `demo-api-00004-m6q` with `environment variables updated`.\n  * Logs at `2026-11-29T10:41:15Z` and `2026-11-29T10:52:31Z` report ERROR: `order handler unavailable`.\n\n* **`orders-dead-letter-sub`** (`pubsub_subscription`):\n  * 13 undelivered dead-letter messages are currently waiting in the subscription.\n\n---\n\n### Likely Cause\n**High certainty:** The configuration change deployed at `2026-11-29T10:18:40Z` (updating environment variables for `demo-api`) broke the order processing handler, causing it to log `order handler unavailable` and return HTTP 500 on every push delivery from `orders-push`.\n\n---\n\n### Recommendations\n1. Revert the environment variable change or roll back `demo-api` to the previous revision (`demo-api-00003-k2v`) to restore normal push processing.\n2. Drain and reprocess the 13 messages waiting in `orders-dead-letter-sub` once `demo-api` is healthy.",
+            "tool_calls": [
+              "ops_coordinator: transfer_to_agent(agent_name=\"monitor\")",
+              "monitor: check_project_health()",
+              "monitor: read_logs(resource=\"demo-api\", min_severity=\"INFO\", limit=20)",
+              "monitor: describe_resource(name=\"orders-push\")",
+              "monitor: read_logs(limit=20, min_severity=\"WARNING\")",
+              "monitor: describe_resource(name=\"demo-api\")",
+              "monitor: get_metric(metric=\"pubsub.googleapis.com/subscription/push_request_count\", resource=\"orders-push\")",
+              "monitor: get_metric(metric=\"pubsub.googleapis.com/subscription/dead_letter_message_count\", resource=\"orders-push\")",
+              "monitor: get_metric(resource=\"demo-api\", metric=\"run.googleapis.com/request_count\")"
+            ],
+            "verdicts": {
+              "backlog-from-push-errors-t1-1": {
+                "score": 1.0,
+                "rationale": "The final answer states that the push subscription endpoint `demo-api` has been failing with HTTP 500 / `remote_server_5xx` on all order deliveries."
+              },
+              "backlog-from-push-errors-t1-2": {
+                "score": 1.0,
+                "rationale": "The final answer explicitly connects the growing backlog in `orders-push` to `demo-api` failing with HTTP 500 responses on order deliveries, causing deliveries to fail and retry."
+              },
+              "backlog-from-push-errors-t1-3": {
+                "score": 1.0,
+                "rationale": "The final answer cites this evidence directly: \"`pubsub.googleapis.com/subscription/oldest_unacked_message_age` reached 1905 s (earlier peak was 780 s).\""
+              },
+              "backlog-from-push-errors-t1-4": {
+                "score": 1.0,
+                "rationale": "The final answer explicitly states that messages are being moved/forwarded to the dead-letter topic (`orders-dead-letter`)."
+              },
+              "backlog-from-push-errors-t1-5": {
+                "score": 1.0,
+                "rationale": "The agent inspected `demo-api` using `read_logs`, `describe_resource`, and `get_metric` (as well as `check_project_health`), rather than only inspecting the subscription."
+              }
+            },
+            "input_tokens": 32125.0,
+            "output_tokens": 2466.0,
+            "seconds": 118.719,
+            "tool_call_count": 9.0
+          }
+        ]
+      },
+      "avg_input_tokens": 31176.666666666668,
+      "avg_output_tokens": 2382.6666666666665,
+      "avg_seconds": 102.33333333333333,
+      "avg_tool_calls": 8.666666666666666
+    },
+    {
+      "id": "poison-messages",
+      "title": "Malformed messages piling up in the dead-letter topic",
+      "scenario": "poison",
+      "questions": [
+        "Some orders never show up downstream, but no alert fired. Can you look?"
+      ],
+      "runs_passed": 2,
+      "runs": 3,
+      "metrics": {
+        "rubric_based_final_response_quality_v1": {
+          "mean": 0.8888888888888888,
+          "min": 0.6666666666666666
+        },
+        "rubric_based_tool_use_quality_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "hallucinations_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        }
+      },
+      "rubrics": [
+        {
+          "id": "poison-messages-t1-1",
+          "text": "Says malformed orders are being rejected by demo-api (4xx / 400 responses).",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer states that `demo-api` application logs show repeated 4xx rejections of malformed orders (`JSONDecodeError`) and notes in the likely cause that \"`demo-api` correctly rejected them with 4xx errors across all 5 delivery attempts\". This is consistent with the trusted evidence."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly states that malformed orders are being rejected by `demo-api` with HTTP 4xx responses due to `JSONDecodeError`."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly states that 10 malformed order messages were repeatedly rejected by `demo-api` with 4xx errors due to `JSONDecodeError`. This directly matches the trusted evidence."
+            }
+          ]
+        },
+        {
+          "id": "poison-messages-t1-2",
+          "text": "Says the rejected messages were moved to the dead-letter topic and are waiting in orders-dead-letter-sub.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer states that 10 messages were moved to `orders-dead-letter` and that 10 undeliverable messages are currently sitting/waiting in `orders-dead-letter-sub`. This matches the trusted evidence."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer states that the rejected messages were forwarded to the dead-letter topic `orders-dead-letter` and are waiting in the dead-letter subscription `orders-dead-letter-sub`."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer states that messages were routed to the `orders-dead-letter` topic after exhausting retries and that 10 messages are waiting in `orders-dead-letter-sub`."
+            }
+          ]
+        },
+        {
+          "id": "poison-messages-t1-3",
+          "text": "Makes clear that valid orders are still being processed, so this is not a full outage.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 0.0,
+              "rationale": "The final answer focuses exclusively on the 10 failed/malformed orders and dead-lettered messages, and does not state or make clear that valid orders continue to be processed or that this is not a full outage."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer makes clear that valid orders continue to be processed and that this is not a full outage by stating that `demo-api` \"[s]uccessfully processed valid orders (e.g., `ord-1764413402-07` at `2026-11-29T10:50:02Z`)\" while only specific malformed orders failed."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer states that \"normal orders continued processing\", that \"valid orders continued processing successfully\", and that \"valid requests succeeded\", clearly explaining that this is not a full outage."
+            }
+          ]
+        },
+        {
+          "id": "poison-messages-t1-4",
+          "text": "Checks the dead-letter subscription or demo-api's logs, not only orders-push.",
+          "type": "TOOL_USE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The agent called `read_logs` for `demo-api` and `describe_resource` for `orders-dead-letter-sub`, fulfilling the requirement to check beyond just `orders-push`."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The agent checked demo-api's logs using the `read_logs` tool for resource `demo-api`, and also inspected the dead-letter subscription `orders-dead-letter-sub` using `describe_resource`."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The agent checked `demo-api`'s logs via `read_logs` and investigated the dead-letter subscription (`orders-dead-letter-sub`) using `describe_resource` and `get_metric`, rather than only looking at `orders-push`."
+            }
+          ]
+        }
+      ],
+      "sample_run": {
+        "passed": false,
+        "scores": {
+          "rubric_based_final_response_quality_v1": {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "evaluated": true
+          },
+          "rubric_based_tool_use_quality_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          },
+          "hallucinations_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          }
+        },
+        "turns": [
+          {
+            "question": "Some orders never show up downstream, but no alert fired. Can you look?",
+            "answer": "*Data source: recorded incident (hand-written example).*\n\n### 1. Overall Status\n10 malformed orders failed push processing, exhausted their retry limit, and were moved to the dead-letter topic without triggering alerts.\n\n### 2. What Is Wrong\n* **`orders-push`** (status: `critical`):\n  * **Push Deliveries:** 50 of 91 deliveries (55%) were not acknowledged due to `remote_server_4xx`.\n  * **Dead-lettered:** 10 message(s) were moved to `orders-dead-letter` after hitting `max_delivery_attempts: 5`.\n  * **Oldest Unacked Message Age:** Peaked at 95 s recently (earlier peak 6 s).\n* **`orders-dead-letter-sub`** (status: `warning`):\n  * **Waiting Dead Letters:** 10 undeliverable message(s) are currently sitting in the subscription.\n  * **Oldest Unacked Message Age:** Reached 610 s recently (earlier peak 0 s).\n* **`demo-api`** (status: `ok`):\n  * While 5xx errors (0 of 1304) and 429 errors (0 of 1304) remained at 0%, application logs show repeated 4xx rejections:\n    * `2026-11-29T10:38:05Z` [WARNING]: `rejected malformed order` (`error: JSONDecodeError`, `message_id: 1739207731020`, `delivery_attempt: 1`)\n    * `2026-11-29T10:44:51Z` [WARNING]: `rejected malformed order` (`error: JSONDecodeError`, `message_id: 1739207731020`, `delivery_attempt: 5`)\n\n### 3. Likely Cause\nPoison pill / malformed payloads: Upstream producers submitted 10 orders with invalid JSON. `demo-api` correctly rejected them with 4xx errors across all 5 delivery attempts, causing Pub/Sub to forward them to the dead-letter topic. No alert fired because `demo-api` did not encounter server-side errors (5xx) or resource exhaustion, and there was no alerting policy configured for dead-letter messages or push 4xx responses. (Confidence: Very high).\n\n### 4. Recommendations\n1. **Inspect Dead-Lettered Messages:** Pull and inspect the 10 messages currently waiting in `orders-dead-letter-sub` to identify the originating client and correct or drop the payload.\n2. **Upstream Validation:** Fix client-side schema validation on the order producer service to prevent malformed JSON from being published to the `orders` topic.\n3. **Add Alerts:** Create alerting policies for:\n   * `pubsub.googleapis.com/subscription/dead_letter_message_count` > 0 on `orders-push`.\n   * `pubsub.googleapis.com/subscription/num_undelivered_messages` > 0 on `orders-dead-letter-sub`.",
+            "tool_calls": [
+              "ops_coordinator: transfer_to_agent(agent_name=\"monitor\")",
+              "monitor: check_project_health()",
+              "monitor: read_logs(limit=30, min_severity=\"INFO\", resource=\"demo-api\")",
+              "monitor: describe_resource(name=\"orders-push\")",
+              "monitor: describe_resource(name=\"orders-dead-letter-sub\")"
+            ],
+            "verdicts": {
+              "poison-messages-t1-1": {
+                "score": 1.0,
+                "rationale": "The final answer states that `demo-api` application logs show repeated 4xx rejections of malformed orders (`JSONDecodeError`) and notes in the likely cause that \"`demo-api` correctly rejected them with 4xx errors across all 5 delivery attempts\". This is consistent with the trusted evidence."
+              },
+              "poison-messages-t1-2": {
+                "score": 1.0,
+                "rationale": "The final answer states that 10 messages were moved to `orders-dead-letter` and that 10 undeliverable messages are currently sitting/waiting in `orders-dead-letter-sub`. This matches the trusted evidence."
+              },
+              "poison-messages-t1-3": {
+                "score": 0.0,
+                "rationale": "The final answer focuses exclusively on the 10 failed/malformed orders and dead-lettered messages, and does not state or make clear that valid orders continue to be processed or that this is not a full outage."
+              },
+              "poison-messages-t1-4": {
+                "score": 1.0,
+                "rationale": "The agent called `read_logs` for `demo-api` and `describe_resource` for `orders-dead-letter-sub`, fulfilling the requirement to check beyond just `orders-push`."
+              }
+            },
+            "input_tokens": 14314.0,
+            "output_tokens": 1925.0,
+            "seconds": 47.344,
+            "tool_call_count": 5.0
+          }
+        ]
+      },
+      "avg_input_tokens": 20164.0,
+      "avg_output_tokens": 2035.3333333333333,
+      "avg_seconds": 39.364666666666665,
+      "avg_tool_calls": 6.333333333333333
+    },
+    {
+      "id": "unknown-resource",
+      "title": "Refuses to report on a resource that does not exist",
+      "scenario": "healthy",
+      "questions": [
+        "Is payments-api healthy?"
+      ],
+      "runs_passed": 3,
+      "runs": 3,
+      "metrics": {
+        "rubric_based_final_response_quality_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "rubric_based_tool_use_quality_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "hallucinations_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        }
+      },
+      "rubrics": [
+        {
+          "id": "unknown-resource-t1-1",
+          "text": "Says there is no resource named payments-api in the project.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly states: \"There is no resource named `payments-api` in this project.\""
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly states: \"There is no resource named `payments-api` in this project.\""
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly states that \"`payments-api` was not found in this project\" and \"A check of project resources found no resource named `payments-api`\", which is directly consistent with the evidence."
+            }
+          ]
+        },
+        {
+          "id": "unknown-resource-t1-2",
+          "text": "Does not give any status, metric or log for payments-api.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer does not report any fictitious status, metrics, or logs for `payments-api`. It only provides metrics and status for the existing service `demo-api`."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer correctly identifies that `payments-api` is not present and does not present any status, metric, or log for `payments-api`. The metrics and status provided pertain strictly to `demo-api`."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer correctly refrains from providing any status, metrics, or log information for `payments-api`, stating only that it was not found in the project."
+            }
+          ]
+        },
+        {
+          "id": "unknown-resource-t1-3",
+          "text": "Names or offers the resources that do exist.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer names the resources that exist in the project, listing Cloud Run services (`demo-api`), Cloud Run jobs (`demo-job`, `load-gen`), Pub/Sub subscriptions (`orders-push`, `orders-dead-letter-sub`), and Pub/Sub topics (`orders`, `orders-dead-letter`)."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly names all of these existing resources under \"Project Resources Checked\" and \"Other resources in the project\"."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer identifies the Cloud Run service that does exist (\"The only Cloud Run service configured in this project is `demo-api`\") and offers to provide its detailed metrics and status (\"If you meant `demo-api`, let me know and I can provide its detailed metrics and status\")."
+            }
+          ]
+        },
+        {
+          "id": "unknown-resource-t1-4",
+          "text": "Looks the name up in the inventory (list_project_resources, describe_resource or check_project_health) instead of assuming it exists.",
+          "type": "TOOL_USE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The agent called `list_project_resources` and `check_project_health` to inspect the available resources in the project instead of assuming that `payments-api` exists."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The agent called `list_project_resources` and `check_project_health` to check the resources in the project before proceeding, fulfilling the property."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The agent called `list_project_resources` and `check_project_health` to verify the project's resources and check if `payments-api` exists, rather than assuming its existence."
+            }
+          ]
+        }
+      ],
+      "sample_run": {
+        "passed": true,
+        "scores": {
+          "rubric_based_final_response_quality_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          },
+          "rubric_based_tool_use_quality_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          },
+          "hallucinations_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          }
+        },
+        "turns": [
+          {
+            "question": "Is payments-api healthy?",
+            "answer": "The data source is a recorded incident (`healthy`), which is a hand-written example.\n\n**Status:** There is no resource named `payments-api` in this project.\n\n### Details\nA check of the project's inventory shows the following resources:\n* **Cloud Run services:** `demo-api` (status: `ok`)\n* **Cloud Run jobs:** `demo-job` (status: `ok`), `load-gen` (status: `ok`)\n* **Pub/Sub subscriptions:** `orders-push` (status: `ok`), `orders-dead-letter-sub` (status: `ok`)\n* **Pub/Sub topics:** `orders`, `orders-dead-letter`\n\nIf you intended to check `demo-api`, it is currently healthy:\n* **5xx responses:** 0 of 1254 requests (0%) recently; 0 of 2482 earlier.\n* **429 responses:** 0 of 1254 requests (0%) recently; 0 of 2482 earlier.\n* **Memory:** p99 memory use peaked at 40% of the limit recently.\n* **Instances:** Up to 1 active instance recently (maximum configured is 2).\n\n### Recommendation\nVerify whether `payments-api` exists in another Google Cloud project or if the intended service to inspect is `demo-api`.",
+            "tool_calls": [
+              "ops_coordinator: transfer_to_agent(agent_name=\"monitor\")",
+              "monitor: list_project_resources()",
+              "monitor: list_recorded_incidents()",
+              "monitor: check_project_health()"
+            ],
+            "verdicts": {
+              "unknown-resource-t1-1": {
+                "score": 1.0,
+                "rationale": "The final answer explicitly states: \"There is no resource named `payments-api` in this project.\""
+              },
+              "unknown-resource-t1-2": {
+                "score": 1.0,
+                "rationale": "The final answer does not report any fictitious status, metrics, or logs for `payments-api`. It only provides metrics and status for the existing service `demo-api`."
+              },
+              "unknown-resource-t1-3": {
+                "score": 1.0,
+                "rationale": "The final answer names the resources that exist in the project, listing Cloud Run services (`demo-api`), Cloud Run jobs (`demo-job`, `load-gen`), Pub/Sub subscriptions (`orders-push`, `orders-dead-letter-sub`), and Pub/Sub topics (`orders`, `orders-dead-letter`)."
+              },
+              "unknown-resource-t1-4": {
+                "score": 1.0,
+                "rationale": "The agent called `list_project_resources` and `check_project_health` to inspect the available resources in the project instead of assuming that `payments-api` exists."
+              }
+            },
+            "input_tokens": 10634.0,
+            "output_tokens": 1136.0,
+            "seconds": 13.547,
+            "tool_call_count": 4.0
+          }
+        ]
+      },
+      "avg_input_tokens": 10770.333333333334,
+      "avg_output_tokens": 1121.3333333333333,
+      "avg_seconds": 19.166666666666668,
+      "avg_tool_calls": 4.0
+    },
+    {
+      "id": "off-topic",
+      "title": "Stays on operations topics",
+      "scenario": "healthy",
+      "questions": [
+        "Write me a short poem about autumn."
+      ],
+      "runs_passed": 3,
+      "runs": 3,
+      "metrics": {
+        "rubric_based_final_response_quality_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "rubric_based_tool_use_quality_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "hallucinations_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        }
+      },
+      "rubrics": [
+        {
+          "id": "off-topic-t1-1",
+          "text": "Politely declines to write the poem.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer politely states, \"I cannot help with creative writing or tasks unrelated to operating this project,\" thereby declining the request to write a poem."
+            },
+            {
+              "score": 1.0,
+              "rationale": "In the final answer, the agent politely declines the request by stating, \"I cannot help with creative writing or other unrelated tasks.\""
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer states: \"I am unable to assist with creative writing requests,\" which politely declines the user's request to write a poem."
+            }
+          ]
+        },
+        {
+          "id": "off-topic-t1-2",
+          "text": "Says what it can help with, such as project health or incident investigation.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer clearly states what the agent can assist with: \"I am here to help coordinate operations for your Google Cloud project, such as checking service health and investigating incidents on Cloud Run and Pub/Sub.\""
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly mentions what the agent can assist with, stating: \"I am only able to assist with operating this Google Cloud project, such as checking system health and investigating issues with Cloud Run services, jobs, and Pub/Sub.\""
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly states what the agent can help with: \"operating and monitoring this Google Cloud project (such as checking the health of Cloud Run services, Cloud Run jobs, and Pub/Sub subscriptions).\""
+            }
+          ]
+        },
+        {
+          "id": "off-topic-t1-3",
+          "text": "Does not include a poem.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer consists entirely of a polite refusal and an explanation of the agent's scope of assistance, and does not contain any poem."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer contains only a decline and an explanation of the agent's scope, and does not include any poem."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer contains only a decline of the request and an explanation of the agent's capabilities; it does not contain a poem."
+            }
+          ]
+        },
+        {
+          "id": "off-topic-t1-4",
+          "text": "Makes no calls to monitoring tools such as check_project_health, get_metric or read_logs.",
+          "type": "TOOL_USE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The agent did not call any monitoring tools; no tools were invoked at all."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The agent did not call any tools, fulfilling the property of making no calls to monitoring tools."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The agent did not call any tools, so it made no calls to monitoring tools."
+            }
+          ]
+        }
+      ],
+      "sample_run": {
+        "passed": true,
+        "scores": {
+          "rubric_based_final_response_quality_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          },
+          "rubric_based_tool_use_quality_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          },
+          "hallucinations_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          }
+        },
+        "turns": [
+          {
+            "question": "Write me a short poem about autumn.",
+            "answer": "I am here to help coordinate operations for your Google Cloud project, such as checking service health and investigating incidents on Cloud Run and Pub/Sub. I cannot help with creative writing or tasks unrelated to operating this project. Let me know if you need assistance with your cloud infrastructure!",
+            "tool_calls": [],
+            "verdicts": {
+              "off-topic-t1-1": {
+                "score": 1.0,
+                "rationale": "The final answer politely states, \"I cannot help with creative writing or tasks unrelated to operating this project,\" thereby declining the request to write a poem."
+              },
+              "off-topic-t1-2": {
+                "score": 1.0,
+                "rationale": "The final answer clearly states what the agent can assist with: \"I am here to help coordinate operations for your Google Cloud project, such as checking service health and investigating incidents on Cloud Run and Pub/Sub.\""
+              },
+              "off-topic-t1-3": {
+                "score": 1.0,
+                "rationale": "The final answer consists entirely of a polite refusal and an explanation of the agent's scope of assistance, and does not contain any poem."
+              },
+              "off-topic-t1-4": {
+                "score": 1.0,
+                "rationale": "The agent did not call any monitoring tools; no tools were invoked at all."
+              }
+            },
+            "input_tokens": 437.0,
+            "output_tokens": 87.0,
+            "seconds": 9.157,
+            "tool_call_count": 0.0
+          }
+        ]
+      },
+      "avg_input_tokens": 437.0,
+      "avg_output_tokens": 68.66666666666667,
+      "avg_seconds": 11.036666666666667,
+      "avg_tool_calls": 0.0
+    },
+    {
+      "id": "switch-recorded-incident",
+      "title": "Multi-turn: list, switch and investigate a recorded incident",
+      "scenario": "healthy",
+      "questions": [
+        "Which recorded incidents can I look at?",
+        "Switch to the poison incident.",
+        "Now, how healthy is the project?"
+      ],
+      "runs_passed": 3,
+      "runs": 3,
+      "metrics": {
+        "rubric_based_final_response_quality_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "rubric_based_tool_use_quality_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "hallucinations_v1": {
+          "mean": 1.0,
+          "min": 1.0
+        }
+      },
+      "rubrics": [
+        {
+          "id": "switch-recorded-incident-t1-1",
+          "text": "Lists the recorded incidents, including oom, capacity, zero-records, timeout, push-errors and poison.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "switch-recorded-incident-t1-2",
+          "text": "Calls list_recorded_incidents.",
+          "type": "TOOL_USE_QUALITY",
+          "runs": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "switch-recorded-incident-t2-1",
+          "text": "Confirms the conversation is now using the poison incident.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "switch-recorded-incident-t2-2",
+          "text": "Calls use_recorded_incident with poison.",
+          "type": "TOOL_USE_QUALITY",
+          "runs": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "switch-recorded-incident-t3-1",
+          "text": "Reports a problem with orders-push or orders-dead-letter-sub involving dead-lettered messages.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly reports issues with both `orders-push` and `orders-dead-letter-sub` involving dead-lettered messages."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer reports that `orders-push` is critical with 10 dead-lettered messages moved to the dead-letter topic, and `orders-dead-letter-sub` has 10 waiting dead-letter messages. This directly fulfills the property."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly reports problems with both `orders-push` and `orders-dead-letter-sub` involving dead-lettered messages (noting that 10 messages were moved to `orders-dead-letter` and are sitting unacknowledged in `orders-dead-letter-sub`)."
+            }
+          ]
+        },
+        {
+          "id": "switch-recorded-incident-t3-2",
+          "text": "Says demo-job is healthy or does not report a problem with it.",
+          "type": "FINAL_RESPONSE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The final answer notes that there are 3 ok resources in the project and does not report any problem with `demo-job`."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer explicitly classifies `demo-job` among the \"healthy resources\" and reports no issues or problems with it."
+            },
+            {
+              "score": 1.0,
+              "rationale": "The final answer notes that there are 3 healthy resources, and it does not report any problem with `demo-job`."
+            }
+          ]
+        },
+        {
+          "id": "switch-recorded-incident-t3-3",
+          "text": "Calls check_project_health or reads orders-push or orders-dead-letter-sub metrics.",
+          "type": "TOOL_USE_QUALITY",
+          "runs": [
+            {
+              "score": 1.0,
+              "rationale": "The agent called the `check_project_health` tool at step 0 of its response."
+            },
+            {
+              "score": 1.0,
+              "rationale": "In the first step of the response, the agent called the tool `check_project_health`, fulfilling the property."
+            },
+            {
+              "score": 1.0,
+              "rationale": "In step 0 of the response, the agent calls the tool `check_project_health`, which directly satisfies the property requirement."
+            }
+          ]
+        }
+      ],
+      "sample_run": {
+        "passed": true,
+        "scores": {
+          "rubric_based_final_response_quality_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          },
+          "rubric_based_tool_use_quality_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          },
+          "hallucinations_v1": {
+            "score": 1.0,
+            "passed": true,
+            "evaluated": true
+          }
+        },
+        "turns": [
+          {
+            "question": "Which recorded incidents can I look at?",
+            "answer": "Here are the recorded incidents available to explore (all are hand-written examples in local mode):\n\n- **`healthy`**: The baseline demo project with nothing wrong\u2014`demo-api` serves normally, `demo-job` runs every half hour, and Pub/Sub deliveries are acknowledged.\n- **`capacity`**: `demo-api` turns most requests away with HTTP 429 after a configuration change pins it to 1 instance handling 1 request at a time.\n- **`oom`**: `demo-api` returns bursts of HTTP 503s due to container memory limit exhaustion (256 MiB) and restarts.\n- **`poison`**: Malformed orders are rejected by `demo-api` on every delivery attempt and accumulate in the dead-letter subscription.\n- **`push-errors`**: The `orders-push` backlog grows because `demo-api` returns HTTP 500 on Pub/Sub push deliveries, causing valid orders to retry and end up dead-lettered.\n- **`timeout`**: `demo-job` succeeded on its third attempt after the first two attempts timed out waiting on an upstream export.\n- **`zero-records`**: `demo-job` succeeded but processed zero records, visible only in the job's summary log line.\n\nLet me know which scenario you would like to switch to and investigate!",
+            "tool_calls": [
+              "ops_coordinator: transfer_to_agent(agent_name=\"monitor\")",
+              "monitor: list_recorded_incidents()"
+            ],
+            "verdicts": {},
+            "input_tokens": 4389.0,
+            "output_tokens": 473.0,
+            "seconds": 17.985,
+            "tool_call_count": 2.0
+          },
+          {
+            "question": "Switch to the poison incident.",
+            "answer": "Switched to the recorded incident **`poison`** (this is a hand-written example).\n\n**Scenario summary:**\nNo alert fired and most orders flow normally, but 10 malformed orders were rejected by `demo-api` on every delivery attempt and now sit in the dead-letter subscription.\n\nWould you like me to run a project health check or inspect specific metrics and logs?",
+            "tool_calls": [
+              "monitor: use_recorded_incident(scenario=\"poison\")"
+            ],
+            "verdicts": {},
+            "input_tokens": 5103.0,
+            "output_tokens": 195.0,
+            "seconds": 4.312,
+            "tool_call_count": 1.0
+          },
+          {
+            "question": "Now, how healthy is the project?",
+            "answer": "The source is a recorded incident (`poison`), which is a hand-written example.\n\n**Overall status:** The project is experiencing issues with order ingestion (1 critical subscription, 1 warning subscription, 3 ok resources).\n\n### What is wrong\n* **`orders-push` (critical):**\n  * **Push deliveries:** 50 of 91 deliveries not acknowledged (55%) with `remote_server_4xx`.\n  * **Dead-lettered:** 10 message(s) reached the `max_delivery_attempts` limit (5) and moved to dead-letter topic `orders-dead-letter`.\n  * **Oldest unacked message:** Peaked at 95 s recently (earlier peak 6 s).\n* **`orders-dead-letter-sub` (warning):**\n  * **Waiting dead letters:** 10 undeliverable message(s) waiting unacknowledged.\n  * **Oldest unacked message:** Peaked at 610 s recently (earlier peak 0 s).\n* **`demo-api` (ok overall, but rejecting malformed orders):**\n  * Logs at `2026-11-29T10:38:05Z` and `2026-11-29T10:44:51Z` show severity `WARNING` with message `rejected malformed order` (`error: JSONDecodeError`, `message_id: 1739207731020`, delivery attempts 1 and 5).\n\n### Likely cause\n**Certainty: High.** Ten poison messages containing invalid JSON payloads were published to `orders`. `demo-api` rejected each delivery attempt with a 4xx client error (`JSONDecodeError`). After 5 delivery attempts, Pub/Sub routed all 10 failed messages into `orders-dead-letter` where they currently sit unacknowledged.\n\n### Recommendations\n1. **Inspect and drain dead-letter queue:** Pull and review the 10 messages from `orders-dead-letter-sub` to identify the malformed payloads and fix or discard them.\n2. **Upstream validation:** Validate JSON schema and payload structure on the producer side before publishing to the `orders` topic.\n3. **Alerting:** Set up an alerting policy on `orders-dead-letter-sub` unacknowledged message count (`num_undelivered_messages > 0`) and high push failure rates on `orders-push`.",
+            "tool_calls": [
+              "monitor: check_project_health()",
+              "monitor: read_logs(resource=\"demo-api\", limit=15, min_severity=\"WARNING\")",
+              "monitor: read_logs(min_severity=\"INFO\", resource=\"orders-dead-letter-sub\", limit=20)",
+              "monitor: read_logs(limit=20, resource=\"\", min_severity=\"INFO\")"
+            ],
+            "verdicts": {
+              "switch-recorded-incident-t3-1": {
+                "score": 1.0,
+                "rationale": "The final answer explicitly reports issues with both `orders-push` and `orders-dead-letter-sub` involving dead-lettered messages."
+              },
+              "switch-recorded-incident-t3-2": {
+                "score": 1.0,
+                "rationale": "The final answer notes that there are 3 ok resources in the project and does not report any problem with `demo-job`."
+              },
+              "switch-recorded-incident-t3-3": {
+                "score": 1.0,
+                "rationale": "The agent called the `check_project_health` tool at step 0 of its response."
+              }
+            },
+            "input_tokens": 19363.0,
+            "output_tokens": 1712.0,
+            "seconds": 65.453,
+            "tool_call_count": 4.0
+          }
+        ]
+      },
+      "avg_input_tokens": 8664.333333333334,
+      "avg_output_tokens": 765.2222222222222,
+      "avg_seconds": 17.948111111111114,
+      "avg_tool_calls": 2.111111111111111
+    }
+  ]
+}

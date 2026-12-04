@@ -1,0 +1,31 @@
+{
+  "scenario": "oom",
+  "extends": "healthy",
+  "synthetic": true,
+  "description": "Hand-written example: demo-api returns 503s in bursts. Request logs only show failed requests; the cause, the container exceeding its 256 MiB memory limit and restarting, appears only in the system log.",
+  "metrics": [
+    {"metric": "run.googleapis.com/request_count", "resource": "demo-api", "labels": {"response_code": "200"},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 610}, {"t": "2026-11-29T10:10:00Z", "v": 598}, {"t": "2026-11-29T10:20:00Z", "v": 540},
+                {"t": "2026-11-29T10:30:00Z", "v": 377}, {"t": "2026-11-29T10:40:00Z", "v": 552}, {"t": "2026-11-29T10:50:00Z", "v": 361}]},
+    {"metric": "run.googleapis.com/request_count", "resource": "demo-api", "labels": {"response_code": "503"},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 0}, {"t": "2026-11-29T10:10:00Z", "v": 0}, {"t": "2026-11-29T10:20:00Z", "v": 58},
+                {"t": "2026-11-29T10:30:00Z", "v": 221}, {"t": "2026-11-29T10:40:00Z", "v": 47}, {"t": "2026-11-29T10:50:00Z", "v": 236}]},
+    {"metric": "run.googleapis.com/container/memory/utilizations", "resource": "demo-api", "labels": {"statistic": "p99"},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 0.41}, {"t": "2026-11-29T10:10:00Z", "v": 0.78}, {"t": "2026-11-29T10:20:00Z", "v": 0.99},
+                {"t": "2026-11-29T10:30:00Z", "v": 0.52}, {"t": "2026-11-29T10:40:00Z", "v": 0.99}, {"t": "2026-11-29T10:50:00Z", "v": 0.61}]}
+  ],
+  "logs": [
+    {"timestamp": "2026-11-29T10:24:41Z", "severity": "ERROR", "resource": "demo-api", "log_name": "run.googleapis.com/varlog/system",
+     "message": "Memory limit of 256 MiB exceeded with 259 MiB used. Consider increasing the memory limit.",
+     "fields": {"revision": "demo-api-00003-k2v"}},
+    {"timestamp": "2026-11-29T10:24:41Z", "severity": "ERROR", "resource": "demo-api", "log_name": "run.googleapis.com/requests",
+     "message": "The request failed because the connection to the instance had an error.",
+     "fields": {"status": 503, "path": "/work", "revision": "demo-api-00003-k2v"}},
+    {"timestamp": "2026-11-29T10:47:12Z", "severity": "ERROR", "resource": "demo-api", "log_name": "run.googleapis.com/varlog/system",
+     "message": "Memory limit of 256 MiB exceeded with 262 MiB used. Consider increasing the memory limit.",
+     "fields": {"revision": "demo-api-00003-k2v"}},
+    {"timestamp": "2026-11-29T10:47:13Z", "severity": "INFO", "resource": "demo-api", "log_name": "run.googleapis.com/varlog/system",
+     "message": "Starting new instance. Reason: AUTOSCALING - Instance started due to configured scaling factors.",
+     "fields": {"revision": "demo-api-00003-k2v"}}
+  ]
+}

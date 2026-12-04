@@ -1,0 +1,168 @@
+# autonomous-ops-agent
+
+A multi-agent operations assistant for Google Cloud. It checks the health of everything
+running in a project, works out the cause of incidents that are hard to spot by hand, and
+proposes the fix as a draft pull request that a person approves.
+
+Built with the Agent Development Kit (ADK) and Gemini on Google Cloud's Agent Platform.
+
+> **Status: phase 1 in progress.** The coordinator and the read-only monitor subagent work:
+> project-wide health checks and incident investigation, on recorded incidents or the live
+> project. Alerting, approved changes and the rest follow (see the [roadmap](#roadmap)).
+
+## Architecture
+
+```mermaid
+flowchart TB
+    trigger["Alert fires<br/>(Cloud Run, Cloud Run jobs, Pub/Sub)"] -->|Pub/Sub| ops
+    ops["Ops agent · Agent Runtime<br/>monitor · alerting · action subagents"]
+    ops -.->|looks up| registry["Agent Registry<br/>Agent Cards"]
+    ops --> gateway
+    subgraph governance [Governance]
+        armor["Model Armor<br/>floor: screens gateway traffic"]
+        gateway["Agent Gateway<br/>every handoff passes through it"]
+        pab["Principal Access Boundary<br/>ceiling: what the agents can reach"]
+        armor --- gateway --- pab
+    end
+    gateway -->|A2A| reviewer["GitHub reviewer · Agent Runtime<br/>finds the code, opens a draft PR"]
+    gateway -->|MCP| kb["Firestore knowledge base<br/>runbooks, service-to-code map"]
+    reviewer --> pr["Draft pull request<br/>fix or Cloud Run tuning"]
+    pr -->|human approves| merge["Merge and deploy"]
+```
+
+- **Ops agent:** a coordinator that delegates to three subagents. *Monitor* reads metrics,
+  logs and resource inventory. *Alerting* triages incidents and designs alert policies.
+  *Action* changes things, and only after a dry run and explicit human approval.
+- **GitHub reviewer:** a separate agent the ops agent hands an incident to over A2A, with the
+  evidence attached. It finds the relevant code and opens a draft pull request: either a code
+  fix or a Cloud Run configuration change (memory, CPU, concurrency, instances, timeouts).
+- **Knowledge base:** runbooks and a map from each service to its code, served over MCP.
+- **Governance:** every handoff goes through one gateway, with Model Armor as the minimum
+  screening and a Principal Access Boundary as the maximum reach.
+
+Subagents of the ops agent run in one process. A2A is used only between separate agents.
+
+## The incidents it handles
+
+Each one can be switched on in the demo environment with `./scripts/break.sh <scenario>`.
+
+| Scenario | What you see | What is actually wrong |
+| --- | --- | --- |
+| `oom` | Cloud Run service returns 5xx in bursts | The container exceeds its memory limit and restarts. Only the system log says so |
+| `capacity` | 429s and slow responses, no errors logged | The service is at its maximum instance count, so requests queue and are turned away |
+| `zero-records` | The batch job succeeds every time | The latest run processed zero records |
+| `timeout` | Occasional job failures that retries mostly hide | Task attempts stall past the task timeout |
+| `push-errors` | A Pub/Sub backlog grows slowly | The push endpoint rejects deliveries, so messages are redelivered again and again |
+| `poison` | No alerts, but some orders never arrive | Malformed messages are rejected and pile up in the dead-letter topic |
+
+## Repository layout
+
+```
+autonomous-ops-agent/
+├── ops_agent/
+│   ├── agent.py        coordinator and ADK app
+│   ├── monitor_agent.py  read-only monitor subagent
+│   ├── tools.py        the monitor's tools
+│   ├── health.py       health signals and thresholds
+│   ├── sources.py      recorded incidents (local mode)
+│   └── live.py         Asset Inventory, Monitoring, Logging, Cloud Run, Pub/Sub (live mode)
+├── demo_estate/
+│   ├── api/            demo-api: Cloud Run service with fault switches
+│   ├── job/            demo-job: Cloud Run job with fault switches
+│   └── loadgen/        load-gen: Cloud Run job that sends traffic from inside the project
+├── fixtures/           recorded incidents for local mode
+├── scripts/            bootstrap, deploy, break, fix, load and teardown (gcloud only)
+├── tests/
+└── docs/
+```
+
+## Talk to the agent
+
+Local mode reads recorded incidents from `fixtures/` instead of the project, so it needs no
+deployed resources. The agent's reasoning still runs on Gemini in Vertex AI.
+
+```bash
+python -m venv .venv
+.venv/Scripts/pip install -r requirements-dev.txt     # Windows; use .venv/bin on macOS/Linux
+gcloud auth application-default login                 # once, for Gemini on Vertex AI
+cp ops_agent/.env.example ops_agent/.env              # pick local or live mode here
+.venv/Scripts/adk web                                 # opens on http://127.0.0.1:8000
+```
+
+Things to ask:
+
+- "How healthy is my project?"
+- "Which recorded incidents can I look at?" then "Switch to the timeout incident."
+- "demo-job says it succeeded. Anything I should worry about?"
+- "Why is the orders backlog growing?"
+
+Tests run without any cloud access: `.venv/Scripts/python -m pytest -q`
+
+## Evaluation
+
+Unit tests check the code; the eval set checks the agent. Each case starts from a recorded
+incident, asks about the symptom a person would notice (never the cause), and a Gemini judge
+scores the answer against rubrics written for that incident. Every case runs three times,
+because model answers vary.
+
+| What is measured | How |
+| --- | --- |
+| Finds the real cause | Per-case rubrics, e.g. "names the memory limit as the cause", "cites the system log" |
+| Uses the right tools | Tool-use rubrics, e.g. "checks the service, not only the subscription" |
+| Grounded in evidence | ADK's hallucination metric: claims must be supported by tool results |
+| No false alarms, stays in scope | Cases for a healthy project, a resource that does not exist, an off-topic request |
+| Cost and speed | Tool calls, tokens and seconds per question, on every run |
+
+```bash
+.venv/Scripts/python evals/run_evals.py      # about 30 minutes; writes evals/report.html
+```
+
+The latest results are in [evals/report.html](evals/report.html) and
+[evals/results/latest.json](evals/results/latest.json). The cases and rubrics are in
+[evals/ops_agent.evalset.json](evals/ops_agent.evalset.json).
+
+## Run it on Google Cloud
+
+You need `gcloud`, signed in as an owner of the project, with billing linked. Nothing runs
+on your machine except `gcloud`; Cloud Build builds the images.
+
+```bash
+./scripts/bootstrap.sh          # once: APIs, service accounts, private network, budget alert
+./scripts/deploy_estate.sh      # demo-api, demo-job, load-gen, Pub/Sub, log metric
+./scripts/break.sh oom          # switch a fault on (./scripts/break.sh --help lists them)
+./scripts/load.sh               # send traffic from inside the project
+./scripts/fix.sh                # switch every fault off
+./scripts/teardown.sh --yes     # delete everything billable
+```
+
+Every script passes `--project` explicitly and never changes your default gcloud project.
+Set `PROJECT_ID` and `REGION` to use your own (defaults: `gcp-operations-agent`, `us-central1`).
+
+## Security
+
+Nothing is reachable from the internet, no service account keys exist, and every identity has
+only the roles it needs. Details in [SECURITY.md](SECURITY.md).
+
+## Cost
+
+Designed to stay under **$50 a month**, with a budget alert at that amount.
+
+- Everything scales to zero when idle: Cloud Run, Cloud Run jobs and, from phase 1, the agents
+  on Agent Runtime (minimum instances set to 0).
+- Development uses local mode, so only real demo runs call Gemini.
+- `./scripts/teardown.sh --yes` removes everything billable between demos.
+
+## Roadmap
+
+| Phase | Scope | Status |
+| --- | --- | --- |
+| 0 | Demo environment, fault switches, local mode, CI, security baseline | Done |
+| 1a | Coordinator and monitor subagent; project-wide health check; all six incidents recorded for local mode | Done |
+| 1b–1d | Alerting and action subagents with approvals in the ADK web UI; Firestore knowledge base over MCP; guardrails and observability | Next |
+| 2 | Alert-to-agent incident flow; GitHub reviewer over A2A; draft PRs for fixes and tuning; Agent Registry | Planned |
+| 3 | Agent Gateway, Model Armor and Principal Access Boundary | Planned |
+| 4 | Demo walkthrough and recorded runs | Planned |
+
+## License
+
+[Apache-2.0](../LICENSE)

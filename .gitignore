@@ -1,0 +1,24 @@
+# Secrets: never commit
+.env
+*.env
+!.env.example
+*.pem
+*-key.json
+credentials*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# ADK and editors
+.adk/
+.vscode/
+.idea/
+
+# Raw eval runs (full session transcripts); the summary and report are committed
+autonomous-ops-agent/evals/.history/

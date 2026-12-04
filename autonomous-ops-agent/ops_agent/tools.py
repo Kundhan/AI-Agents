@@ -1,0 +1,234 @@
+"""Read-only tools for the monitor subagent.
+
+Every tool says where its data came from (local recording or the live project) and only
+accepts resource names that exist in the inventory, so the agent cannot ask about, or
+report on, something it guessed.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from google.adk.tools import ToolContext
+
+from . import settings
+from .health import check_project
+from .metrics import SPECS, specs_for
+from .sources import (
+    SEVERITY_ORDER,
+    FixtureError,
+    FixtureSource,
+    TelemetrySource,
+    available_scenarios,
+    find_resource,
+    get_source,
+)
+
+SCENARIO_KEY = "ops_scenario"
+MAX_POINTS = 24
+
+
+def _source(tool_context: ToolContext | None) -> TelemetrySource:
+    scenario = tool_context.state.get(SCENARIO_KEY) if tool_context is not None else None
+    return get_source(scenario)
+
+
+def _where(source: TelemetrySource) -> dict[str, Any]:
+    if isinstance(source, FixtureSource):
+        return {
+            "data_source": "recorded incident (local mode)",
+            "scenario": source.scenario,
+            "scenario_description": source.description,
+            "hand_written_example": source.synthetic,
+        }
+    return {"data_source": "live project", "project": settings.project_id()}
+
+
+def _unknown(source: TelemetrySource, name: str) -> dict[str, Any]:
+    return {
+        "error": f"No resource named '{name}' in the inventory. Use one of the names below.",
+        "known_resources": [r.name for r in source.list_resources()],
+        **_where(source),
+    }
+
+
+def list_project_resources(tool_context: ToolContext) -> dict:
+    """Lists everything running in the project: Cloud Run services and jobs, Pub/Sub topics
+    and subscriptions (with their key settings), plus a count of other asset types.
+
+    Returns:
+        resources: type, exact name, region and settings of each resource the agent checks.
+        other_assets: other asset types found in the project, with how many of each.
+    """
+    source = _source(tool_context)
+    return {
+        **_where(source),
+        "resources": [
+            {"type": r.type, "name": r.name, "region": r.region, "config": r.config}
+            for r in source.list_resources()
+        ],
+        "other_assets": source.other_assets(),
+    }
+
+
+def check_project_health(tool_context: ToolContext) -> dict:
+    """Checks the health of every Cloud Run service, Cloud Run job and Pub/Sub subscription
+    in the project. Each resource gets a status (ok, warning or critical) and signals that
+    compare the recent ~20 minutes with earlier in the last hour, with evidence.
+
+    Returns:
+        summary: how many resources are critical, warning and ok.
+        resources: per resource, its status, settings and signals (name, status, evidence).
+        running_without_checks: resources found but not health-checked (e.g. Pub/Sub topics).
+    """
+    source = _source(tool_context)
+    return {**_where(source), **check_project(source)}
+
+
+def describe_resource(name: str, tool_context: ToolContext) -> dict:
+    """Shows one resource's settings and the metrics available for it.
+
+    Args:
+        name: exact resource name, as returned by list_project_resources.
+    """
+    source = _source(tool_context)
+    resource = find_resource(source, name)
+    if resource is None:
+        return _unknown(source, name)
+    return {
+        **_where(source),
+        "type": resource.type,
+        "name": resource.name,
+        "region": resource.region,
+        "config": resource.config,
+        "metrics": [
+            {"metric": s.metric, "description": s.description} for s in specs_for(resource.type)
+        ],
+    }
+
+
+def get_metric(
+    resource: str, metric: str, tool_context: ToolContext, window_minutes: int = 60
+) -> dict:
+    """Reads one metric for one resource as a time series, with min, max and latest values.
+
+    Args:
+        resource: exact resource name, as returned by list_project_resources.
+        metric: a metric name from describe_resource, e.g. run.googleapis.com/request_count.
+        window_minutes: how far back to read, 5 to 1440 (live mode only).
+    """
+    source = _source(tool_context)
+    found = find_resource(source, resource)
+    if found is None:
+        return _unknown(source, resource)
+    spec = SPECS.get(metric)
+    if spec is None or spec.resource_type != found.type:
+        return {
+            "error": f"'{metric}' is not available for {found.type} resources.",
+            "available_metrics": [s.metric for s in specs_for(found.type)],
+        }
+    window = max(5, min(int(window_minutes), 1440))
+    series = source.time_series(metric, resource, window)
+    out = []
+    for s in series:
+        values = [p.v for p in s.points]
+        out.append(
+            {
+                "labels": s.labels,
+                "min": min(values, default=None),
+                "max": max(values, default=None),
+                "latest": values[-1] if values else None,
+                "points": [{"t": p.t, "v": p.v} for p in s.points[-MAX_POINTS:]],
+            }
+        )
+    return {
+        **_where(source),
+        "resource": resource,
+        "metric": metric,
+        "description": spec.description,
+        "series": out,
+        "note": "" if out else "No data points in the window.",
+    }
+
+
+def read_logs(
+    tool_context: ToolContext,
+    resource: str = "",
+    min_severity: str = "WARNING",
+    window_minutes: int = 60,
+    limit: int = 20,
+) -> dict:
+    """Reads recent log entries, newest first. Includes Cloud Run system logs, which hold
+    causes that request logs do not show (for example, memory limit exceeded).
+
+    Args:
+        resource: exact resource name, or empty for the whole project.
+        min_severity: lowest severity to include: DEBUG, INFO, NOTICE, WARNING, ERROR, CRITICAL.
+            Use INFO to see success messages, such as a job's summary line.
+        window_minutes: how far back to read, 5 to 1440 (live mode only).
+        limit: most entries to return, 1 to 100.
+    """
+    source = _source(tool_context)
+    if resource and find_resource(source, resource) is None:
+        return _unknown(source, resource)
+    severity = min_severity.upper()
+    if severity not in SEVERITY_ORDER:
+        return {"error": f"min_severity must be one of {', '.join(SEVERITY_ORDER)}"}
+    entries = source.logs(
+        resource or None,
+        severity,
+        max(5, min(int(window_minutes), 1440)),
+        max(1, min(int(limit), 100)),
+    )
+    return {
+        **_where(source),
+        "entries": [
+            {
+                "timestamp": e.timestamp,
+                "severity": e.severity,
+                "resource": e.resource,
+                "log": e.log_name,
+                "message": e.message,
+                "fields": e.fields,
+            }
+            for e in entries
+        ],
+    }
+
+
+def list_recorded_incidents() -> dict:
+    """Lists the recorded incidents available in local mode, with what each one shows."""
+    incidents = []
+    for name in available_scenarios():
+        try:
+            incidents.append({"scenario": name, "description": FixtureSource(name).description})
+        except FixtureError as exc:
+            incidents.append({"scenario": name, "error": str(exc)})
+    return {"mode": settings.mode(), "incidents": incidents}
+
+
+def use_recorded_incident(scenario: str, tool_context: ToolContext) -> dict:
+    """Switches this conversation to another recorded incident (local mode only).
+
+    Args:
+        scenario: a name from list_recorded_incidents, e.g. healthy, oom, capacity.
+    """
+    if settings.mode() != "local":
+        return {"error": "Recorded incidents are only used in local mode (OPS_MODE=local)."}
+    try:
+        source = FixtureSource(scenario)
+    except FixtureError as exc:
+        return {"error": str(exc)}
+    tool_context.state[SCENARIO_KEY] = scenario
+    return {"switched_to": scenario, "description": source.description}
+
+
+MONITOR_TOOLS = [
+    check_project_health,
+    list_project_resources,
+    describe_resource,
+    get_metric,
+    read_logs,
+    list_recorded_incidents,
+    use_recorded_incident,
+]

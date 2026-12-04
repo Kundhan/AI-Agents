@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "rubric_based_final_response_quality_v1": {
+      "threshold": 0.8,
+      "judge_model_options": {
+        "judge_model": "gemini-3.8-flash",
+        "num_samples": 1,
+        "judge_model_config": {"http_options": {"timeout": 120000}}
+      }
+    },
+    "rubric_based_tool_use_quality_v1": {
+      "threshold": 0.8,
+      "judge_model_options": {
+        "judge_model": "gemini-3.8-flash",
+        "num_samples": 1,
+        "judge_model_config": {"http_options": {"timeout": 120000}}
+      }
+    },
+    "hallucinations_v1": {
+      "threshold": 0.8,
+      "judge_model_options": {
+        "judge_model": "gemini-3.8-flash",
+        "judge_model_config": {"http_options": {"timeout": 120000}}
+      }
+    }
+  },
+  "multi_run_config": {"num_runs": 3}
+}

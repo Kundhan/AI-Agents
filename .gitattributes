@@ -1,0 +1,4 @@
+* text=auto
+# Shell scripts and Dockerfiles run on Linux (Cloud Build, CI); keep LF even on Windows checkouts.
+*.sh text eol=lf
+Dockerfile text eol=lf

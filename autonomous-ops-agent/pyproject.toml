@@ -1,0 +1,23 @@
+[project]
+name = "autonomous-ops-agent"
+version = "0.1.0"
+description = "Multi-agent operations assistant for Google Cloud"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# The report's HTML and CSS template reads better with long lines.
+"evals/report.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["ops_agent", "app", "job", "loadgen"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

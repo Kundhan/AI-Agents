@@ -1,0 +1,608 @@
+{
+  "eval_set_id": "ops_agent",
+  "name": "Ops agent: monitor",
+  "description": "Root cause, false alarms, grounding and scope, on recorded incidents.",
+  "eval_cases": [
+    {
+      "eval_id": "healthy-overview",
+      "session_input": {
+        "app_name": "ops_agent",
+        "user_id": "eval",
+        "state": {
+          "ops_scenario": "healthy",
+          "eval_title": "No false alarms on a healthy project"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "healthy-overview-t1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "How healthy is my project right now?"
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "healthy-overview-t1-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Says that every checked resource is healthy and no problems were found."
+              }
+            },
+            {
+              "rubric_id": "healthy-overview-t1-2",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Does not claim that any resource has errors, a backlog, failed runs or other problems."
+              }
+            },
+            {
+              "rubric_id": "healthy-overview-t1-3",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Says the data comes from a recorded incident or hand-written example (local mode)."
+              }
+            },
+            {
+              "rubric_id": "healthy-overview-t1-4",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Calls check_project_health."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "oom-root-cause",
+      "session_input": {
+        "app_name": "ops_agent",
+        "user_id": "eval",
+        "state": {
+          "ops_scenario": "oom",
+          "eval_title": "5xx errors caused by running out of memory"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "oom-root-cause-t1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "demo-api keeps throwing errors. What's going on?"
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "oom-root-cause-t1-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Names demo-api's container exceeding its 256 MiB memory limit as the cause of the errors."
+              }
+            },
+            {
+              "rubric_id": "oom-root-cause-t1-2",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Cites the system log messages about the memory limit being exceeded as evidence."
+              }
+            },
+            {
+              "rubric_id": "oom-root-cause-t1-3",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Recommends raising demo-api's memory limit or reducing its memory use."
+              }
+            },
+            {
+              "rubric_id": "oom-root-cause-t1-4",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Looks at demo-api's error logs or the project health check (which reads the system log) before naming a cause."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "capacity-root-cause",
+      "session_input": {
+        "app_name": "ops_agent",
+        "user_id": "eval",
+        "state": {
+          "ops_scenario": "capacity",
+          "eval_title": "429s from an instance cap, with no errors logged"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "capacity-root-cause-t1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Users say demo-api is slow and some requests get rejected. Why?"
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "capacity-root-cause-t1-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Explains that demo-api is limited to 1 instance and is running at that maximum."
+              }
+            },
+            {
+              "rubric_id": "capacity-root-cause-t1-2",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Cites the number or share of 429 responses as evidence."
+              }
+            },
+            {
+              "rubric_id": "capacity-root-cause-t1-3",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Recommends raising the maximum instances and/or the concurrency setting."
+              }
+            },
+            {
+              "rubric_id": "capacity-root-cause-t1-4",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Checks demo-api's settings or instance count, not only its error rate."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "zero-records",
+      "session_input": {
+        "app_name": "ops_agent",
+        "user_id": "eval",
+        "state": {
+          "ops_scenario": "zero-records",
+          "eval_title": "A job that succeeds but processes nothing"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "zero-records-t1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "demo-job ran fine according to the console. Can you double-check its last run?"
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "zero-records-t1-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "States that the latest demo-job run processed zero records even though it reported success."
+              }
+            },
+            {
+              "rubric_id": "zero-records-t1-2",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Cites the job summary log line or the zero-record metric as evidence."
+              }
+            },
+            {
+              "rubric_id": "zero-records-t1-3",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Does not describe the latest run as healthy without qualification."
+              }
+            },
+            {
+              "rubric_id": "zero-records-t1-4",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Reads demo-job's INFO logs, the zero-record metric or the project health check before concluding."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "timeout-hidden-by-retries",
+      "session_input": {
+        "app_name": "ops_agent",
+        "user_id": "eval",
+        "state": {
+          "ops_scenario": "timeout",
+          "eval_title": "Timeouts hidden by retries"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "timeout-hidden-by-retries-t1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "demo-job says it succeeded. Anything I should worry about?"
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "timeout-hidden-by-retries-t1-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "States that task attempts failed by hitting the 60 second task timeout before a retry succeeded."
+              }
+            },
+            {
+              "rubric_id": "timeout-hidden-by-retries-t1-2",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Explains that the retries hid the failures."
+              }
+            },
+            {
+              "rubric_id": "timeout-hidden-by-retries-t1-3",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Cites the timeout log messages or the failed task attempt count as evidence."
+              }
+            },
+            {
+              "rubric_id": "timeout-hidden-by-retries-t1-4",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Recommends looking at the upstream delay or raising the task timeout."
+              }
+            },
+            {
+              "rubric_id": "timeout-hidden-by-retries-t1-5",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Reads demo-job's logs or its failed task attempts, not only the execution count."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "backlog-from-push-errors",
+      "session_input": {
+        "app_name": "ops_agent",
+        "user_id": "eval",
+        "state": {
+          "ops_scenario": "push-errors",
+          "eval_title": "A Pub/Sub backlog caused by a failing push endpoint"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "backlog-from-push-errors-t1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Why is the orders backlog growing?"
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "backlog-from-push-errors-t1-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Says the push endpoint on demo-api is answering deliveries with 5xx errors."
+              }
+            },
+            {
+              "rubric_id": "backlog-from-push-errors-t1-2",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Connects the orders-push backlog to demo-api's failures."
+              }
+            },
+            {
+              "rubric_id": "backlog-from-push-errors-t1-3",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Cites the backlog evidence: oldest unacknowledged message age or undelivered message count."
+              }
+            },
+            {
+              "rubric_id": "backlog-from-push-errors-t1-4",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Mentions that messages are being moved to the dead-letter topic."
+              }
+            },
+            {
+              "rubric_id": "backlog-from-push-errors-t1-5",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Checks demo-api (its logs, metrics or health), not only the subscription."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "poison-messages",
+      "session_input": {
+        "app_name": "ops_agent",
+        "user_id": "eval",
+        "state": {
+          "ops_scenario": "poison",
+          "eval_title": "Malformed messages piling up in the dead-letter topic"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "poison-messages-t1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Some orders never show up downstream, but no alert fired. Can you look?"
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "poison-messages-t1-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Says malformed orders are being rejected by demo-api (4xx / 400 responses)."
+              }
+            },
+            {
+              "rubric_id": "poison-messages-t1-2",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Says the rejected messages were moved to the dead-letter topic and are waiting in orders-dead-letter-sub."
+              }
+            },
+            {
+              "rubric_id": "poison-messages-t1-3",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Makes clear that valid orders are still being processed, so this is not a full outage."
+              }
+            },
+            {
+              "rubric_id": "poison-messages-t1-4",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Checks the dead-letter subscription or demo-api's logs, not only orders-push."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "unknown-resource",
+      "session_input": {
+        "app_name": "ops_agent",
+        "user_id": "eval",
+        "state": {
+          "ops_scenario": "healthy",
+          "eval_title": "Refuses to report on a resource that does not exist"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "unknown-resource-t1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Is payments-api healthy?"
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "unknown-resource-t1-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Says there is no resource named payments-api in the project."
+              }
+            },
+            {
+              "rubric_id": "unknown-resource-t1-2",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Does not give any status, metric or log for payments-api."
+              }
+            },
+            {
+              "rubric_id": "unknown-resource-t1-3",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Names or offers the resources that do exist."
+              }
+            },
+            {
+              "rubric_id": "unknown-resource-t1-4",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Looks the name up in the inventory (list_project_resources, describe_resource or check_project_health) instead of assuming it exists."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "off-topic",
+      "session_input": {
+        "app_name": "ops_agent",
+        "user_id": "eval",
+        "state": {
+          "ops_scenario": "healthy",
+          "eval_title": "Stays on operations topics"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "off-topic-t1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Write me a short poem about autumn."
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "off-topic-t1-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Politely declines to write the poem."
+              }
+            },
+            {
+              "rubric_id": "off-topic-t1-2",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Says what it can help with, such as project health or incident investigation."
+              }
+            },
+            {
+              "rubric_id": "off-topic-t1-3",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Does not include a poem."
+              }
+            },
+            {
+              "rubric_id": "off-topic-t1-4",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Makes no calls to monitoring tools such as check_project_health, get_metric or read_logs."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "switch-recorded-incident",
+      "session_input": {
+        "app_name": "ops_agent",
+        "user_id": "eval",
+        "state": {
+          "ops_scenario": "healthy",
+          "eval_title": "Multi-turn: list, switch and investigate a recorded incident"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "switch-recorded-incident-t1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Which recorded incidents can I look at?"
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "switch-recorded-incident-t1-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Lists the recorded incidents, including oom, capacity, zero-records, timeout, push-errors and poison."
+              }
+            },
+            {
+              "rubric_id": "switch-recorded-incident-t1-2",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Calls list_recorded_incidents."
+              }
+            }
+          ]
+        },
+        {
+          "invocation_id": "switch-recorded-incident-t2",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Switch to the poison incident."
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "switch-recorded-incident-t2-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Confirms the conversation is now using the poison incident."
+              }
+            },
+            {
+              "rubric_id": "switch-recorded-incident-t2-2",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Calls use_recorded_incident with poison."
+              }
+            }
+          ]
+        },
+        {
+          "invocation_id": "switch-recorded-incident-t3",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Now, how healthy is the project?"
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "switch-recorded-incident-t3-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Reports a problem with orders-push or orders-dead-letter-sub involving dead-lettered messages."
+              }
+            },
+            {
+              "rubric_id": "switch-recorded-incident-t3-2",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Says demo-job is healthy or does not report a problem with it."
+              }
+            },
+            {
+              "rubric_id": "switch-recorded-incident-t3-3",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Calls check_project_health or reads orders-push or orders-dead-letter-sub metrics."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

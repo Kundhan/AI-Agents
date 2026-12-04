@@ -1,0 +1,32 @@
+{
+  "scenario": "poison",
+  "extends": "healthy",
+  "synthetic": true,
+  "description": "Hand-written example: no alert fired and most orders flow, but 10 malformed orders were rejected by demo-api on every delivery attempt and now sit in the dead-letter subscription.",
+  "metrics": [
+    {"metric": "run.googleapis.com/request_count", "resource": "demo-api", "labels": {"response_code": "400"},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 0}, {"t": "2026-11-29T10:10:00Z", "v": 0}, {"t": "2026-11-29T10:20:00Z", "v": 0},
+                {"t": "2026-11-29T10:30:00Z", "v": 0}, {"t": "2026-11-29T10:40:00Z", "v": 30}, {"t": "2026-11-29T10:50:00Z", "v": 20}]},
+    {"metric": "pubsub.googleapis.com/subscription/push_request_count", "resource": "orders-push", "labels": {"response_class": "remote_server_4xx"},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 0}, {"t": "2026-11-29T10:10:00Z", "v": 0}, {"t": "2026-11-29T10:20:00Z", "v": 0},
+                {"t": "2026-11-29T10:30:00Z", "v": 0}, {"t": "2026-11-29T10:40:00Z", "v": 30}, {"t": "2026-11-29T10:50:00Z", "v": 20}]},
+    {"metric": "pubsub.googleapis.com/subscription/oldest_unacked_message_age", "resource": "orders-push", "labels": {},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 4}, {"t": "2026-11-29T10:10:00Z", "v": 6}, {"t": "2026-11-29T10:20:00Z", "v": 5},
+                {"t": "2026-11-29T10:30:00Z", "v": 3}, {"t": "2026-11-29T10:40:00Z", "v": 95}, {"t": "2026-11-29T10:50:00Z", "v": 40}]},
+    {"metric": "pubsub.googleapis.com/subscription/dead_letter_message_count", "resource": "orders-push", "labels": {},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 0}, {"t": "2026-11-29T10:10:00Z", "v": 0}, {"t": "2026-11-29T10:20:00Z", "v": 0},
+                {"t": "2026-11-29T10:30:00Z", "v": 0}, {"t": "2026-11-29T10:40:00Z", "v": 4}, {"t": "2026-11-29T10:50:00Z", "v": 6}]},
+    {"metric": "pubsub.googleapis.com/subscription/num_undelivered_messages", "resource": "orders-dead-letter-sub", "labels": {},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 0}, {"t": "2026-11-29T10:10:00Z", "v": 0}, {"t": "2026-11-29T10:20:00Z", "v": 0},
+                {"t": "2026-11-29T10:30:00Z", "v": 0}, {"t": "2026-11-29T10:40:00Z", "v": 4}, {"t": "2026-11-29T10:50:00Z", "v": 10}]},
+    {"metric": "pubsub.googleapis.com/subscription/oldest_unacked_message_age", "resource": "orders-dead-letter-sub", "labels": {},
+     "points": [{"t": "2026-11-29T10:00:00Z", "v": 0}, {"t": "2026-11-29T10:10:00Z", "v": 0}, {"t": "2026-11-29T10:20:00Z", "v": 0},
+                {"t": "2026-11-29T10:30:00Z", "v": 0}, {"t": "2026-11-29T10:40:00Z", "v": 120}, {"t": "2026-11-29T10:50:00Z", "v": 610}]}
+  ],
+  "logs": [
+    {"timestamp": "2026-11-29T10:38:05Z", "severity": "WARNING", "resource": "demo-api", "log_name": "run.googleapis.com/stdout",
+     "message": "rejected malformed order", "fields": {"error": "JSONDecodeError", "message_id": "1739207731020", "delivery_attempt": 1}},
+    {"timestamp": "2026-11-29T10:44:51Z", "severity": "WARNING", "resource": "demo-api", "log_name": "run.googleapis.com/stdout",
+     "message": "rejected malformed order", "fields": {"error": "JSONDecodeError", "message_id": "1739207731020", "delivery_attempt": 5}}
+  ]
+}

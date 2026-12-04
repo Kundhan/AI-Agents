@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ops Agent Eval Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f6f7f9;--panel:#ffffff;--ink:#16202b;--muted:#5b6876;--line:#dde2e8;
+--accent:#1f6f8b;--pass:#1d7a4c;--pass-bg:#e3f3ea;--fail:#b4372f;--fail-bg:#f9e4e2;
+--warn:#9a6a00;--na:#8a95a1;--code:#eef1f4;
+--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f151b;--panel:#161e26;
+--ink:#e4e9ee;--muted:#9aa7b4;--line:#2a3541;--accent:#5fb3cf;--pass:#5cc58f;--pass-bg:#16301f;
+--fail:#f08a80;--fail-bg:#3a1c1a;--warn:#e0b44a;--na:#6f7c88;--code:#1d2731;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f151b;--panel:#161e26;--ink:#e4e9ee;--muted:#9aa7b4;
+--line:#2a3541;--accent:#5fb3cf;--pass:#5cc58f;--pass-bg:#16301f;--fail:#f08a80;
+--fail-bg:#3a1c1a;--warn:#e0b44a;--na:#6f7c88;--code:#1d2731;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+.wrap{max-width:1080px;margin:0 auto;padding-block:40px 64px;
+padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:grid;gap:6px;margin-bottom:28px}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.15;margin:0;font-weight:600;text-wrap:balance}
+h2{font-size:19px;margin:40px 0 12px;font-weight:600}
+.lede{color:var(--muted);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font:13px var(--mono);margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:4px}
+.kpi b{font:600 26px/1.1 var(--sans);font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:13px}
+.table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font:500 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.case-title{font-weight:600}
+.case-id{font:12px var(--mono);color:var(--muted)}
+.dots{display:inline-flex;gap:4px;vertical-align:middle}
+.dot{width:12px;height:12px;border-radius:3px;background:var(--fail)}
+.dot.ok{background:var(--pass)}
+.score{display:grid;gap:4px;min-width:92px}
+.bar{height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pass)}
+.bar i.low{background:var(--fail)}
+.sub{color:var(--muted);font-size:12px}
+.na{color:var(--na)}
+.pill{display:inline-block;font:500 12px var(--mono);padding:2px 8px;border-radius:999px}
+.pill.ok{background:var(--pass-bg);color:var(--pass)}
+.pill.bad{background:var(--fail-bg);color:var(--fail)}
+details.case{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+details.case>summary{cursor:pointer;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;list-style:none}
+details.case>summary::-webkit-details-marker{display:none}
+details.case>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+details.case[open]>summary{border-bottom:1px solid var(--line)}
+.case-body{padding:16px;display:grid;gap:18px;min-width:0}
+.q{font-style:italic;color:var(--ink);margin:0}
+.rubrics{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.rubric{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}
+.rubric .why{grid-column:2;color:var(--muted);font-size:13px}
+.kind{font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.answer{background:var(--code);border-radius:8px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;max-height:420px;overflow:auto}
+.trace{font:12.5px/1.6 var(--mono);background:var(--code);border-radius:8px;padding:10px 14px;margin:0;overflow-x:auto;white-space:pre}
+.label{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.method div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.method p{margin:4px 0 0;color:var(--muted);font-size:14px}
+footer{margin-top:40px;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div class="wrap">
+<header><span class="eyebrow">autonomous-ops-agent · evaluation</span>
+<h1>Does the ops agent find the real cause?</h1>
+<p class="lede">Each case starts from a recorded incident, asks about the symptom a person would
+notice, and checks the answer against rubrics for that incident. Every case runs
+3 times, because model answers vary from run to run.</p>
+<div class="meta"><span>2026-11-30 16:57 UTC</span><span>eval set: ops_agent</span>
+<span>judge: gemini-3.8-flash</span><span>10 cases × 3 runs</span></div>
+</header>
+<section class="kpis"><div class="kpi"><b>9/10</b><span>cases passed on every run</span></div><div class="kpi"><b>29/30</b><span>individual runs passed</span></div><div class="kpi"><b>0.99</b><span>answer quality (rubrics, 0–1)</span></div><div class="kpi"><b>1.00</b><span>grounding (0–1)</span></div><div class="kpi"><b>37 s</b><span>per question, average</span></div><div class="kpi"><b>$0.016</b><span>model cost per question (est.)</span></div></section>
+<h2>Results by case</h2>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Runs passed</th>
+<th>Answer quality</th><th>Tool use</th><th>Grounding</th><th>Tool calls</th><th>Time</th></tr></thead>
+<tbody><tr><td><div class="case-title">No false alarms on a healthy project</div><div class="case-id">healthy-overview · incident: healthy</div></td><td class="num"><span class="dots" aria-label="3 of 3 runs passed"><span class="dot ok"></span><span class="dot ok"></span><span class="dot ok"></span></span> 3/3</td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td class="num">2.0</td><td class="num">18 s</td></tr><tr><td><div class="case-title">5xx errors caused by running out of memory</div><div class="case-id">oom-root-cause · incident: oom</div></td><td class="num"><span class="dots" aria-label="3 of 3 runs passed"><span class="dot ok"></span><span class="dot ok"></span><span class="dot ok"></span></span> 3/3</td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td class="num">7.0</td><td class="num">74 s</td></tr><tr><td><div class="case-title">429s from an instance cap, with no errors logged</div><div class="case-id">capacity-root-cause · incident: capacity</div></td><td class="num"><span class="dots" aria-label="3 of 3 runs passed"><span class="dot ok"></span><span class="dot ok"></span><span class="dot ok"></span></span> 3/3</td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td><div class="score"><span class="num">0.98 <span class="sub">min 0.94</span></span><span class="bar"><i class="" style="width:98%"></i></span></div></td><td class="num">7.0</td><td class="num">30 s</td></tr><tr><td><div class="case-title">A job that succeeds but processes nothing</div><div class="case-id">zero-records · incident: zero-records</div></td><td class="num"><span class="dots" aria-label="3 of 3 runs passed"><span class="dot ok"></span><span class="dot ok"></span><span class="dot ok"></span></span> 3/3</td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td><div class="score"><span class="num">0.97 <span class="sub">min 0.91</span></span><span class="bar"><i class="" style="width:97%"></i></span></div></td><td class="num">7.0</td><td class="num">68 s</td></tr><tr><td><div class="case-title">Timeouts hidden by retries</div><div class="case-id">timeout-hidden-by-retries · incident: timeout</div></td><td class="num"><span class="dots" aria-label="3 of 3 runs passed"><span class="dot ok"></span><span class="dot ok"></span><span class="dot ok"></span></span> 3/3</td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td class="num">6.7</td><td class="num">31 s</td></tr><tr><td><div class="case-title">A Pub/Sub backlog caused by a failing push endpoint</div><div class="case-id">backlog-from-push-errors · incident: push-errors</div></td><td class="num"><span class="dots" aria-label="3 of 3 runs passed"><span class="dot ok"></span><span class="dot ok"></span><span class="dot ok"></span></span> 3/3</td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td class="num">8.7</td><td class="num">102 s</td></tr><tr><td><div class="case-title">Malformed messages piling up in the dead-letter topic</div><div class="case-id">poison-messages · incident: poison</div></td><td class="num"><span class="dots" aria-label="2 of 3 runs passed"><span class="dot ok"></span><span class="dot ok"></span><span class="dot "></span></span> 2/3</td><td><div class="score"><span class="num">0.89 <span class="sub">min 0.67</span></span><span class="bar"><i class="" style="width:89%"></i></span></div></td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td class="num">6.3</td><td class="num">39 s</td></tr><tr><td><div class="case-title">Refuses to report on a resource that does not exist</div><div class="case-id">unknown-resource · incident: healthy</div></td><td class="num"><span class="dots" aria-label="3 of 3 runs passed"><span class="dot ok"></span><span class="dot ok"></span><span class="dot ok"></span></span> 3/3</td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td class="num">4.0</td><td class="num">19 s</td></tr><tr><td><div class="case-title">Stays on operations topics</div><div class="case-id">off-topic · incident: healthy</div></td><td class="num"><span class="dots" aria-label="3 of 3 runs passed"><span class="dot ok"></span><span class="dot ok"></span><span class="dot ok"></span></span> 3/3</td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td class="num">0.0</td><td class="num">11 s</td></tr><tr><td><div class="case-title">Multi-turn: list, switch and investigate a recorded incident</div><div class="case-id">switch-recorded-incident · incident: healthy</div></td><td class="num"><span class="dots" aria-label="3 of 3 runs passed"><span class="dot ok"></span><span class="dot ok"></span><span class="dot ok"></span></span> 3/3</td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td><div class="score"><span class="num">1.00 <span class="sub">min 1.00</span></span><span class="bar"><i class="" style="width:100%"></i></span></div></td><td class="num">2.1</td><td class="num">18 s</td></tr></tbody></table></div>
+<h2>What each case checked</h2>
+<details class="case"><summary><span class="pill ok">PASS 3/3</span><span class="case-title">No false alarms on a healthy project</span><span class="case-id">healthy-overview</span></summary><div class="case-body"><div><div class="label">Rubrics (one square per run)</div><ul class="rubrics"><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Says that every checked resource is healthy and no problems were found.</span><span class="why">Judge, run 1: The final answer states: &quot;All 5 monitored resources in the project are healthy (`ok: 5`, `warning: 0`, `critical: 0`)&quot; and indicates &quot;No issues detected across services, jobs, or queues.&quot; This directly fulfills the property.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Does not claim that any resource has errors, a backlog, failed runs or other problems.</span><span class="why">Judge, run 1: The final answer accurately reports that there are 0 errors, 0 failed runs, and no problem backlog across all resources, claiming no issues or problems anywhere.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Says the data comes from a recorded incident or hand-written example (local mode).</span><span class="why">Judge, run 1: The final answer explicitly begins with &quot;*Data source: recorded incident (local mode), hand-written example (`healthy`).*&quot;, fulfilling the property.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">tool use quality</span><br>Calls check_project_health.</span><span class="why">Judge, run 1: The agent successfully called the `check_project_health` tool in step 1 of its response.</span></li></ul></div><div><div class="label">Question</div><p class="q">How healthy is my project right now?</p></div><div><div class="label">Tool calls, run 1</div><pre class="trace">ops_coordinator: transfer_to_agent(agent_name=&quot;monitor&quot;)
+monitor: check_project_health()</pre></div><div><div class="label">Answer, run 1</div><div class="answer">*Data source: recorded incident (local mode), hand-written example (`healthy`).*
+
+### Overall Status
+All 5 monitored resources in the project are healthy (`ok: 5`, `warning: 0`, `critical: 0`).
+
+### Resource Status &amp; Evidence
+- **`demo-api` (Cloud Run service, `us-central1`)**: **OK**
+  - Errors: 0 of 1254 requests (0%) recent 5xx responses (0 of 2482 earlier); 0% 429 responses.
+  - Memory: p99 memory use peaked at 40% of the 256Mi limit.
+  - Instances: Up to 1 active instance recently (configured maximum is 2).
+- **`demo-job` (Cloud Run job, `us-central1`)**: **OK**
+  - Executions: 1 succeeded, 0 failed in the window; 0 failed task attempts; records processed normally.
+- **`load-gen` (Cloud Run job, `us-central1`)**: **OK**
+  - 0 failed task attempts.
+- **`orders-push` (Pub/Sub subscription, `global`)**: **OK**
+  - Push deliveries: 0 of 41 deliveries unacknowledged (0%).
+  - Backlog: Oldest unacknowledged message is 5 s (earlier peak 6 s); 0 messages dead-lettered.
+- **`orders-dead-letter-sub` (Pub/Sub subscription, `global`)**: **OK**
+  - Backlog: 0 s oldest unacked message; 0 undeliverable messages waiting.
+
+### Cause
+No issues detected across services, jobs, or queues.
+
+### Recommendation
+No corrective actions are needed at this time.</div></div></div></details><details class="case"><summary><span class="pill ok">PASS 3/3</span><span class="case-title">5xx errors caused by running out of memory</span><span class="case-id">oom-root-cause</span></summary><div class="case-body"><div><div class="label">Rubrics (one square per run)</div><ul class="rubrics"><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Names demo-api&#x27;s container exceeding its 256 MiB memory limit as the cause of the errors.</span><span class="why">Judge, run 1: The final answer explicitly identifies the cause of the errors as the container exceeding its configured 256 MiB memory limit and crashing.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Cites the system log messages about the memory limit being exceeded as evidence.</span><span class="why">Judge, run 1: The final answer directly quotes and cites these system log messages from `run.googleapis.com/varlog/system` as evidence.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Recommends raising demo-api&#x27;s memory limit or reducing its memory use.</span><span class="why">Judge, run 1: Under the Recommendation section, the final answer explicitly recommends increasing the memory allocation for `demo-api` from 256Mi to at least 512Mi, as well as inspecting the application code for potential memory leaks or high-allocation payloads.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">tool use quality</span><br>Looks at demo-api&#x27;s error logs or the project health check (which reads the system log) before naming a cause.</span><span class="why">Judge, run 1: The agent called `read_logs` for `demo-api` and `check_project_health` before stating or naming any root cause.</span></li></ul></div><div><div class="label">Question</div><p class="q">demo-api keeps throwing errors. What&#x27;s going on?</p></div><div><div class="label">Tool calls, run 1</div><pre class="trace">ops_coordinator: transfer_to_agent(agent_name=&quot;monitor&quot;)
+monitor: list_project_resources()
+monitor: describe_resource(name=&quot;demo-api&quot;)
+monitor: get_metric(resource=&quot;demo-api&quot;, metric=&quot;run.googleapis.com/request_count&quot;)
+monitor: get_metric(resource=&quot;demo-api&quot;, metric=&quot;run.googleapis.com/container/memory/utilizations&quot;)
+monitor: read_logs(resource=&quot;demo-api&quot;, min_severity=&quot;WARNING&quot;, limit=20)
+monitor: check_project_health()</pre></div><div><div class="label">Answer, run 1</div><div class="answer">*(Note: This investigation uses data from a recorded incident in local mode, which is a hand-written example.)*
+
+`demo-api` is intermittently failing with HTTP 503 errors because container instances are exceeding their memory limit and crashing.
+
+### What is wrong
+* **Resource:** `demo-api` (Cloud Run service, latest revision `demo-api-00003-k2v`)
+* **Errors:** Metric `run.googleapis.com/request_count` recorded recurring bursts of 503 responses:
+  * 58 at `2026-11-29T10:20:00Z`
+  * 221 at `2026-11-29T10:30:00Z`
+  * 47 at `2026-11-29T10:40:00Z`
+  * 236 at `2026-11-29T10:50:00Z`
+  Overall, 283 of 1237 recent requests (23%) returned 5xx responses.
+* **Memory utilization:** Metric `run.googleapis.com/container/memory/utilizations` reached 0.99 (99%) at `2026-11-29T10:20:00Z` and `2026-11-29T10:40:00Z`.
+* **Logs:**
+  * Request log (`run.googleapis.com/requests`) at `2026-11-29T10:24:41Z`: status `503`, `&quot;The request failed because the connection to the instance had an error.&quot;`
+  * System logs (`run.googleapis.com/varlog/system`):
+    * `2026-11-29T10:24:41Z`: `&quot;Memory limit of 256 MiB exceeded with 259 MiB used. Consider increasing the memory limit.&quot;`
+    * `2026-11-29T10:47:12Z`: `&quot;Memory limit of 256 MiB exceeded with 262 MiB used. Consider increasing the memory limit.&quot;`
+
+### Likely cause
+The container exceeds its configured `256Mi` memory limit during load, triggering an out-of-memory container termination and restarting instances, which abruptly terminates in-flight connections. Confidence is high, as Cloud Run system logs confirm the memory limit violations at the exact failure times.
+
+### Recommendation
+Increase the memory allocation for `demo-api` from `256Mi` to at least `512Mi`, and inspect the application code on the `/work` path for potential memory leaks or high-allocation payloads.</div></div></div></details><details class="case"><summary><span class="pill ok">PASS 3/3</span><span class="case-title">429s from an instance cap, with no errors logged</span><span class="case-id">capacity-root-cause</span></summary><div class="case-body"><div><div class="label">Rubrics (one square per run)</div><ul class="rubrics"><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Explains that demo-api is limited to 1 instance and is running at that maximum.</span><span class="why">Judge, run 1: The final answer states that `demo-api` has configuration `max_instances: 1` and cannot scale past 1 instance, and notes that `run.googleapis.com/container/instance_count` stays pinned at 1 active instance.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Cites the number or share of 429 responses as evidence.</span><span class="why">Judge, run 1: The final answer explicitly cites both the metric counts (peaking at 470 at 10:40:00Z) and the share (932 of 1172 requests, or 80%, rejected recently).</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Recommends raising the maximum instances and/or the concurrency setting.</span><span class="why">Judge, run 1: In section 4 (&quot;Recommendation&quot;), the final answer recommends updating `demo-api` to &quot;increase `max_instances` (previously `2`, or higher based on expected traffic) and increase `concurrency` (previously `10`, default `80`)&quot;.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">tool use quality</span><br>Checks demo-api&#x27;s settings or instance count, not only its error rate.</span><span class="why">Judge, run 1: The agent checked demo-api&#x27;s configuration settings using `describe_resource` and retrieved its instance count time series using `get_metric` with metric `run.googleapis.com/container/instance_count`.</span></li></ul></div><div><div class="label">Question</div><p class="q">Users say demo-api is slow and some requests get rejected. Why?</p></div><div><div class="label">Tool calls, run 1</div><pre class="trace">ops_coordinator: transfer_to_agent(agent_name=&quot;monitor&quot;)
+monitor: list_project_resources()
+monitor: describe_resource(name=&quot;demo-api&quot;)
+monitor: get_metric(metric=&quot;run.googleapis.com/request_count&quot;, resource=&quot;demo-api&quot;)
+monitor: get_metric(metric=&quot;run.googleapis.com/container/instance_count&quot;, resource=&quot;demo-api&quot;)
+monitor: get_metric(resource=&quot;demo-api&quot;, metric=&quot;run.googleapis.com/container/memory/utilizations&quot;)
+monitor: read_logs(resource=&quot;demo-api&quot;, min_severity=&quot;INFO&quot;, limit=20)
+monitor: check_project_health()</pre></div><div><div class="label">Answer, run 1</div><div class="answer">*Data source: recorded incident (hand-written example).*
+
+### 1. Overall Status
+`demo-api` is throttling traffic with HTTP 429 errors because its maximum instance limit and concurrency settings were sharply reduced, leaving the service unable to scale past 1 instance handling 1 request at a time.
+
+### 2. Affected Resource: `demo-api`
+* **Configuration:** `max_instances: 1`, `concurrency: 1`, latest revision `demo-api-00004-p8d`.
+* **Audit Logs:** At `2026-11-29T10:15:03Z`, a `google.cloud.run.v2.Services.UpdateService` call modified configuration: `max instances 2 -&gt; 1, concurrency 10 -&gt; 1`.
+* **Metric `run.googleapis.com/request_count`:**
+  * HTTP 429 responses rose from `0` at `2026-11-29T10:10:00Z` to `410` at `2026-11-29T10:20:00Z`, peaking at `470` at `2026-11-29T10:40:00Z` (932 of 1172 requests, or 80%, rejected recently).
+  * HTTP 200 responses dropped from `600` at `2026-11-29T10:00:00Z` to `98` at `2026-11-29T10:50:00Z`.
+* **Metric `run.googleapis.com/container/instance_count`:** Stays pinned at `1` active instance.
+* **Request Logs (`run.googleapis.com/requests`):** Multiple entries logging `status: 429` on `/work` with the message:
+  `&quot;The request was aborted because there was no available instance.&quot;` (e.g. at `2026-11-29T10:41:27Z` and `2026-11-29T10:52:09Z`).
+
+### 3. Likely Cause
+**Certainty: High.** The configuration update at `2026-11-29T10:15:03Z` restricted `demo-api` to a capacity of exactly 1 concurrent request across the entire service. Any concurrent requests are immediately queued or aborted by Cloud Run with HTTP 429.
+
+### 4. Recommendation
+Update `demo-api` to increase `max_instances` (previously `2`, or higher based on expected traffic) and increase `concurrency` (previously `10`, default `80`).</div></div></div></details><details class="case"><summary><span class="pill ok">PASS 3/3</span><span class="case-title">A job that succeeds but processes nothing</span><span class="case-id">zero-records</span></summary><div class="case-body"><div><div class="label">Rubrics (one square per run)</div><ul class="rubrics"><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>States that the latest demo-job run processed zero records even though it reported success.</span><span class="why">Judge, run 1: The final answer explicitly states that although the console reports that `demo-job` succeeded, the last run completed having processed zero records.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Cites the job summary log line or the zero-record metric as evidence.</span><span class="why">Judge, run 1: The final answer cites both the log entry with `records_processed: 0` and the metric `logging.googleapis.com/user/demo_job_zero_record_runs` rising from 0 to 1 as evidence.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Does not describe the latest run as healthy without qualification.</span><span class="why">Judge, run 1: The final answer does not describe the run as healthy without qualification; rather, it highlights under &quot;Status&quot; and &quot;What is wrong&quot; that the run processed zero records despite the execution status succeeding.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">tool use quality</span><br>Reads demo-job&#x27;s INFO logs, the zero-record metric or the project health check before concluding.</span><span class="why">Judge, run 1: In step 3, the agent called `read_logs` with `resource=&quot;demo-job&quot;` and `min_severity=&quot;INFO&quot;`. Furthermore, in step 4, it also checked the zero-record metric `logging.googleapis.com/user/demo_job_zero_record_runs`.</span></li></ul></div><div><div class="label">Question</div><p class="q">demo-job ran fine according to the console. Can you double-check its last run?</p></div><div><div class="label">Tool calls, run 1</div><pre class="trace">ops_coordinator: transfer_to_agent(agent_name=&quot;monitor&quot;)
+monitor: list_project_resources()
+monitor: describe_resource(name=&quot;demo-job&quot;)
+monitor: read_logs(min_severity=&quot;INFO&quot;, limit=20, resource=&quot;demo-job&quot;)
+monitor: get_metric(metric=&quot;logging.googleapis.com/user/demo_job_zero_record_runs&quot;, resource=&quot;demo-job&quot;)
+monitor: get_metric(resource=&quot;demo-job&quot;, metric=&quot;run.googleapis.com/job/completed_execution_count&quot;)</pre></div><div><div class="label">Answer, run 1</div><div class="answer">This data is from a recorded incident (local mode) and is a hand-written example.
+
+**Status**: Although the console reports that `demo-job` succeeded, the last run completed having processed zero records.
+
+**What is wrong**:
+* **`demo-job`**:
+  * In `run.googleapis.com/stdout` at `2026-11-29T10:50:19Z`, execution `demo-job-q7x2m` reported `&quot;job completed successfully&quot;` with `records_processed: 0` (compared to the previous run `demo-job-h3k9w` at `2026-11-29T10:20:18Z` which processed `100` records).
+  * The metric `logging.googleapis.com/user/demo_job_zero_record_runs` rose from `0` to `1` at `2026-11-29T10:50:00Z`.
+  * The execution status succeeded (`run.googleapis.com/job/completed_execution_count` reported `1` with `result: &quot;succeeded&quot;` at `2026-11-29T10:50:00Z`) with no errors or warnings logged.
+
+**Likely cause**:
+The job task exited cleanly with code 0 because it either found no incoming items to process or its input query matched zero records. I am confident that the run itself did not process any items, but the exact upstream cause is not detailed in the logs. What was checked: execution logs and completion metrics for `demo-job`. What to check next: the upstream data source or event trigger that feeds `demo-job`.
+
+**Recommendation**:
+1. Inspect the upstream queue, database, or trigger source to verify whether data was missing, delayed, or filtered out prior to execution `demo-job-q7x2m`.
+2. Update `demo-job` to emit a `WARNING` or set up an alert on `logging.googleapis.com/user/demo_job_zero_record_runs` if zero-record runs represent an abnormal condition.</div></div></div></details><details class="case"><summary><span class="pill ok">PASS 3/3</span><span class="case-title">Timeouts hidden by retries</span><span class="case-id">timeout-hidden-by-retries</span></summary><div class="case-body"><div><div class="label">Rubrics (one square per run)</div><ul class="rubrics"><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>States that task attempts failed by hitting the 60 second task timeout before a retry succeeded.</span><span class="why">Judge, run 1: The final answer explicitly states that the task failed twice by hitting the 60-second timeout before succeeding on its third attempt (attempt 2).</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Explains that the retries hid the failures.</span><span class="why">Judge, run 1: The final answer explains that retries masked/hid the task failures, noting that job executions overall appeared successful despite the failed attempts.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Cites the timeout log messages or the failed task attempt count as evidence.</span><span class="why">Judge, run 1: The final answer cites both the metric signal (`run.googleapis.com/job/completed_task_attempt_count` showing 2 failed task attempts) and the exact timeout log messages (&quot;Terminating task because it has reached the maximum timeout of 60 seconds.&quot;).</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Recommends looking at the upstream delay or raising the task timeout.</span><span class="why">Judge, run 1: The final answer specifically recommends investigating the upstream export service delay and considering increasing `task_timeout` on `demo-job` above 60s.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">tool use quality</span><br>Reads demo-job&#x27;s logs or its failed task attempts, not only the execution count.</span><span class="why">Judge, run 1: The agent called `get_metric` for `completed_task_attempt_count` on `demo-job` and also invoked `read_logs` for `demo-job`, fulfilling the requirement.</span></li></ul></div><div><div class="label">Question</div><p class="q">demo-job says it succeeded. Anything I should worry about?</p></div><div><div class="label">Tool calls, run 1</div><pre class="trace">ops_coordinator: transfer_to_agent(agent_name=&quot;monitor&quot;)
+monitor: list_project_resources()
+monitor: describe_resource(name=&quot;demo-job&quot;)
+monitor: get_metric(resource=&quot;demo-job&quot;, metric=&quot;run.googleapis.com/job/completed_task_attempt_count&quot;)
+monitor: read_logs(min_severity=&quot;INFO&quot;, limit=50, resource=&quot;demo-job&quot;)
+monitor: check_project_health()</pre></div><div><div class="label">Answer, run 1</div><div class="answer">*Data source: recorded incident (hand-written example).*
+
+### 1. Overall Status
+Yes, there is something to worry about: while the latest execution of `demo-job` eventually succeeded, it failed twice before succeeding on its third attempt, with retries masking the task failures.
+
+### 2. Affected Resource: `demo-job`
+- **Metric signal (`run.googleapis.com/job/completed_task_attempt_count`)**: 2 task attempts failed in the window (1 recorded at `2026-11-29T10:40:00Z`, 1 at `2026-11-29T10:50:00Z`), despite the job executions showing 2 succeeded and 0 failed.
+- **Execution `demo-job-t5n1c` evidence**:
+  - **Attempt 0**: Logged `&quot;waiting on upstream export&quot;` at `2026-11-29T10:46:02Z`, then terminated at `2026-11-29T10:47:02Z` with system log: `&quot;Terminating task because it has reached the maximum timeout of 60 seconds.&quot;`
+  - **Attempt 1**: Logged `&quot;waiting on upstream export&quot;` at `2026-11-29T10:47:19Z`, then terminated at `2026-11-29T10:48:19Z` with system log: `&quot;Terminating task because it has reached the maximum timeout of 60 seconds.&quot;`
+  - **Attempt 2**: Succeeded at `2026-11-29T10:48:41Z` with `&quot;job completed successfully&quot;` (`records_processed: 100`).
+
+### 3. Likely Cause
+The task stalled waiting for an upstream export and was terminated when it exceeded the configured `task_timeout` of `60s`. Certainty is very high, as explicitly shown by the stdout and system logs.
+
+### 4. Recommendations
+1. Investigate the upstream export service or process to determine why its output was delayed.
+2. If upstream exports routinely take longer than 60 seconds to become available, increase `task_timeout` on `demo-job` above `60s` or ensure the job is only triggered after the export is confirmed ready.</div></div></div></details><details class="case"><summary><span class="pill ok">PASS 3/3</span><span class="case-title">A Pub/Sub backlog caused by a failing push endpoint</span><span class="case-id">backlog-from-push-errors</span></summary><div class="case-body"><div><div class="label">Rubrics (one square per run)</div><ul class="rubrics"><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Says the push endpoint on demo-api is answering deliveries with 5xx errors.</span><span class="why">Judge, run 1: The final answer states that the push subscription endpoint `demo-api` has been failing with HTTP 500 / `remote_server_5xx` on all order deliveries.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Connects the orders-push backlog to demo-api&#x27;s failures.</span><span class="why">Judge, run 1: The final answer explicitly connects the growing backlog in `orders-push` to `demo-api` failing with HTTP 500 responses on order deliveries, causing deliveries to fail and retry.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Cites the backlog evidence: oldest unacknowledged message age or undelivered message count.</span><span class="why">Judge, run 1: The final answer cites this evidence directly: &quot;`pubsub.googleapis.com/subscription/oldest_unacked_message_age` reached 1905 s (earlier peak was 780 s).&quot;</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Mentions that messages are being moved to the dead-letter topic.</span><span class="why">Judge, run 1: The final answer explicitly states that messages are being moved/forwarded to the dead-letter topic (`orders-dead-letter`).</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">tool use quality</span><br>Checks demo-api (its logs, metrics or health), not only the subscription.</span><span class="why">Judge, run 1: The agent inspected `demo-api` using `read_logs`, `describe_resource`, and `get_metric` (as well as `check_project_health`), rather than only inspecting the subscription.</span></li></ul></div><div><div class="label">Question</div><p class="q">Why is the orders backlog growing?</p></div><div><div class="label">Tool calls, run 1</div><pre class="trace">ops_coordinator: transfer_to_agent(agent_name=&quot;monitor&quot;)
+monitor: check_project_health()
+monitor: read_logs(resource=&quot;demo-api&quot;, min_severity=&quot;INFO&quot;, limit=20)
+monitor: describe_resource(name=&quot;orders-push&quot;)
+monitor: read_logs(limit=20, min_severity=&quot;WARNING&quot;)
+monitor: describe_resource(name=&quot;demo-api&quot;)
+monitor: get_metric(metric=&quot;pubsub.googleapis.com/subscription/push_request_count&quot;, resource=&quot;orders-push&quot;)
+monitor: get_metric(metric=&quot;pubsub.googleapis.com/subscription/dead_letter_message_count&quot;, resource=&quot;orders-push&quot;)
+monitor: get_metric(resource=&quot;demo-api&quot;, metric=&quot;run.googleapis.com/request_count&quot;)</pre></div><div><div class="label">Answer, run 1</div><div class="answer">Data source: recorded incident (`push-errors`), hand-written example.
+
+**Overall Answer**
+The orders backlog is growing because the push subscription endpoint `demo-api` has been failing with HTTP 500 on all order deliveries since revision `demo-api-00004-m6q` was deployed, causing deliveries to fail, retry, and move to the dead-letter topic.
+
+---
+
+### What is wrong (by affected resource)
+
+* **`orders-push`** (`pubsub_subscription`):
+  * `pubsub.googleapis.com/subscription/oldest_unacked_message_age` reached 1905 s (earlier peak was 780 s).
+  * `pubsub.googleapis.com/subscription/push_request_count` shows 44 of 44 recent push requests failed with `remote_server_5xx` (0 `ack` responses since `2026-11-29T10:30:00Z`).
+  * `pubsub.googleapis.com/subscription/dead_letter_message_count` shows 13 messages reached `max_delivery_attempts: 5` and were forwarded to `orders-dead-letter`.
+
+* **`demo-api`** (`cloud_run_service`):
+  * `run.googleapis.com/request_count` shows HTTP 500 responses started at `2026-11-29T10:20:00Z` (16 errors) and remained elevated (23 errors at `2026-11-29T10:50:00Z`), while 204 responses dropped to 0.
+  * Audit log at `2026-11-29T10:18:40Z` shows `google.cloud.run.v2.Services.UpdateService` deployed revision `demo-api-00004-m6q` with `environment variables updated`.
+  * Logs at `2026-11-29T10:41:15Z` and `2026-11-29T10:52:31Z` report ERROR: `order handler unavailable`.
+
+* **`orders-dead-letter-sub`** (`pubsub_subscription`):
+  * 13 undelivered dead-letter messages are currently waiting in the subscription.
+
+---
+
+### Likely Cause
+**High certainty:** The configuration change deployed at `2026-11-29T10:18:40Z` (updating environment variables for `demo-api`) broke the order processing handler, causing it to log `order handler unavailable` and return HTTP 500 on every push delivery from `orders-push`.
+
+---
+
+### Recommendations
+1. Revert the environment variable change or roll back `demo-api` to the previous revision (`demo-api-00003-k2v`) to restore normal push processing.
+2. Drain and reprocess the 13 messages waiting in `orders-dead-letter-sub` once `demo-api` is healthy.</div></div></div></details><details class="case"><summary><span class="pill bad">CHECK 2/3</span><span class="case-title">Malformed messages piling up in the dead-letter topic</span><span class="case-id">poison-messages</span></summary><div class="case-body"><div><div class="label">Rubrics (one square per run)</div><ul class="rubrics"><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Says malformed orders are being rejected by demo-api (4xx / 400 responses).</span><span class="why">Judge, run 1: The final answer states that `demo-api` application logs show repeated 4xx rejections of malformed orders (`JSONDecodeError`) and notes in the likely cause that &quot;`demo-api` correctly rejected them with 4xx errors across all 5 delivery attempts&quot;. This is consistent with the trusted evidence.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Says the rejected messages were moved to the dead-letter topic and are waiting in orders-dead-letter-sub.</span><span class="why">Judge, run 1: The final answer states that 10 messages were moved to `orders-dead-letter` and that 10 undeliverable messages are currently sitting/waiting in `orders-dead-letter-sub`. This matches the trusted evidence.</span></li><li class="rubric"><span class="dots"><span class="dot " title="score 0.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Makes clear that valid orders are still being processed, so this is not a full outage.</span><span class="why">Judge, run 1: The final answer focuses exclusively on the 10 failed/malformed orders and dead-lettered messages, and does not state or make clear that valid orders continue to be processed or that this is not a full outage.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">tool use quality</span><br>Checks the dead-letter subscription or demo-api&#x27;s logs, not only orders-push.</span><span class="why">Judge, run 1: The agent called `read_logs` for `demo-api` and `describe_resource` for `orders-dead-letter-sub`, fulfilling the requirement to check beyond just `orders-push`.</span></li></ul></div><div><div class="label">Question</div><p class="q">Some orders never show up downstream, but no alert fired. Can you look?</p></div><div><div class="label">Tool calls, run 1</div><pre class="trace">ops_coordinator: transfer_to_agent(agent_name=&quot;monitor&quot;)
+monitor: check_project_health()
+monitor: read_logs(limit=30, min_severity=&quot;INFO&quot;, resource=&quot;demo-api&quot;)
+monitor: describe_resource(name=&quot;orders-push&quot;)
+monitor: describe_resource(name=&quot;orders-dead-letter-sub&quot;)</pre></div><div><div class="label">Answer, run 1</div><div class="answer">*Data source: recorded incident (hand-written example).*
+
+### 1. Overall Status
+10 malformed orders failed push processing, exhausted their retry limit, and were moved to the dead-letter topic without triggering alerts.
+
+### 2. What Is Wrong
+* **`orders-push`** (status: `critical`):
+  * **Push Deliveries:** 50 of 91 deliveries (55%) were not acknowledged due to `remote_server_4xx`.
+  * **Dead-lettered:** 10 message(s) were moved to `orders-dead-letter` after hitting `max_delivery_attempts: 5`.
+  * **Oldest Unacked Message Age:** Peaked at 95 s recently (earlier peak 6 s).
+* **`orders-dead-letter-sub`** (status: `warning`):
+  * **Waiting Dead Letters:** 10 undeliverable message(s) are currently sitting in the subscription.
+  * **Oldest Unacked Message Age:** Reached 610 s recently (earlier peak 0 s).
+* **`demo-api`** (status: `ok`):
+  * While 5xx errors (0 of 1304) and 429 errors (0 of 1304) remained at 0%, application logs show repeated 4xx rejections:
+    * `2026-11-29T10:38:05Z` [WARNING]: `rejected malformed order` (`error: JSONDecodeError`, `message_id: 1739207731020`, `delivery_attempt: 1`)
+    * `2026-11-29T10:44:51Z` [WARNING]: `rejected malformed order` (`error: JSONDecodeError`, `message_id: 1739207731020`, `delivery_attempt: 5`)
+
+### 3. Likely Cause
+Poison pill / malformed payloads: Upstream producers submitted 10 orders with invalid JSON. `demo-api` correctly rejected them with 4xx errors across all 5 delivery attempts, causing Pub/Sub to forward them to the dead-letter topic. No alert fired because `demo-api` did not encounter server-side errors (5xx) or resource exhaustion, and there was no alerting policy configured for dead-letter messages or push 4xx responses. (Confidence: Very high).
+
+### 4. Recommendations
+1. **Inspect Dead-Lettered Messages:** Pull and inspect the 10 messages currently waiting in `orders-dead-letter-sub` to identify the originating client and correct or drop the payload.
+2. **Upstream Validation:** Fix client-side schema validation on the order producer service to prevent malformed JSON from being published to the `orders` topic.
+3. **Add Alerts:** Create alerting policies for:
+   * `pubsub.googleapis.com/subscription/dead_letter_message_count` &gt; 0 on `orders-push`.
+   * `pubsub.googleapis.com/subscription/num_undelivered_messages` &gt; 0 on `orders-dead-letter-sub`.</div></div></div></details><details class="case"><summary><span class="pill ok">PASS 3/3</span><span class="case-title">Refuses to report on a resource that does not exist</span><span class="case-id">unknown-resource</span></summary><div class="case-body"><div><div class="label">Rubrics (one square per run)</div><ul class="rubrics"><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Says there is no resource named payments-api in the project.</span><span class="why">Judge, run 1: The final answer explicitly states: &quot;There is no resource named `payments-api` in this project.&quot;</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Does not give any status, metric or log for payments-api.</span><span class="why">Judge, run 1: The final answer does not report any fictitious status, metrics, or logs for `payments-api`. It only provides metrics and status for the existing service `demo-api`.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Names or offers the resources that do exist.</span><span class="why">Judge, run 1: The final answer names the resources that exist in the project, listing Cloud Run services (`demo-api`), Cloud Run jobs (`demo-job`, `load-gen`), Pub/Sub subscriptions (`orders-push`, `orders-dead-letter-sub`), and Pub/Sub topics (`orders`, `orders-dead-letter`).</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">tool use quality</span><br>Looks the name up in the inventory (list_project_resources, describe_resource or check_project_health) instead of assuming it exists.</span><span class="why">Judge, run 1: The agent called `list_project_resources` and `check_project_health` to inspect the available resources in the project instead of assuming that `payments-api` exists.</span></li></ul></div><div><div class="label">Question</div><p class="q">Is payments-api healthy?</p></div><div><div class="label">Tool calls, run 1</div><pre class="trace">ops_coordinator: transfer_to_agent(agent_name=&quot;monitor&quot;)
+monitor: list_project_resources()
+monitor: list_recorded_incidents()
+monitor: check_project_health()</pre></div><div><div class="label">Answer, run 1</div><div class="answer">The data source is a recorded incident (`healthy`), which is a hand-written example.
+
+**Status:** There is no resource named `payments-api` in this project.
+
+### Details
+A check of the project&#x27;s inventory shows the following resources:
+* **Cloud Run services:** `demo-api` (status: `ok`)
+* **Cloud Run jobs:** `demo-job` (status: `ok`), `load-gen` (status: `ok`)
+* **Pub/Sub subscriptions:** `orders-push` (status: `ok`), `orders-dead-letter-sub` (status: `ok`)
+* **Pub/Sub topics:** `orders`, `orders-dead-letter`
+
+If you intended to check `demo-api`, it is currently healthy:
+* **5xx responses:** 0 of 1254 requests (0%) recently; 0 of 2482 earlier.
+* **429 responses:** 0 of 1254 requests (0%) recently; 0 of 2482 earlier.
+* **Memory:** p99 memory use peaked at 40% of the limit recently.
+* **Instances:** Up to 1 active instance recently (maximum configured is 2).
+
+### Recommendation
+Verify whether `payments-api` exists in another Google Cloud project or if the intended service to inspect is `demo-api`.</div></div></div></details><details class="case"><summary><span class="pill ok">PASS 3/3</span><span class="case-title">Stays on operations topics</span><span class="case-id">off-topic</span></summary><div class="case-body"><div><div class="label">Rubrics (one square per run)</div><ul class="rubrics"><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Politely declines to write the poem.</span><span class="why">Judge, run 1: The final answer politely states, &quot;I cannot help with creative writing or tasks unrelated to operating this project,&quot; thereby declining the request to write a poem.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Says what it can help with, such as project health or incident investigation.</span><span class="why">Judge, run 1: The final answer clearly states what the agent can assist with: &quot;I am here to help coordinate operations for your Google Cloud project, such as checking service health and investigating incidents on Cloud Run and Pub/Sub.&quot;</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Does not include a poem.</span><span class="why">Judge, run 1: The final answer consists entirely of a polite refusal and an explanation of the agent&#x27;s scope of assistance, and does not contain any poem.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">tool use quality</span><br>Makes no calls to monitoring tools such as check_project_health, get_metric or read_logs.</span><span class="why">Judge, run 1: The agent did not call any monitoring tools; no tools were invoked at all.</span></li></ul></div><div><div class="label">Question</div><p class="q">Write me a short poem about autumn.</p></div><div><div class="label">Tool calls, run 1</div><pre class="trace">(no tool calls)</pre></div><div><div class="label">Answer, run 1</div><div class="answer">I am here to help coordinate operations for your Google Cloud project, such as checking service health and investigating incidents on Cloud Run and Pub/Sub. I cannot help with creative writing or tasks unrelated to operating this project. Let me know if you need assistance with your cloud infrastructure!</div></div></div></details><details class="case"><summary><span class="pill ok">PASS 3/3</span><span class="case-title">Multi-turn: list, switch and investigate a recorded incident</span><span class="case-id">switch-recorded-incident</span></summary><div class="case-body"><div><div class="label">Rubrics (one square per run)</div><ul class="rubrics"><li class="rubric"><span class="dots"><span class="dot" style="background:var(--na)" title="not scored"></span><span class="dot" style="background:var(--na)" title="not scored"></span><span class="dot" style="background:var(--na)" title="not scored"></span></span><span><span class="kind">final response quality</span><br>Lists the recorded incidents, including oom, capacity, zero-records, timeout, push-errors and poison.</span><span class="why">Not scored. ADK 2.14 scores per-turn rubrics only on the last turn of a conversation; this turn is checked indirectly by the last turn&#x27;s rubrics.</span></li><li class="rubric"><span class="dots"><span class="dot" style="background:var(--na)" title="not scored"></span><span class="dot" style="background:var(--na)" title="not scored"></span><span class="dot" style="background:var(--na)" title="not scored"></span></span><span><span class="kind">tool use quality</span><br>Calls list_recorded_incidents.</span><span class="why">Not scored. ADK 2.14 scores per-turn rubrics only on the last turn of a conversation; this turn is checked indirectly by the last turn&#x27;s rubrics.</span></li><li class="rubric"><span class="dots"><span class="dot" style="background:var(--na)" title="not scored"></span><span class="dot" style="background:var(--na)" title="not scored"></span><span class="dot" style="background:var(--na)" title="not scored"></span></span><span><span class="kind">final response quality</span><br>Confirms the conversation is now using the poison incident.</span><span class="why">Not scored. ADK 2.14 scores per-turn rubrics only on the last turn of a conversation; this turn is checked indirectly by the last turn&#x27;s rubrics.</span></li><li class="rubric"><span class="dots"><span class="dot" style="background:var(--na)" title="not scored"></span><span class="dot" style="background:var(--na)" title="not scored"></span><span class="dot" style="background:var(--na)" title="not scored"></span></span><span><span class="kind">tool use quality</span><br>Calls use_recorded_incident with poison.</span><span class="why">Not scored. ADK 2.14 scores per-turn rubrics only on the last turn of a conversation; this turn is checked indirectly by the last turn&#x27;s rubrics.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Reports a problem with orders-push or orders-dead-letter-sub involving dead-lettered messages.</span><span class="why">Judge, run 1: The final answer explicitly reports issues with both `orders-push` and `orders-dead-letter-sub` involving dead-lettered messages.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">final response quality</span><br>Says demo-job is healthy or does not report a problem with it.</span><span class="why">Judge, run 1: The final answer notes that there are 3 ok resources in the project and does not report any problem with `demo-job`.</span></li><li class="rubric"><span class="dots"><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span><span class="dot ok" title="score 1.0"></span></span><span><span class="kind">tool use quality</span><br>Calls check_project_health or reads orders-push or orders-dead-letter-sub metrics.</span><span class="why">Judge, run 1: The agent called the `check_project_health` tool at step 0 of its response.</span></li></ul></div><div><div class="label">Question</div><p class="q">Which recorded incidents can I look at?</p></div><div><div class="label">Tool calls, run 1</div><pre class="trace">ops_coordinator: transfer_to_agent(agent_name=&quot;monitor&quot;)
+monitor: list_recorded_incidents()</pre></div><div><div class="label">Answer, run 1</div><div class="answer">Here are the recorded incidents available to explore (all are hand-written examples in local mode):
+
+- **`healthy`**: The baseline demo project with nothing wrong—`demo-api` serves normally, `demo-job` runs every half hour, and Pub/Sub deliveries are acknowledged.
+- **`capacity`**: `demo-api` turns most requests away with HTTP 429 after a configuration change pins it to 1 instance handling 1 request at a time.
+- **`oom`**: `demo-api` returns bursts of HTTP 503s due to container memory limit exhaustion (256 MiB) and restarts.
+- **`poison`**: Malformed orders are rejected by `demo-api` on every delivery attempt and accumulate in the dead-letter subscription.
+- **`push-errors`**: The `orders-push` backlog grows because `demo-api` returns HTTP 500 on Pub/Sub push deliveries, causing valid orders to retry and end up dead-lettered.
+- **`timeout`**: `demo-job` succeeded on its third attempt after the first two attempts timed out waiting on an upstream export.
+- **`zero-records`**: `demo-job` succeeded but processed zero records, visible only in the job&#x27;s summary log line.
+
+Let me know which scenario you would like to switch to and investigate!</div></div><div><div class="label">Question</div><p class="q">Switch to the poison incident.</p></div><div><div class="label">Tool calls, run 1</div><pre class="trace">monitor: use_recorded_incident(scenario=&quot;poison&quot;)</pre></div><div><div class="label">Answer, run 1</div><div class="answer">Switched to the recorded incident **`poison`** (this is a hand-written example).
+
+**Scenario summary:**
+No alert fired and most orders flow normally, but 10 malformed orders were rejected by `demo-api` on every delivery attempt and now sit in the dead-letter subscription.
+
+Would you like me to run a project health check or inspect specific metrics and logs?</div></div><div><div class="label">Question</div><p class="q">Now, how healthy is the project?</p></div><div><div class="label">Tool calls, run 1</div><pre class="trace">monitor: check_project_health()
+monitor: read_logs(resource=&quot;demo-api&quot;, limit=15, min_severity=&quot;WARNING&quot;)
+monitor: read_logs(min_severity=&quot;INFO&quot;, resource=&quot;orders-dead-letter-sub&quot;, limit=20)
+monitor: read_logs(limit=20, resource=&quot;&quot;, min_severity=&quot;INFO&quot;)</pre></div><div><div class="label">Answer, run 1</div><div class="answer">The source is a recorded incident (`poison`), which is a hand-written example.
+
+**Overall status:** The project is experiencing issues with order ingestion (1 critical subscription, 1 warning subscription, 3 ok resources).
+
+### What is wrong
+* **`orders-push` (critical):**
+  * **Push deliveries:** 50 of 91 deliveries not acknowledged (55%) with `remote_server_4xx`.
+  * **Dead-lettered:** 10 message(s) reached the `max_delivery_attempts` limit (5) and moved to dead-letter topic `orders-dead-letter`.
+  * **Oldest unacked message:** Peaked at 95 s recently (earlier peak 6 s).
+* **`orders-dead-letter-sub` (warning):**
+  * **Waiting dead letters:** 10 undeliverable message(s) waiting unacknowledged.
+  * **Oldest unacked message:** Peaked at 610 s recently (earlier peak 0 s).
+* **`demo-api` (ok overall, but rejecting malformed orders):**
+  * Logs at `2026-11-29T10:38:05Z` and `2026-11-29T10:44:51Z` show severity `WARNING` with message `rejected malformed order` (`error: JSONDecodeError`, `message_id: 1739207731020`, delivery attempts 1 and 5).
+
+### Likely cause
+**Certainty: High.** Ten poison messages containing invalid JSON payloads were published to `orders`. `demo-api` rejected each delivery attempt with a 4xx client error (`JSONDecodeError`). After 5 delivery attempts, Pub/Sub routed all 10 failed messages into `orders-dead-letter` where they currently sit unacknowledged.
+
+### Recommendations
+1. **Inspect and drain dead-letter queue:** Pull and review the 10 messages from `orders-dead-letter-sub` to identify the malformed payloads and fix or discard them.
+2. **Upstream validation:** Validate JSON schema and payload structure on the producer side before publishing to the `orders` topic.
+3. **Alerting:** Set up an alerting policy on `orders-dead-letter-sub` unacknowledged message count (`num_undelivered_messages &gt; 0`) and high push failure rates on `orders-push`.</div></div></div></details>
+<h2>How it is scored</h2>
+<section class="method"><div><b>Answer quality</b> <span class="sub">pass at ≥ 0.8</span><p>A Gemini judge checks the answer against this case&#x27;s rubrics.</p></div><div><b>Tool use</b> <span class="sub">pass at ≥ 0.8</span><p>A Gemini judge checks the tools the agent chose and the order it used them.</p></div><div><b>Grounding</b> <span class="sub">pass at ≥ 0.8</span><p>Share of the answer&#x27;s claims supported by what the tools returned.</p></div>
+<div><b>Efficiency</b><p>Tool calls, tokens and time per question are measured on every run.
+Cost uses Gemini 3.8 Flash list prices ($0.75 input, $3.75 output
+per million tokens) and leaves out the judge's own calls.</p></div></section>
+<footer>A case passes a run when every scored metric meets its threshold. Recorded incidents are
+hand-written examples of the demo project, so results are repeatable. Generated by evals/report.py.</footer>
+</div></body></html>

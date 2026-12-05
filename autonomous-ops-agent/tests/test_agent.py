@@ -21,6 +21,8 @@ def test_monitor_tools_are_read_only():
         "read_logs",
         "list_recorded_incidents",
         "use_recorded_incident",
+        "get_architecture",
+        "get_blast_radius",
     }
 
 
@@ -32,6 +34,8 @@ def test_alerting_tools_are_read_only():
         "find_alert_gaps",
         "draft_alert_policy",
         "list_project_resources",
+        "get_architecture",
+        "get_blast_radius",
     }
 
 

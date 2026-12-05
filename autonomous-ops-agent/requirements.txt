@@ -5,3 +5,4 @@ google-cloud-logging==3.17.0
 google-cloud-monitoring==2.32.0
 google-cloud-pubsub==2.44.0
 google-cloud-run==0.16.3
+PyYAML==6.0.4

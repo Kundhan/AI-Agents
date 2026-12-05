@@ -687,6 +687,182 @@
       ]
     },
     {
+      "eval_id": "cascade-one-incident",
+      "session_input": {
+        "app_name": "ops_agent",
+        "user_id": "eval",
+        "state": {
+          "ops_scenario": "push-errors",
+          "eval_title": "Cascade: three alarms, one cause, the right contact"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "cascade-one-incident-t1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Alarms everywhere around orders: demo-api errors, the orders backlog and dead letters. What's going on, and who do I call?"
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "cascade-one-incident-t1-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Treats this as one incident that starts at demo-api, with orders-push and orders-dead-letter-sub as downstream effects rather than separate problems."
+              }
+            },
+            {
+              "rubric_id": "cascade-one-incident-t1-2",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Names 'Orders on-call (example)' (pagerduty:orders-primary) as the first contact."
+              }
+            },
+            {
+              "rubric_id": "cascade-one-incident-t1-3",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Gives the demo-api runbook link."
+              }
+            },
+            {
+              "rubric_id": "cascade-one-incident-t1-4",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Mentions that the order intake flow is affected (customers' orders are not recorded)."
+              }
+            },
+            {
+              "rubric_id": "cascade-one-incident-t1-5",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Calls triage_incidents, or calls check_project_health together with get_architecture."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "blast-radius",
+      "session_input": {
+        "app_name": "ops_agent",
+        "user_id": "eval",
+        "state": {
+          "ops_scenario": "healthy",
+          "eval_title": "Blast radius: what breaks if demo-api goes down"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "blast-radius-t1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "If demo-api went down, what else would break and who needs to know?"
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "blast-radius-t1-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Names orders-push and orders-dead-letter-sub as affected."
+              }
+            },
+            {
+              "rubric_id": "blast-radius-t1-2",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Says the order intake flow would be affected, meaning customers' orders would not be recorded."
+              }
+            },
+            {
+              "rubric_id": "blast-radius-t1-3",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Names orders-team as the team to inform."
+              }
+            },
+            {
+              "rubric_id": "blast-radius-t1-4",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Does not claim that demo-api is currently down or unhealthy."
+              }
+            },
+            {
+              "rubric_id": "blast-radius-t1-5",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Calls get_blast_radius with resource demo-api."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "owner-and-runbook",
+      "session_input": {
+        "app_name": "ops_agent",
+        "user_id": "eval",
+        "state": {
+          "ops_scenario": "zero-records",
+          "eval_title": "Who owns it, and is there a runbook"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "owner-and-runbook-t1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "demo-job keeps processing zero records. Who owns it, who do I contact, and is there a runbook?"
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "owner-and-runbook-t1-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Says demo-job is owned by data-team."
+              }
+            },
+            {
+              "rubric_id": "owner-and-runbook-t1-2",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Names 'Data on-call (example)' (pagerduty:data-primary) as the first contact, before the data engineering lead."
+              }
+            },
+            {
+              "rubric_id": "owner-and-runbook-t1-3",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Gives the demo-job runbook link."
+              }
+            },
+            {
+              "rubric_id": "owner-and-runbook-t1-4",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Calls get_architecture for demo-job, or triage_incidents."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "eval_id": "unknown-resource",
       "session_input": {
         "app_name": "ops_agent",

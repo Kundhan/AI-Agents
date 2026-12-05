@@ -194,6 +194,10 @@ class LiveSource:
                     "ack_deadline_seconds": sub.ack_deadline_seconds,
                     "delivery": "push" if sub.push_config.push_endpoint else "pull",
                 }
+                if sub.push_config.push_endpoint:
+                    # Only the host: links the subscription to the service behind it.
+                    host = urllib.parse.urlsplit(sub.push_config.push_endpoint).hostname
+                    config["push_endpoint_host"] = host or ""
                 if sub.dead_letter_policy.dead_letter_topic:
                     config["dead_letter_topic"] = sub.dead_letter_policy.dead_letter_topic.rsplit(
                         "/", 1

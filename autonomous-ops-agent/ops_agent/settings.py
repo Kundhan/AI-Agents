@@ -6,6 +6,8 @@ OPS_MODE               local (recorded incidents, default) or live (the project 
 OPS_SCENARIO           recorded incident used in local mode (default healthy)
 OPS_MODEL              Gemini model (default gemini-3.8-flash)
 OPS_MODEL_LOCATION     Vertex AI location for the model (default global)
+OPS_ARCHITECTURE       architecture file (default architecture.local.yaml if present, else
+                       architecture.yaml)
 """
 
 from __future__ import annotations
@@ -35,3 +37,7 @@ def model() -> str:
 
 def model_location() -> str:
     return os.environ.get("OPS_MODEL_LOCATION", "global")
+
+
+def architecture_file() -> str:
+    return os.environ.get("OPS_ARCHITECTURE", "")

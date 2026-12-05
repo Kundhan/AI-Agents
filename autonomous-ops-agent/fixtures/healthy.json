@@ -13,7 +13,7 @@
     {"type": "pubsub_topic", "name": "orders", "region": "global", "config": {}},
     {"type": "pubsub_topic", "name": "orders-dead-letter", "region": "global", "config": {}},
     {"type": "pubsub_subscription", "name": "orders-push", "region": "global",
-     "config": {"topic": "orders", "ack_deadline_seconds": 10, "delivery": "push",
+     "config": {"topic": "orders", "ack_deadline_seconds": 10, "delivery": "push", "push_endpoint_host": "demo-api-4f7kq2xz3a-uc.a.run.app",
                 "dead_letter_topic": "orders-dead-letter", "max_delivery_attempts": 5}},
     {"type": "pubsub_subscription", "name": "orders-dead-letter-sub", "region": "global",
      "config": {"topic": "orders-dead-letter", "ack_deadline_seconds": 10, "delivery": "pull"}}

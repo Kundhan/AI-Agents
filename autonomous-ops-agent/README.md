@@ -57,6 +57,41 @@ Each one can be switched on in the demo environment with `./scripts/break.sh <sc
 | `push-errors` | A Pub/Sub backlog grows slowly | The push endpoint rejects deliveries, so messages are redelivered again and again |
 | `poison` | No alerts, but some orders never arrive | Malformed messages are rejected and pile up in the dead-letter topic |
 
+## Architecture map: dependencies, owners, runbooks, escalation
+
+One failure often sets off alarms elsewhere. In `push-errors`, demo-api fails, so `orders-push`
+cannot deliver and orders pile up in the dead-letter subscription: three alarms, one cause.
+The team describes its system in [architecture.yaml](architecture.yaml), and the agents use it
+to report a cascade as **one incident**, starting at its most upstream component, with the
+business flow affected, **who to contact first** and **which runbook to open**.
+
+```yaml
+teams:
+  orders-team:
+    escalation:                       # contact in this order
+      - {name: Orders on-call, contact: "pagerduty:orders-primary"}
+components:
+  demo-api:
+    owner: orders-team
+    user_facing: true
+    runbooks: [{title: "demo-api: 5xx errors, restarts and 429s", url: "..."}]
+  orders-push:
+    delivers_to: demo-api             # demo-api failing affects orders-push
+    dead_letter: orders-dead-letter
+flows:
+  - {name: order intake, path: [orders, orders-push, demo-api], impact: "customers' orders are not recorded"}
+```
+
+- Links that follow from the project's own settings (a subscription's topic, its dead-letter
+  topic, the Cloud Run service behind a push endpoint) are detected; each link says whether
+  the team declared it or it was detected.
+- The map is checked against the real inventory: unknown names, undescribed resources,
+  owners without a team, and user-facing components without contacts or a runbook are
+  reported by the agents and fail the tests.
+- Alert drafts carry the component's runbook links and escalation contacts.
+- The committed file uses example contacts; real ones go in `architecture.local.yaml`, which
+  git ignores and the agents use instead. Runbooks: [docs/runbooks/](docs/runbooks/).
+
 ## Repository layout
 
 ```
@@ -68,16 +103,18 @@ autonomous-ops-agent/
 │   ├── tools.py        the subagents' tools
 │   ├── health.py       health signals and thresholds
 │   ├── alerting.py     incident triage, recommended alert policies, gaps and drafts
+│   ├── architecture.py the team's architecture map: links, cascades, blast radius
 │   ├── sources.py      recorded incidents (local mode)
 │   └── live.py         Asset Inventory, Monitoring, Logging, Cloud Run, Pub/Sub (live mode)
 ├── demo_estate/
 │   ├── api/            demo-api: Cloud Run service with fault switches
 │   ├── job/            demo-job: Cloud Run job with fault switches
 │   └── loadgen/        load-gen: Cloud Run job that sends traffic from inside the project
+├── architecture.yaml   dependencies, flows, owners, runbooks and escalation (example contacts)
 ├── fixtures/           recorded incidents for local mode
 ├── scripts/            bootstrap, deploy, break, fix, load and teardown (gcloud only)
 ├── tests/
-└── docs/
+└── docs/               setup guides; runbooks/ holds the runbooks the map links to
 ```
 
 ## Talk to the agent
@@ -101,6 +138,8 @@ Things to ask:
 - "Why is the orders backlog growing?"
 - "What should I deal with first? Would anyone have been paged?"
 - "What alerts are we missing?" then "Draft the dead-letter alert for orders-push."
+- In `push-errors`: "Alarms everywhere around orders. What's going on, and who do I call?"
+- "If demo-api went down, what else would break?"
 
 Tests run without any cloud access: `.venv/Scripts/python -m pytest -q`
 
@@ -165,6 +204,7 @@ Designed to stay under **$50 a month**, with a budget alert at that amount.
 | 0 | Demo environment, fault switches, local mode, CI, security baseline | Done |
 | 1a | Coordinator and monitor subagent; project-wide health check; all six incidents recorded for local mode | Done |
 | 1b | Alerting subagent: incident triage, review of existing alert policies, missing alerts, draft policies | Done |
+| 1b+ | Architecture map: cascades as one incident, blast radius, owners, runbooks and escalation | Done |
 | 1c–1d | Action subagent with approvals in the ADK web UI; Firestore knowledge base over MCP; guardrails and observability | Next |
 | 2 | Alert-to-agent incident flow; GitHub reviewer over A2A; draft PRs for fixes and tuning; Agent Registry | Planned |
 | 3 | Agent Gateway, Model Armor and Principal Access Boundary | Planned |

@@ -26,21 +26,37 @@ from .sources import (
 )
 
 SCENARIO_KEY = "ops_scenario"
+SIMULATED_KEY = "simulated_changes"  # actions.OVERLAY_KEY
 MAX_POINTS = 24
 
 
 def _source(tool_context: ToolContext | None) -> TelemetrySource:
     scenario = tool_context.state.get(SCENARIO_KEY) if tool_context is not None else None
-    return get_source(scenario)
+    source = get_source(scenario)
+    overlay = tool_context.state.get(SIMULATED_KEY) if tool_context is not None else None
+    if overlay and source.mode == "local":
+        # Changes the action agent simulated in this conversation.
+        from .actions import SimulatedSource
+
+        return SimulatedSource(source, overlay)
+    return source
 
 
 def _where(source: TelemetrySource) -> dict[str, Any]:
-    if isinstance(source, FixtureSource):
+    if source.mode == "local" and hasattr(source, "scenario"):
         return {
             "data_source": "recorded incident (local mode)",
             "scenario": source.scenario,
             "scenario_description": source.description,
             "hand_written_example": source.synthetic,
+            **(
+                {
+                    "includes_simulated_changes": "settings changed by the action agent in this "
+                    "conversation (simulated; metrics and logs are as recorded)"
+                }
+                if getattr(source, "_overlay", None)
+                else {}
+            ),
         }
     return {"data_source": "live project", "project": settings.project_id()}
 
@@ -221,6 +237,8 @@ def use_recorded_incident(scenario: str, tool_context: ToolContext) -> dict:
     except FixtureError as exc:
         return {"error": str(exc)}
     tool_context.state[SCENARIO_KEY] = scenario
+    # Simulated changes belong to the incident they were made on.
+    tool_context.state[SIMULATED_KEY] = {}
     return {"switched_to": scenario, "description": source.description}
 
 

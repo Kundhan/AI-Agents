@@ -73,6 +73,14 @@
     {"timestamp": "2026-11-29T10:50:02Z", "severity": "INFO", "resource": "demo-api", "log_name": "run.googleapis.com/stdout",
      "message": "order processed", "fields": {"order_id": "ord-1764413402-07", "amount": 52.0, "delivery_attempt": 1}}
   ],
+  "notification_channels": [
+    {"name": "projects/gcp-operations-agent/notificationChannels/4402917865503112081",
+     "display_name": "Orders on-call pager (example)", "type": "pagerduty"},
+    {"name": "projects/gcp-operations-agent/notificationChannels/7719264380115527342",
+     "display_name": "Data on-call pager (example)", "type": "pagerduty"},
+    {"name": "projects/gcp-operations-agent/notificationChannels/1150873394672218865",
+     "display_name": "Platform team email (example)", "type": "email"}
+  ],
   "alert_policies": [
     {"name": "projects/gcp-operations-agent/alertPolicies/14237782710553014785",
      "display_name": "demo-api 5xx error rate", "enabled": true, "severity": "CRITICAL", "notification_channels": 1,

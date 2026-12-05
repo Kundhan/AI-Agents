@@ -22,7 +22,9 @@ each incident only lists what differs from the healthy project:
     "alert_policies": [{"display_name": "...", "enabled": true, "severity": "CRITICAL",
                         "notification_channels": 1,
                         "conditions": [{"display_name": "...", "kind": "threshold",
-                                        "filter": "metric.type=..."}]}]   # optional
+                                        "filter": "metric.type=..."}]}],  # optional
+    "notification_channels": [{"name": "projects/.../notificationChannels/1",
+                               "display_name": "...", "type": "email"}]   # optional
   }
 
 When extending, a resource, a metric series (same metric, resource and labels) or an alert
@@ -98,6 +100,8 @@ class TelemetrySource(Protocol):
 
     def alert_policies(self) -> list[AlertPolicy]: ...
 
+    def notification_channels(self) -> list[dict]: ...
+
     def time_series(
         self, metric: str, resource: str, window_minutes: int = 60
     ) -> list[TimeSeries]: ...
@@ -165,6 +169,9 @@ def _load_raw(scenario: str, fixtures_dir: Path, seen: tuple[str, ...] = ()) -> 
         "metrics": list(metrics.values()),
         "logs": logs,
         "alert_policies": list(policies.values()),
+        "notification_channels": data.get(
+            "notification_channels", base.get("notification_channels", [])
+        ),
         "other_assets": {**base.get("other_assets", {}), **data.get("other_assets", {})},
     }
 
@@ -241,12 +248,23 @@ class FixtureSource:
             )
             for p in data.get("alert_policies", [])
         ]
+        self._channels = [
+            {
+                "name": _require(c, "name", where),
+                "display_name": _require(c, "display_name", where),
+                "type": c.get("type", ""),
+            }
+            for c in data.get("notification_channels", [])
+        ]
 
     def list_resources(self) -> list[Resource]:
         return list(self._resources)
 
     def alert_policies(self) -> list[AlertPolicy]:
         return list(self._policies)
+
+    def notification_channels(self) -> list[dict]:
+        return [dict(c) for c in self._channels]
 
     def other_assets(self) -> dict[str, int]:
         return dict(self._other_assets)

@@ -56,6 +56,8 @@ for role in roles/monitoring.viewer roles/logging.viewer roles/cloudasset.viewer
   grant_project_role "$(sa_email "$SA_OPS_READER")" "$role"
 done
 grant_project_role "$(sa_email "$SA_OPS_ACTOR")" roles/run.developer
+# Approved alert fixes: create policies, switch them on or off, add notification channels.
+grant_project_role "$(sa_email "$SA_OPS_ACTOR")" roles/monitoring.alertPolicyEditor
 # The actor deploys new revisions that run as the demo identities, so it needs actAs on them only.
 for sa in "$SA_API" "$SA_JOB"; do
   gc iam service-accounts add-iam-policy-binding "$(sa_email "$sa")" \
@@ -63,6 +65,14 @@ for sa in "$SA_API" "$SA_JOB"; do
     --role=roles/iam.serviceAccountUser >/dev/null
   echo "  roles/iam.serviceAccountUser on $sa -> $SA_OPS_ACTOR"
 done
+# The operator running the agent makes approved live changes as ops-actor, through short-lived
+# impersonation (no keys). Only this signed-in operator may mint its tokens.
+operator="$(gcloud config get-value account 2>/dev/null)"
+if [[ -n "$operator" ]]; then
+  gc iam service-accounts add-iam-policy-binding "$(sa_email "$SA_OPS_ACTOR")" \
+    --member="user:$operator" --role=roles/iam.serviceAccountTokenCreator >/dev/null
+  echo "  roles/iam.serviceAccountTokenCreator on $SA_OPS_ACTOR -> the signed-in operator"
+fi
 
 log "Source deploys: Cloud Build runs as the Compute default service account"
 grant_project_role "$(project_number)-compute@developer.gserviceaccount.com" roles/run.builder

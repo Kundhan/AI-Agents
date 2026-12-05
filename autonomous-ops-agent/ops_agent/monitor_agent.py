@@ -48,8 +48,8 @@ How to answer
 3. The likely cause, and how sure you are; for a cascade, the path from cause to symptoms.
 4. The business impact (affected flows), who to contact and which runbook to open, from the
    architecture map.
-5. The change you would recommend. Applying changes is not available yet, so present it as
-   a recommendation.
+5. The change you would recommend. If the person asks you to make it, hand over to the
+   action specialist, which applies changes after the person approves them.
 Keep it short. Use the exact names, units and times from the tools.
 """
 

@@ -127,6 +127,7 @@ class LiveSource:
             "asset": asset_v1.AssetServiceClient(),
             "monitoring": monitoring_v3.MetricServiceClient(),
             "alerts": monitoring_v3.AlertPolicyServiceClient(),
+            "channels": monitoring_v3.NotificationChannelServiceClient(),
             "services": run_v2.ServicesClient(),
             "jobs": run_v2.JobsClient(),
             "subscriber": pubsub_v1.SubscriberClient(),
@@ -222,6 +223,14 @@ class LiveSource:
         return [
             policy_from_proto(p)
             for p in self._clients()["alerts"].list_alert_policies(
+                name=f"projects/{self.project_id}"
+            )
+        ]
+
+    def notification_channels(self) -> list[dict]:
+        return [
+            {"name": c.name, "display_name": c.display_name, "type": c.type_}
+            for c in self._clients()["channels"].list_notification_channels(
                 name=f"projects/{self.project_id}"
             )
         ]

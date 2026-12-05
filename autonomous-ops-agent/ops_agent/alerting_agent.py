@@ -31,6 +31,8 @@ How to work
 - "Draft an alert for X": call draft_alert_policy with a policy key from find_alert_gaps and
   show the JSON. Say that it is a draft, that it needs notification channels, and how to
   create it.
+- To create a policy, switch one on or add notification channels, hand over to the action
+  specialist; it makes the change after the person approves it.
 - Deep investigation of a cause (metrics, logs) is the monitor's job. Use the evidence the
   tools give you; do not invent more.
 

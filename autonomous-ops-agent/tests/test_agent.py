@@ -7,7 +7,7 @@ from ops_agent.monitor_agent import monitor_agent
 def test_coordinator_has_no_tools_and_delegates():
     assert root_agent.tools == []
     assert root_agent.generate_content_config.thinking_config.thinking_budget == 0
-    assert [a.name for a in root_agent.sub_agents] == ["monitor", "alerting"]
+    assert [a.name for a in root_agent.sub_agents] == ["monitor", "alerting", "action"]
     assert app.root_agent is root_agent
 
 

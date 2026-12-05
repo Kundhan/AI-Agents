@@ -11,7 +11,7 @@ from typing import Any
 
 from google.adk.tools import ToolContext
 
-from . import settings
+from . import architecture, settings
 from .alerting import TEMPLATES, draft_policy, find_gaps, policy_problems, templates_for, triage
 from .health import check_project
 from .metrics import SPECS, specs_for
@@ -26,21 +26,37 @@ from .sources import (
 )
 
 SCENARIO_KEY = "ops_scenario"
+SIMULATED_KEY = "simulated_changes"  # actions.OVERLAY_KEY
 MAX_POINTS = 24
 
 
 def _source(tool_context: ToolContext | None) -> TelemetrySource:
     scenario = tool_context.state.get(SCENARIO_KEY) if tool_context is not None else None
-    return get_source(scenario)
+    source = get_source(scenario)
+    overlay = tool_context.state.get(SIMULATED_KEY) if tool_context is not None else None
+    if overlay and source.mode == "local":
+        # Changes the action agent simulated in this conversation.
+        from .actions import SimulatedSource
+
+        return SimulatedSource(source, overlay)
+    return source
 
 
 def _where(source: TelemetrySource) -> dict[str, Any]:
-    if isinstance(source, FixtureSource):
+    if source.mode == "local" and hasattr(source, "scenario"):
         return {
             "data_source": "recorded incident (local mode)",
             "scenario": source.scenario,
             "scenario_description": source.description,
             "hand_written_example": source.synthetic,
+            **(
+                {
+                    "includes_simulated_changes": "settings changed by the action agent in this "
+                    "conversation (simulated; metrics and logs are as recorded)"
+                }
+                if getattr(source, "_overlay", None)
+                else {}
+            ),
         }
     return {"data_source": "live project", "project": settings.project_id()}
 
@@ -221,6 +237,8 @@ def use_recorded_incident(scenario: str, tool_context: ToolContext) -> dict:
     except FixtureError as exc:
         return {"error": str(exc)}
     tool_context.state[SCENARIO_KEY] = scenario
+    # Simulated changes belong to the incident they were made on.
+    tool_context.state[SIMULATED_KEY] = {}
     return {"switched_to": scenario, "description": source.description}
 
 
@@ -243,10 +261,17 @@ def triage_incidents(tool_context: ToolContext) -> dict:
     Returns:
         incidents: per affected resource, its priority and signals (impact, evidence, alerted,
             watching_policies, recommended_policies), most urgent first.
+        cascades: from the team's architecture, incidents grouped along a dependency path:
+            where the group starts, the unhealthy components downstream of it, affected
+            business flows, the owner, escalation contacts and runbooks.
         healthy_resources: resources with nothing to report.
     """
     source = _source(tool_context)
-    return {**_where(source), **triage(source, check_project(source))}
+    arch, arch_problems = architecture.for_source(source)
+    result = {**_where(source), **triage(source, check_project(source), arch)}
+    if arch_problems:
+        result["architecture_problems"] = arch_problems
+    return result
 
 
 def list_alert_policies(tool_context: ToolContext) -> dict:
@@ -303,7 +328,9 @@ def draft_alert_policy(resource: str, policy: str, tool_context: ToolContext) ->
     return {
         **_where(source),
         "created": False,
-        "policy": draft_policy(template, found, settings.project_id()),
+        "policy": draft_policy(
+            template, found, settings.project_id(), architecture.for_source(source)[0]
+        ),
         "to_create": (
             "Add notification channels, save the JSON to a file and run: gcloud monitoring "
             f"policies create --policy-from-file=FILE --project={settings.project_id()}"
@@ -311,10 +338,66 @@ def draft_alert_policy(resource: str, policy: str, tool_context: ToolContext) ->
     }
 
 
+def get_architecture(tool_context: ToolContext, resource: str = "") -> dict:
+    """The team's architecture map. For one resource: its owner, escalation contacts (in
+    order), runbooks, what it affects and what affects it (each link declared by the team or
+    detected from the inventory) and the business flows it is part of. Without a resource: a
+    summary of every component and flow, plus anything stale or missing in the map.
+
+    Args:
+        resource: exact resource name, or empty for the whole map.
+    """
+    source = _source(tool_context)
+    arch, problems = architecture.for_source(source)
+    if arch is None:
+        return {"error": "No usable architecture file.", "problems": problems}
+    if resource:
+        if find_resource(source, resource) is None:
+            return _unknown(source, resource)
+        return {"architecture_file": arch.path, **architecture.describe(arch, resource)}
+    return {
+        "architecture_file": arch.path,
+        "components": [
+            {
+                "name": c.name,
+                "owner": c.owner,
+                "user_facing": c.user_facing,
+                "affects": [link.target for link in arch.affects(c.name)],
+            }
+            for c in arch.components.values()
+        ],
+        "flows": arch.flows,
+        "teams": sorted(arch.teams),
+        "problems": problems,
+    }
+
+
+def get_blast_radius(resource: str, tool_context: ToolContext) -> dict:
+    """What a failure of one resource can affect, following the team's architecture map:
+    every component downstream of it (nearest first), the business flows involved and the
+    teams to inform. Use it for "what breaks if X goes down?"
+
+    Args:
+        resource: exact resource name, as returned by list_project_resources.
+    """
+    source = _source(tool_context)
+    arch, problems = architecture.for_source(source)
+    if arch is None:
+        return {"error": "No usable architecture file.", "problems": problems}
+    if find_resource(source, resource) is None:
+        return _unknown(source, resource)
+    return {**_where(source), **architecture.blast_radius(arch, resource)}
+
+
+ARCHITECTURE_TOOLS = [get_architecture, get_blast_radius]
+
+MONITOR_TOOLS = [*MONITOR_TOOLS, *ARCHITECTURE_TOOLS]
+
 ALERTING_TOOLS = [
     triage_incidents,
     list_alert_policies,
     find_alert_gaps,
     draft_alert_policy,
     list_project_resources,
+    *ARCHITECTURE_TOOLS,
 ]

@@ -13,7 +13,7 @@
     {"type": "pubsub_topic", "name": "orders", "region": "global", "config": {}},
     {"type": "pubsub_topic", "name": "orders-dead-letter", "region": "global", "config": {}},
     {"type": "pubsub_subscription", "name": "orders-push", "region": "global",
-     "config": {"topic": "orders", "ack_deadline_seconds": 10, "delivery": "push",
+     "config": {"topic": "orders", "ack_deadline_seconds": 10, "delivery": "push", "push_endpoint_host": "demo-api-4f7kq2xz3a-uc.a.run.app",
                 "dead_letter_topic": "orders-dead-letter", "max_delivery_attempts": 5}},
     {"type": "pubsub_subscription", "name": "orders-dead-letter-sub", "region": "global",
      "config": {"topic": "orders-dead-letter", "ack_deadline_seconds": 10, "delivery": "pull"}}
@@ -72,6 +72,14 @@
      "fields": {"event": "job_summary", "records_processed": 100, "execution": "demo-job-h3k9w", "task_index": 0, "attempt": 0}},
     {"timestamp": "2026-11-29T10:50:02Z", "severity": "INFO", "resource": "demo-api", "log_name": "run.googleapis.com/stdout",
      "message": "order processed", "fields": {"order_id": "ord-1764413402-07", "amount": 52.0, "delivery_attempt": 1}}
+  ],
+  "notification_channels": [
+    {"name": "projects/gcp-operations-agent/notificationChannels/4402917865503112081",
+     "display_name": "Orders on-call pager (example)", "type": "pagerduty"},
+    {"name": "projects/gcp-operations-agent/notificationChannels/7719264380115527342",
+     "display_name": "Data on-call pager (example)", "type": "pagerduty"},
+    {"name": "projects/gcp-operations-agent/notificationChannels/1150873394672218865",
+     "display_name": "Platform team email (example)", "type": "email"}
   ],
   "alert_policies": [
     {"name": "projects/gcp-operations-agent/alertPolicies/14237782710553014785",

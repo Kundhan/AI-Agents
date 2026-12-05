@@ -1,0 +1,60 @@
+# The demo project's architecture, as the team describes it. The ops agents use it to tell a
+# cause from its knock-on effects, to say what a failure affects, and to name who to contact
+# and which runbook to open. Format: ops_agent/architecture.py.
+#
+# Contacts below are examples (this repository is public). Put real contacts and internal
+# runbook links in architecture.local.yaml, which git ignores and the agents use instead.
+
+teams:
+  orders-team:
+    escalation:
+      - {name: Orders on-call (example), contact: "pagerduty:orders-primary"}
+      - {name: Orders secondary on-call (example), contact: "pagerduty:orders-secondary"}
+      - {name: Orders engineering lead (example), contact: "email:orders-lead@example.com"}
+  data-team:
+    escalation:
+      - {name: Data on-call (example), contact: "pagerduty:data-primary"}
+      - {name: Data engineering lead (example), contact: "email:data-lead@example.com"}
+  platform-team:
+    escalation:
+      - {name: Platform on-call (example), contact: "slack:#platform-oncall"}
+
+components:
+  demo-api:
+    description: Order API on Cloud Run; receives orders pushed from Pub/Sub
+    owner: orders-team
+    user_facing: true
+    runbooks:
+      - title: "demo-api: 5xx errors, restarts and 429s"
+        url: https://github.com/Kundhan/AI-Agents/blob/main/autonomous-ops-agent/docs/runbooks/demo-api.md
+  orders-push:
+    description: Push subscription that delivers each order to demo-api
+    owner: orders-team
+    delivers_to: demo-api
+    dead_letter: orders-dead-letter
+    runbooks:
+      - title: "Orders pipeline: backlog, push errors and dead letters"
+        url: https://github.com/Kundhan/AI-Agents/blob/main/autonomous-ops-agent/docs/runbooks/orders-pipeline.md
+  orders-dead-letter-sub:
+    description: Holds orders that failed every delivery attempt, for inspection and replay
+    owner: orders-team
+    runbooks:
+      - title: "Orders pipeline: inspect and replay dead letters"
+        url: https://github.com/Kundhan/AI-Agents/blob/main/autonomous-ops-agent/docs/runbooks/orders-pipeline.md#dead-letters
+  demo-job:
+    description: Batch job that processes the day's records every half hour
+    owner: data-team
+    runbooks:
+      - title: "demo-job: failed runs, timeouts and zero-record runs"
+        url: https://github.com/Kundhan/AI-Agents/blob/main/autonomous-ops-agent/docs/runbooks/demo-job.md
+  load-gen:
+    description: Sends demo traffic to demo-api from inside the project; not production
+    owner: platform-team
+
+flows:
+  - name: order intake
+    path: [orders, orders-push, demo-api]
+    impact: customers' orders are not recorded
+  - name: daily records processing
+    path: [demo-job]
+    impact: reports built from the day's records are empty or late

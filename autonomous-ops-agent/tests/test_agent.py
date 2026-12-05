@@ -7,7 +7,7 @@ from ops_agent.monitor_agent import monitor_agent
 def test_coordinator_has_no_tools_and_delegates():
     assert root_agent.tools == []
     assert root_agent.generate_content_config.thinking_config.thinking_budget == 0
-    assert [a.name for a in root_agent.sub_agents] == ["monitor", "alerting"]
+    assert [a.name for a in root_agent.sub_agents] == ["monitor", "alerting", "action"]
     assert app.root_agent is root_agent
 
 
@@ -21,6 +21,8 @@ def test_monitor_tools_are_read_only():
         "read_logs",
         "list_recorded_incidents",
         "use_recorded_incident",
+        "get_architecture",
+        "get_blast_radius",
     }
 
 
@@ -32,6 +34,8 @@ def test_alerting_tools_are_read_only():
         "find_alert_gaps",
         "draft_alert_policy",
         "list_project_resources",
+        "get_architecture",
+        "get_blast_radius",
     }
 
 

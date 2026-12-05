@@ -17,6 +17,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from .architecture import Architecture, cascades
 from .live import resource_filter
 from .metrics import MONITORED_RESOURCE
 from .sources import AlertPolicy, Resource, TelemetrySource
@@ -367,7 +368,9 @@ def _priority(status: str, signal: str) -> int:
     return 2 if signal in URGENT else 3
 
 
-def triage(source: TelemetrySource, health: dict) -> dict[str, object]:
+def triage(
+    source: TelemetrySource, health: dict, arch: Architecture | None = None
+) -> dict[str, object]:
     """Ranks the resources health.check_project flagged: P1 (users failing or data being lost
     now) to P3 (a risk to watch), and says whether an existing alert covered each signal."""
     policies = source.alert_policies()
@@ -409,7 +412,7 @@ def triage(source: TelemetrySource, health: dict) -> dict[str, object]:
             }
         )
     incidents.sort(key=lambda i: (i["priority"], i["resource"]))
-    return {
+    out = {
         "priorities": {
             "P1": "users are failing or data is being lost now",
             "P2": "something is broken but not yet hurting users, or a silent data risk",
@@ -418,18 +421,70 @@ def triage(source: TelemetrySource, health: dict) -> dict[str, object]:
         "incidents": incidents,
         "healthy_resources": [h["name"] for h in health["resources"] if h["status"] == "ok"],
     }
+    if arch is not None:
+        out["cascades"] = group_incidents(arch, incidents)
+    return out
+
+
+def group_incidents(arch: Architecture, incidents: list[dict]) -> list[dict]:
+    """Incidents grouped by the architecture: each group starts at the most upstream unhealthy
+    component, with who to contact and which runbook to open for it."""
+    by_name = {i["resource"]: i for i in incidents}
+    groups = []
+    for g in cascades(arch, [i["resource"] for i in incidents]):
+        members = [g["starts_at"], *g["downstream_unhealthy"]]
+        escalation, from_where = arch.escalation_for(g["starts_at"])
+        start = arch.components.get(g["starts_at"])
+        groups.append(
+            {
+                "starts_at": g["starts_at"],
+                "downstream_unhealthy": g["downstream_unhealthy"],
+                "paths": g["paths"],
+                "priority": min(by_name[m]["priority"] for m in members),
+                "anyone_alerted": any(by_name[m]["anyone_alerted"] for m in members),
+                "affected_flows": arch.flows_through(set(members)),
+                "owner": start.owner if start else "",
+                "escalation": escalation,
+                "escalation_from": from_where,
+                "runbooks": [
+                    rb
+                    for m in members
+                    if m in arch.components
+                    for rb in arch.components[m].runbooks
+                ],
+            }
+        )
+    groups.sort(key=lambda g: (g["priority"], g["starts_at"]))
+    return groups
 
 
 def _seconds(n: int) -> str:
     return f"{int(n)}s"
 
 
-def draft_policy(template: PolicyTemplate, resource: Resource, project_id: str) -> dict:
-    """The recommended policy as Cloud Monitoring AlertPolicy JSON (REST v3 field names)."""
+def _documentation(template: PolicyTemplate, resource: Resource, arch) -> str:
+    lines = [f"**{template.summary}** on `{resource.name}`.", "", template.runbook]
+    if arch is not None and resource.name in arch.components:
+        runbooks = arch.components[resource.name].runbooks
+        escalation, _ = arch.escalation_for(resource.name)
+        if runbooks:
+            lines += ["", "**Runbooks**"] + [f"- [{r['title']}]({r['url']})" for r in runbooks]
+        if escalation:
+            lines += ["", "**Escalation**"] + [
+                f"{n}. {e['name']}: {e['contact']}" for n, e in enumerate(escalation, 1)
+            ]
+    return "\n".join(lines)
+
+
+def draft_policy(
+    template: PolicyTemplate, resource: Resource, project_id: str, arch: Architecture | None = None
+) -> dict:
+    """The recommended policy as Cloud Monitoring AlertPolicy JSON (REST v3 field names).
+    With the architecture, its documentation carries the runbook links and escalation."""
     base_filter = resource_filter(template.resource_type, resource.name)
     title = f"{resource.name}: {template.summary[0].lower()}{template.summary[1:]}"
     documentation = {
-        "content": f"**{template.summary}** on `{resource.name}`.\n\n{template.runbook}",
+        "content": _documentation(template, resource, arch),
         "mimeType": "text/markdown",
     }
     labels = {"created_by": "ops-agent", "signal": template.key}

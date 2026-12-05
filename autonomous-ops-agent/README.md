@@ -6,11 +6,12 @@ proposes the fix as a draft pull request that a person approves.
 
 Built with the Agent Development Kit (ADK) and Gemini on Google Cloud's Agent Platform.
 
-> **Status: phase 1 in progress.** The coordinator and two read-only subagents work, on
-> recorded incidents or the live project. *Monitor* runs project-wide health checks and
-> investigates incidents. *Alerting* ranks incidents, says whether anyone would have been
-> paged, finds missing alerts and drafts alert policies. Approved changes and the rest
-> follow (see the [roadmap](#roadmap)).
+> **Status: phase 1 in progress.** The coordinator and three subagents work, on recorded
+> incidents or the live project. *Monitor* runs project-wide health checks and investigates
+> incidents. *Alerting* ranks incidents, says whether anyone would have been paged, finds
+> missing alerts and drafts alert policies. *Action* makes fixes (Cloud Run settings, alert
+> policies) one at a time, each only after a person approves it in the web UI. The
+> knowledge base, the GitHub reviewer and the rest follow (see the [roadmap](#roadmap)).
 
 ## Architecture
 
@@ -57,6 +58,64 @@ Each one can be switched on in the demo environment with `./scripts/break.sh <sc
 | `push-errors` | A Pub/Sub backlog grows slowly | The push endpoint rejects deliveries, so messages are redelivered again and again |
 | `poison` | No alerts, but some orders never arrive | Malformed messages are rejected and pile up in the dead-letter topic |
 
+## Approved changes
+
+The action agent fixes what the others find, one change at a time:
+
+| It can change | For |
+| --- | --- |
+| Cloud Run service: memory, CPU, min/max instances, concurrency, request timeout | `oom`, `capacity` |
+| Cloud Run job: memory, task timeout, retries | `timeout` |
+| Alert policies: create a recommended one, switch one on or off, add notification channels | missing, disabled or silent alerts |
+
+Each change is a dry run first: the web UI shows the current and proposed values and waits
+for **Approve** or **Reject**. On approval the plan is computed again and applied only if
+nothing changed in between. Limits (memory up to 2 GiB, at most 10 instances, capped
+timeouts) are enforced in code, so a request outside them is refused before anyone is asked.
+
+- **Local mode simulates** the change: nothing in Google Cloud changes, but for the rest of
+  the conversation every agent sees the new settings.
+- **Live mode is off by default.** With `OPS_ALLOW_CHANGES=true`, approved changes are made as
+  the `ops-actor` service account through short-lived impersonation, after Cloud Run
+  validates them (`validate_only`).
+- Every proposal, approval, rejection and change is in the change history ("what did we
+  change?"). Rollbacks, deletions and dead-letter replays stay manual.
+
+## Architecture map: dependencies, owners, runbooks, escalation
+
+One failure often sets off alarms elsewhere. In `push-errors`, demo-api fails, so `orders-push`
+cannot deliver and orders pile up in the dead-letter subscription: three alarms, one cause.
+The team describes its system in [architecture.yaml](architecture.yaml), and the agents use it
+to report a cascade as **one incident**, starting at its most upstream component, with the
+business flow affected, **who to contact first** and **which runbook to open**.
+
+```yaml
+teams:
+  orders-team:
+    escalation:                       # contact in this order
+      - {name: Orders on-call, contact: "pagerduty:orders-primary"}
+components:
+  demo-api:
+    owner: orders-team
+    user_facing: true
+    runbooks: [{title: "demo-api: 5xx errors, restarts and 429s", url: "..."}]
+  orders-push:
+    delivers_to: demo-api             # demo-api failing affects orders-push
+    dead_letter: orders-dead-letter
+flows:
+  - {name: order intake, path: [orders, orders-push, demo-api], impact: "customers' orders are not recorded"}
+```
+
+- Links that follow from the project's own settings (a subscription's topic, its dead-letter
+  topic, the Cloud Run service behind a push endpoint) are detected; each link says whether
+  the team declared it or it was detected.
+- The map is checked against the real inventory: unknown names, undescribed resources,
+  owners without a team, and user-facing components without contacts or a runbook are
+  reported by the agents and fail the tests.
+- Alert drafts carry the component's runbook links and escalation contacts.
+- The committed file uses example contacts; real ones go in `architecture.local.yaml`, which
+  git ignores and the agents use instead. Runbooks: [docs/runbooks/](docs/runbooks/).
+
 ## Repository layout
 
 ```
@@ -68,16 +127,21 @@ autonomous-ops-agent/
 │   ├── tools.py        the subagents' tools
 │   ├── health.py       health signals and thresholds
 │   ├── alerting.py     incident triage, recommended alert policies, gaps and drafts
+│   ├── architecture.py the team's architecture map: links, cascades, blast radius
+│   ├── action_agent.py approved changes, one at a time
+│   ├── action_tools.py the change tools and the approval flow
+│   ├── actions.py      plans, limits, simulation and the live executor
 │   ├── sources.py      recorded incidents (local mode)
 │   └── live.py         Asset Inventory, Monitoring, Logging, Cloud Run, Pub/Sub (live mode)
 ├── demo_estate/
 │   ├── api/            demo-api: Cloud Run service with fault switches
 │   ├── job/            demo-job: Cloud Run job with fault switches
 │   └── loadgen/        load-gen: Cloud Run job that sends traffic from inside the project
+├── architecture.yaml   dependencies, flows, owners, runbooks and escalation (example contacts)
 ├── fixtures/           recorded incidents for local mode
 ├── scripts/            bootstrap, deploy, break, fix, load and teardown (gcloud only)
 ├── tests/
-└── docs/
+└── docs/               setup guides; runbooks/ holds the runbooks the map links to
 ```
 
 ## Talk to the agent
@@ -101,6 +165,10 @@ Things to ask:
 - "Why is the orders backlog growing?"
 - "What should I deal with first? Would anyone have been paged?"
 - "What alerts are we missing?" then "Draft the dead-letter alert for orders-push."
+- In `push-errors`: "Alarms everywhere around orders. What's going on, and who do I call?"
+- "If demo-api went down, what else would break?"
+- In `oom`: "Raise demo-api's memory to 512Mi." (approve it in the UI), then "What did we change?"
+- In `poison`: "Create the dead-letter alert for orders-push and send it to the orders on-call pager."
 
 Tests run without any cloud access: `.venv/Scripts/python -m pytest -q`
 
@@ -165,7 +233,9 @@ Designed to stay under **$50 a month**, with a budget alert at that amount.
 | 0 | Demo environment, fault switches, local mode, CI, security baseline | Done |
 | 1a | Coordinator and monitor subagent; project-wide health check; all six incidents recorded for local mode | Done |
 | 1b | Alerting subagent: incident triage, review of existing alert policies, missing alerts, draft policies | Done |
-| 1c–1d | Action subagent with approvals in the ADK web UI; Firestore knowledge base over MCP; guardrails and observability | Next |
+| 1b+ | Architecture map: cascades as one incident, blast radius, owners, runbooks and escalation | Done |
+| 1c | Action subagent: approved changes to Cloud Run settings and alert policies, simulated locally, guarded live | Done |
+| 1d | Firestore knowledge base over MCP; observability | Next |
 | 2 | Alert-to-agent incident flow; GitHub reviewer over A2A; draft PRs for fixes and tuning; Agent Registry | Planned |
 | 3 | Agent Gateway, Model Armor and Principal Access Boundary | Planned |
 | 4 | Demo walkthrough and recorded runs | Planned |

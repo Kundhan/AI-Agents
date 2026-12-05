@@ -72,5 +72,19 @@
      "fields": {"event": "job_summary", "records_processed": 100, "execution": "demo-job-h3k9w", "task_index": 0, "attempt": 0}},
     {"timestamp": "2026-11-29T10:50:02Z", "severity": "INFO", "resource": "demo-api", "log_name": "run.googleapis.com/stdout",
      "message": "order processed", "fields": {"order_id": "ord-1764413402-07", "amount": 52.0, "delivery_attempt": 1}}
+  ],
+  "alert_policies": [
+    {"name": "projects/gcp-operations-agent/alertPolicies/14237782710553014785",
+     "display_name": "demo-api 5xx error rate", "enabled": true, "severity": "CRITICAL", "notification_channels": 1,
+     "conditions": [{"display_name": "5xx share above 10% for 5 min", "kind": "threshold",
+                     "filter": "metric.type=\"run.googleapis.com/request_count\" AND resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"demo-api\" AND metric.labels.response_code_class=\"5xx\""}]},
+    {"name": "projects/gcp-operations-agent/alertPolicies/6170954412839922170",
+     "display_name": "Cloud Run job failures", "enabled": true, "severity": "ERROR", "notification_channels": 0,
+     "conditions": [{"display_name": "Any failed execution", "kind": "threshold",
+                     "filter": "metric.type=\"run.googleapis.com/job/completed_execution_count\" AND resource.type=\"cloud_run_job\" AND metric.labels.result=\"failed\""}]},
+    {"name": "projects/gcp-operations-agent/alertPolicies/9325517308264181467",
+     "display_name": "orders backlog age", "enabled": false, "severity": "WARNING", "notification_channels": 1,
+     "conditions": [{"display_name": "Oldest unacked message over 30 min", "kind": "threshold",
+                     "filter": "metric.type=\"pubsub.googleapis.com/subscription/oldest_unacked_message_age\" AND resource.type=\"pubsub_subscription\" AND resource.labels.subscription_id=\"orders-push\""}]}
   ]
 }

@@ -12,6 +12,7 @@ from google.adk.agents.context_cache_config import ContextCacheConfig
 from google.adk.apps.app import App
 from google.genai import types
 
+from .alerting_agent import alerting_agent
 from .model import gemini
 from .monitor_agent import monitor_agent
 
@@ -22,10 +23,14 @@ change anything yourself: you hand each request to the right specialist.
 - monitor: health of the project and anything about Cloud Run services, Cloud Run jobs or
   Pub/Sub: errors, slowness, backlogs, failed or suspicious job runs, logs and metrics. Also
   recorded incidents in local mode.
+- alerting: what to deal with first (incident priority), whether anyone was or would be
+  alerted, the project's existing alert policies, missing alerts, and drafting new alert
+  policies.
 
 When someone greets you or asks what you can do, say in two or three sentences that you can
-check the health of everything running in the project and investigate incidents on Cloud Run
-and Pub/Sub, explaining the cause with evidence. Changes and alert design are coming later.
+check the health of everything running in the project, investigate incidents on Cloud Run
+and Pub/Sub with evidence, rank incidents, and review and draft alert policies. Making
+changes is coming later.
 
 Politely decline requests that are not about operating this Google Cloud project.
 """
@@ -39,7 +44,7 @@ root_agent = Agent(
     generate_content_config=types.GenerateContentConfig(
         thinking_config=types.ThinkingConfig(thinking_budget=0)
     ),
-    sub_agents=[monitor_agent],
+    sub_agents=[monitor_agent, alerting_agent],
 )
 
 app = App(

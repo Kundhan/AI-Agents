@@ -14,7 +14,7 @@ import urllib.parse
 from functools import cache
 
 from .metrics import MONITORED_RESOURCE, SPECS
-from .sources import LogEntry, Point, Resource, TimeSeries, severity_at_least
+from .sources import AlertPolicy, LogEntry, Point, Resource, TimeSeries, severity_at_least
 
 ASSET_TYPES = {
     "run.googleapis.com/Service": "cloud_run_service",
@@ -55,6 +55,40 @@ def _seconds(duration) -> str:
     return str(duration) if duration else ""
 
 
+# How each kind of alert condition is stored, and the field that holds its filter or query.
+CONDITION_KINDS = {
+    "condition_threshold": ("threshold", "filter"),
+    "condition_absent": ("absent", "filter"),
+    "condition_matched_log": ("log_match", "filter"),
+    "condition_prometheus_query_language": ("promql", "query"),
+}
+
+
+def policy_from_proto(policy) -> AlertPolicy:
+    """A monitoring_v3.AlertPolicy as our AlertPolicy."""
+    conditions = []
+    for c in policy.conditions:
+        which = type(c).pb(c).WhichOneof("condition")
+        kind, attr = CONDITION_KINDS.get(which, (which or "unknown", ""))
+        body = getattr(c, which) if which else None
+        conditions.append(
+            {
+                "display_name": c.display_name,
+                "kind": kind,
+                "filter": str(getattr(body, attr, "")) if attr else "",
+            }
+        )
+    return AlertPolicy(
+        display_name=policy.display_name,
+        # An unset enabled field means enabled.
+        enabled=policy.enabled if "enabled" in policy else True,
+        severity=policy.severity.name,
+        notification_channels=len(policy.notification_channels),
+        conditions=conditions,
+        name=policy.name,
+    )
+
+
 def _split_payload(payload) -> tuple[str, dict]:
     if isinstance(payload, dict):
         fields = dict(payload)
@@ -92,6 +126,7 @@ class LiveSource:
         return {
             "asset": asset_v1.AssetServiceClient(),
             "monitoring": monitoring_v3.MetricServiceClient(),
+            "alerts": monitoring_v3.AlertPolicyServiceClient(),
             "services": run_v2.ServicesClient(),
             "jobs": run_v2.JobsClient(),
             "subscriber": pubsub_v1.SubscriberClient(),
@@ -178,6 +213,14 @@ class LiveSource:
         if self._inventory is None:
             self._inventory = self._load_inventory()
         return dict(self._inventory[1])
+
+    def alert_policies(self) -> list[AlertPolicy]:
+        return [
+            policy_from_proto(p)
+            for p in self._clients()["alerts"].list_alert_policies(
+                name=f"projects/{self.project_id}"
+            )
+        ]
 
     def refresh(self) -> None:
         self._inventory = None

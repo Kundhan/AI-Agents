@@ -6,9 +6,11 @@ proposes the fix as a draft pull request that a person approves.
 
 Built with the Agent Development Kit (ADK) and Gemini on Google Cloud's Agent Platform.
 
-> **Status: phase 1 in progress.** The coordinator and the read-only monitor subagent work:
-> project-wide health checks and incident investigation, on recorded incidents or the live
-> project. Alerting, approved changes and the rest follow (see the [roadmap](#roadmap)).
+> **Status: phase 1 in progress.** The coordinator and two read-only subagents work, on
+> recorded incidents or the live project. *Monitor* runs project-wide health checks and
+> investigates incidents. *Alerting* ranks incidents, says whether anyone would have been
+> paged, finds missing alerts and drafts alert policies. Approved changes and the rest
+> follow (see the [roadmap](#roadmap)).
 
 ## Architecture
 
@@ -62,8 +64,10 @@ autonomous-ops-agent/
 ├── ops_agent/
 │   ├── agent.py        coordinator and ADK app
 │   ├── monitor_agent.py  read-only monitor subagent
-│   ├── tools.py        the monitor's tools
+│   ├── alerting_agent.py read-only alerting subagent
+│   ├── tools.py        the subagents' tools
 │   ├── health.py       health signals and thresholds
+│   ├── alerting.py     incident triage, recommended alert policies, gaps and drafts
 │   ├── sources.py      recorded incidents (local mode)
 │   └── live.py         Asset Inventory, Monitoring, Logging, Cloud Run, Pub/Sub (live mode)
 ├── demo_estate/
@@ -95,6 +99,8 @@ Things to ask:
 - "Which recorded incidents can I look at?" then "Switch to the timeout incident."
 - "demo-job says it succeeded. Anything I should worry about?"
 - "Why is the orders backlog growing?"
+- "What should I deal with first? Would anyone have been paged?"
+- "What alerts are we missing?" then "Draft the dead-letter alert for orders-push."
 
 Tests run without any cloud access: `.venv/Scripts/python -m pytest -q`
 
@@ -158,7 +164,8 @@ Designed to stay under **$50 a month**, with a budget alert at that amount.
 | --- | --- | --- |
 | 0 | Demo environment, fault switches, local mode, CI, security baseline | Done |
 | 1a | Coordinator and monitor subagent; project-wide health check; all six incidents recorded for local mode | Done |
-| 1b–1d | Alerting and action subagents with approvals in the ADK web UI; Firestore knowledge base over MCP; guardrails and observability | Next |
+| 1b | Alerting subagent: incident triage, review of existing alert policies, missing alerts, draft policies | Done |
+| 1c–1d | Action subagent with approvals in the ADK web UI; Firestore knowledge base over MCP; guardrails and observability | Next |
 | 2 | Alert-to-agent incident flow; GitHub reviewer over A2A; draft PRs for fixes and tuning; Agent Registry | Planned |
 | 3 | Agent Gateway, Model Armor and Principal Access Boundary | Planned |
 | 4 | Demo walkthrough and recorded runs | Planned |

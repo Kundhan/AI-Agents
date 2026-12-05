@@ -1,4 +1,4 @@
-"""Read-only tools for the monitor subagent.
+"""Read-only tools for the monitor and alerting subagents.
 
 Every tool says where its data came from (local recording or the live project) and only
 accepts resource names that exist in the inventory, so the agent cannot ask about, or
@@ -12,6 +12,7 @@ from typing import Any
 from google.adk.tools import ToolContext
 
 from . import settings
+from .alerting import TEMPLATES, draft_policy, find_gaps, policy_problems, templates_for, triage
 from .health import check_project
 from .metrics import SPECS, specs_for
 from .sources import (
@@ -231,4 +232,89 @@ MONITOR_TOOLS = [
     read_logs,
     list_recorded_incidents,
     use_recorded_incident,
+]
+
+
+def triage_incidents(tool_context: ToolContext) -> dict:
+    """Ranks everything the health check flags, from P1 (users failing or data being lost now)
+    to P3 (a risk to watch), and says for each signal whether an existing alert policy would
+    have notified someone.
+
+    Returns:
+        incidents: per affected resource, its priority and signals (impact, evidence, alerted,
+            watching_policies, recommended_policies), most urgent first.
+        healthy_resources: resources with nothing to report.
+    """
+    source = _source(tool_context)
+    return {**_where(source), **triage(source, check_project(source))}
+
+
+def list_alert_policies(tool_context: ToolContext) -> dict:
+    """Lists the project's Cloud Monitoring alert policies with their conditions, and flags
+    problems: policies that are disabled or have no notification channels (nobody is told)."""
+    source = _source(tool_context)
+    return {
+        **_where(source),
+        "policies": [
+            {
+                "display_name": p.display_name,
+                "enabled": p.enabled,
+                "severity": p.severity,
+                "notification_channels": p.notification_channels,
+                "conditions": p.conditions,
+                "problems": policy_problems(p),
+            }
+            for p in source.alert_policies()
+        ],
+    }
+
+
+def find_alert_gaps(tool_context: ToolContext) -> dict:
+    """Compares the alert policies each resource should have with the ones that exist.
+
+    Returns:
+        summary: how many recommended policies are covered, weak or missing.
+        resources: per resource, each recommended policy (its key for draft_alert_policy), its
+            state and the existing policies that watch for it.
+    """
+    source = _source(tool_context)
+    return {**_where(source), **find_gaps(source)}
+
+
+def draft_alert_policy(resource: str, policy: str, tool_context: ToolContext) -> dict:
+    """Drafts one recommended alert policy for one resource, as Cloud Monitoring AlertPolicy
+    JSON. Nothing is created: the draft is for a person to review.
+
+    Args:
+        resource: exact resource name, as returned by list_project_resources.
+        policy: a recommended policy key from find_alert_gaps, e.g. 5xx-rate or dead-lettered.
+    """
+    source = _source(tool_context)
+    found = find_resource(source, resource)
+    if found is None:
+        return _unknown(source, resource)
+    available = [t.key for t in templates_for(found, source)]
+    template = TEMPLATES.get(policy)
+    if template is None or policy not in available:
+        return {
+            "error": f"No recommended policy '{policy}' for {found.type} '{resource}'.",
+            "available_policies": available,
+        }
+    return {
+        **_where(source),
+        "created": False,
+        "policy": draft_policy(template, found, settings.project_id()),
+        "to_create": (
+            "Add notification channels, save the JSON to a file and run: gcloud monitoring "
+            f"policies create --policy-from-file=FILE --project={settings.project_id()}"
+        ),
+    }
+
+
+ALERTING_TOOLS = [
+    triage_incidents,
+    list_alert_policies,
+    find_alert_gaps,
+    draft_alert_policy,
+    list_project_resources,
 ]

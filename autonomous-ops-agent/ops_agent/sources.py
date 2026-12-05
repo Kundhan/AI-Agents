@@ -18,11 +18,16 @@ each incident only lists what differs from the healthy project:
     "metrics":   [{"metric": "...", "resource": "demo-api", "labels": {...},
                    "points": [{"t": "2026-11-29T10:00:00Z", "v": 0}, ...]}],
     "logs":      [{"timestamp": "...", "severity": "ERROR", "resource": "demo-api",
-                   "log_name": "...", "message": "...", "fields": {...}}]
+                   "log_name": "...", "message": "...", "fields": {...}}],
+    "alert_policies": [{"display_name": "...", "enabled": true, "severity": "CRITICAL",
+                        "notification_channels": 1,
+                        "conditions": [{"display_name": "...", "kind": "threshold",
+                                        "filter": "metric.type=..."}]}]   # optional
   }
 
-When extending, a resource or a metric series (same metric, resource and labels) in the
-incident replaces the one in the base; logs are added to the base's logs.
+When extending, a resource, a metric series (same metric, resource and labels) or an alert
+policy (same display name) in the incident replaces the one in the base; logs are added to
+the base's logs.
 """
 
 from __future__ import annotations
@@ -71,12 +76,27 @@ class LogEntry:
     fields: dict = field(default_factory=dict)
 
 
+@dataclass(frozen=True)
+class AlertPolicy:
+    """A Cloud Monitoring alert policy. Each condition is {display_name, kind, filter}, where
+    kind is threshold, absent, log_match or promql, and filter is its filter or query."""
+
+    display_name: str
+    enabled: bool
+    severity: str
+    notification_channels: int
+    conditions: list[dict] = field(default_factory=list)
+    name: str = ""
+
+
 class TelemetrySource(Protocol):
     mode: str
 
     def list_resources(self) -> list[Resource]: ...
 
     def other_assets(self) -> dict[str, int]: ...
+
+    def alert_policies(self) -> list[AlertPolicy]: ...
 
     def time_series(
         self, metric: str, resource: str, window_minutes: int = 60
@@ -134,6 +154,8 @@ def _load_raw(scenario: str, fixtures_dir: Path, seen: tuple[str, ...] = ()) -> 
     resources.update({r.get("name"): r for r in data.get("resources", [])})
     metrics = {series_key(s): s for s in base.get("metrics", [])}
     metrics.update({series_key(s): s for s in data.get("metrics", [])})
+    policies = {p.get("display_name"): p for p in base.get("alert_policies", [])}
+    policies.update({p.get("display_name"): p for p in data.get("alert_policies", [])})
     logs = sorted(
         [*base.get("logs", []), *data.get("logs", [])], key=lambda e: e.get("timestamp", "")
     )
@@ -142,6 +164,7 @@ def _load_raw(scenario: str, fixtures_dir: Path, seen: tuple[str, ...] = ()) -> 
         "resources": list(resources.values()),
         "metrics": list(metrics.values()),
         "logs": logs,
+        "alert_policies": list(policies.values()),
         "other_assets": {**base.get("other_assets", {}), **data.get("other_assets", {})},
     }
 
@@ -207,8 +230,23 @@ class FixtureSource:
                 )
             )
 
+        self._policies = [
+            AlertPolicy(
+                display_name=_require(p, "display_name", where),
+                enabled=bool(p.get("enabled", True)),
+                severity=p.get("severity", "SEVERITY_UNSPECIFIED"),
+                notification_channels=int(p.get("notification_channels", 0)),
+                conditions=[dict(c) for c in _require(p, "conditions", where)],
+                name=p.get("name", ""),
+            )
+            for p in data.get("alert_policies", [])
+        ]
+
     def list_resources(self) -> list[Resource]:
         return list(self._resources)
+
+    def alert_policies(self) -> list[AlertPolicy]:
+        return list(self._policies)
 
     def other_assets(self) -> dict[str, int]:
         return dict(self._other_assets)

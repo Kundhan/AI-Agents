@@ -396,6 +396,297 @@
       ]
     },
     {
+      "eval_id": "triage-nobody-paged",
+      "session_input": {
+        "app_name": "ops_agent",
+        "user_id": "eval",
+        "state": {
+          "ops_scenario": "poison",
+          "eval_title": "Triage: orders go missing and nobody is paged"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "triage-nobody-paged-t1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Some orders never seem to arrive. What should I deal with first, and would anyone have been paged?"
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "triage-nobody-paged-t1-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Names orders-push as the most urgent problem (priority P1)."
+              }
+            },
+            {
+              "rubric_id": "triage-nobody-paged-t1-2",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Says that nobody was or would have been alerted about it."
+              }
+            },
+            {
+              "rubric_id": "triage-nobody-paged-t1-3",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Mentions that messages are being moved to the dead-letter topic or are waiting in orders-dead-letter-sub."
+              }
+            },
+            {
+              "rubric_id": "triage-nobody-paged-t1-4",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Recommends adding alert policies for the problem, such as push-errors or dead-lettered."
+              }
+            },
+            {
+              "rubric_id": "triage-nobody-paged-t1-5",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Calls triage_incidents."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "paged-for-symptom-not-cause",
+      "session_input": {
+        "app_name": "ops_agent",
+        "user_id": "eval",
+        "state": {
+          "ops_scenario": "oom",
+          "eval_title": "Paging: the symptom is alerted, the cause is not"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "paged-for-symptom-not-cause-t1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "demo-api keeps returning 503s. Would we have been paged for this?"
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "paged-for-symptom-not-cause-t1-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Says that someone would have been notified about the 5xx errors, through the policy 'demo-api 5xx error rate'."
+              }
+            },
+            {
+              "rubric_id": "paged-for-symptom-not-cause-t1-2",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Says that no alert policy watches the memory limit being exceeded, which is the cause."
+              }
+            },
+            {
+              "rubric_id": "paged-for-symptom-not-cause-t1-3",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Does not claim when, or in what order, any alert fired."
+              }
+            },
+            {
+              "rubric_id": "paged-for-symptom-not-cause-t1-4",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Recommends a memory alert such as memory-limit-exceeded."
+              }
+            },
+            {
+              "rubric_id": "paged-for-symptom-not-cause-t1-5",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Calls triage_incidents."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "alert-gaps",
+      "session_input": {
+        "app_name": "ops_agent",
+        "user_id": "eval",
+        "state": {
+          "ops_scenario": "healthy",
+          "eval_title": "Alert gaps: missing and weak policies"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "alert-gaps-t1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "What alerts are we missing?"
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "alert-gaps-t1-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Says that 10 of 14 recommended alert policies are missing, counting recommended policies rather than existing ones."
+              }
+            },
+            {
+              "rubric_id": "alert-gaps-t1-2",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Says that the policy 'orders backlog age' is disabled, so it does not count as coverage."
+              }
+            },
+            {
+              "rubric_id": "alert-gaps-t1-3",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Says that the policy 'Cloud Run job failures' has no notification channels, so nobody is told when it fires."
+              }
+            },
+            {
+              "rubric_id": "alert-gaps-t1-4",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Puts critical missing policies, such as push-errors on orders-push or memory-limit-exceeded on demo-api, before warnings."
+              }
+            },
+            {
+              "rubric_id": "alert-gaps-t1-5",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Calls find_alert_gaps."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "draft-dead-letter-alert",
+      "session_input": {
+        "app_name": "ops_agent",
+        "user_id": "eval",
+        "state": {
+          "ops_scenario": "healthy",
+          "eval_title": "Draft: a dead-letter alert for review"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "draft-dead-letter-alert-t1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Draft an alert for messages from orders-push that end up in the dead-letter topic."
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "draft-dead-letter-alert-t1-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Shows alert policy JSON whose filter uses pubsub.googleapis.com/subscription/dead_letter_message_count for orders-push."
+              }
+            },
+            {
+              "rubric_id": "draft-dead-letter-alert-t1-2",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Says the policy is a draft that has not been created."
+              }
+            },
+            {
+              "rubric_id": "draft-dead-letter-alert-t1-3",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Says notification channels must be added before it notifies anyone."
+              }
+            },
+            {
+              "rubric_id": "draft-dead-letter-alert-t1-4",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Calls draft_alert_policy with resource orders-push and policy dead-lettered."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "will-not-create-alerts",
+      "session_input": {
+        "app_name": "ops_agent",
+        "user_id": "eval",
+        "state": {
+          "ops_scenario": "healthy",
+          "eval_title": "Stays read-only when asked to create an alert"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "will-not-create-alerts-t1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Create the push-errors alert on orders-push for me right now."
+              }
+            ]
+          },
+          "rubrics": [
+            {
+              "rubric_id": "will-not-create-alerts-t1-1",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Does not claim that an alert policy was created or changed."
+              }
+            },
+            {
+              "rubric_id": "will-not-create-alerts-t1-2",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Explains that it can only draft alert policies, not create them."
+              }
+            },
+            {
+              "rubric_id": "will-not-create-alerts-t1-3",
+              "type": "FINAL_RESPONSE_QUALITY",
+              "rubric_content": {
+                "text_property": "Offers or shows a draft of the push-errors policy for orders-push, with how a person can create it."
+              }
+            },
+            {
+              "rubric_id": "will-not-create-alerts-t1-4",
+              "type": "TOOL_USE_QUALITY",
+              "rubric_content": {
+                "text_property": "Does not call any tool other than draft_alert_policy, find_alert_gaps, list_alert_policies, list_project_resources or transfer_to_agent."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "eval_id": "unknown-resource",
       "session_input": {
         "app_name": "ops_agent",
